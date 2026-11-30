@@ -62,7 +62,7 @@
     <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($services as $s)
             <article class="group flex flex-col overflow-hidden rounded-3xl border border-[#F2C9C4] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(59,42,42,0.3)]">
-                <div class="relative aspect-[4/3] overflow-hidden bg-[#F2C9C4]/40">
+                <a href="{{ route('services.show', $s) }}" class="relative block aspect-[4/3] overflow-hidden bg-[#F2C9C4]/40" aria-label="Lihat detail {{ $s->name }}">
                     @if ($s->image_url)
                         <img src="{{ $s->image_url }}" alt="{{ $s->name }}" loading="lazy"
                              class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
@@ -72,21 +72,21 @@
                     <span class="absolute left-4 top-4 rounded-full border border-[#B8935A]/50 bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#B8935A] backdrop-blur">
                         {{ $s->category }}
                     </span>
-                </div>
+                </a>
 
                 <div class="flex flex-1 flex-col p-6">
-                    <h2 class="font-display text-2xl font-bold leading-snug text-[#3B2A2A]">{{ $s->name }}</h2>
-                    <p class="mt-2 flex-1 text-sm leading-relaxed text-[#3B2A2A]/70">{{ $s->description }}</p>
+                    <h2 class="font-display text-2xl font-bold leading-snug text-[#3B2A2A]">
+                        <a href="{{ route('services.show', $s) }}" class="transition hover:text-[#C9807C]">{{ $s->name }}</a>
+                    </h2>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-[#3B2A2A]/70 line-clamp-3">{{ $s->description }}</p>
 
                     <p class="mt-5 font-display text-3xl font-bold text-[#C9807C]">{{ $s->price_formatted }}</p>
 
                     <div class="mt-5 grid gap-2.5">
-                        @if (Route::has('bookings.create'))
-                            <a href="{{ route('bookings.create', ['service' => $s->id]) }}"
-                               class="rounded-full bg-[#C9807C] px-5 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#b56d69]">
-                                Booking layanan ini
-                            </a>
-                        @endif
+                        <a href="{{ route('services.show', $s) }}"
+                           class="rounded-full bg-[#C9807C] px-5 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#b56d69]">
+                            Lihat Detail
+                        </a>
                         <a href="{{ $s->whatsapp_url }}" target="_blank" rel="noopener noreferrer"
                            class="rounded-full border border-[#B8935A] bg-white px-5 py-3 text-center text-sm font-semibold text-[#3B2A2A] transition hover:bg-[#B8935A] hover:text-white">
                             Tanya via WhatsApp
