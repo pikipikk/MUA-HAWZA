@@ -5,9 +5,18 @@
 @section('page-subtitle', 'Buat paket makeup baru untuk katalog')
 
 @section('content')
-<form method="POST" action="{{ route('admin.services.store') }}" enctype="multipart/form-data"
-      class="max-w-4xl rounded-3xl border border-[#F2C9C4] bg-white p-6 sm:p-8 shadow-sm">
-    @csrf
-    @include('admin.services._form')
-</form>
+<div class="container-fluid py-3">
+    <div class="row">
+        <div class="col-12 col-xl-10">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3 p-sm-4">
+                    <form method="POST" action="{{ route('admin.services.store') }}" enctype="multipart/form-data">
+                        @csrf
+                        @include('admin.services._form')
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
