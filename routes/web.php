@@ -91,4 +91,52 @@ Route::get('/layanan/{service}', [CatalogController::class, 'show'])->name('serv
 | - P3: portfolios.index
 | - P4: reviews.index
 | - P5: bookings.create, bookings.index
+| Updated upstream
 */
+
+
+/*
+|--------------------------------------------------------------------------
+| Referensi Route Publik Tim Lain (P2 - P5)
+|--------------------------------------------------------------------------
+| Navbar & footer otomatis mengaktifkan tautan jika route di bawah ini
+| sudah didaftarkan oleh masing-masing branch:
+| - P3: portfolios.index
+| - P4: reviews.index
+| - P5: bookings.create, bookings.index
+*/
+
+/*
+|--------------------------------------------------------------------------
+| P5 - Form Booking (Sisi User) & WhatsApp
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('auth')->group(function () {
+
+    // Form booking pelanggan
+    Route::get('/booking', [
+        \App\Http\Controllers\BookingController::class,
+        'create'
+    ])->name('bookings.create');
+
+    // Menyimpan booking
+    Route::post('/booking', [
+        \App\Http\Controllers\BookingController::class,
+        'store'
+    ])->name('bookings.store');
+
+    // Riwayat booking pelanggan
+    Route::get('/booking/riwayat', [
+        \App\Http\Controllers\BookingController::class,
+        'index'
+    ])->name('bookings.index');
+
+    // Halaman sukses booking
+    Route::get('/booking/{booking}/sukses', [
+        \App\Http\Controllers\BookingController::class,
+        'success'
+    ])->name('bookings.success');
+
+});
+
