@@ -1,7 +1,10 @@
+
 <?php
 
-use App\Http\Controllers\Admin;
+use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\TransportFeeController;
 use App\Http\Controllers\Api\ScheduleEventController;
@@ -23,7 +26,7 @@ Route::get('/', [HomeController::class, 'index'])
 
 /*
 |--------------------------------------------------------------------------
-| P1 - Halaman Publik & Autentikasi
+| P1 - Halaman Publik dan Autentikasi
 |--------------------------------------------------------------------------
 */
 Route::middleware('guest')->group(function () {
@@ -46,6 +49,11 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+/*
+|--------------------------------------------------------------------------
+| P1 - Dashboard Redirect
+|--------------------------------------------------------------------------
+*/
 Route::get('/dashboard', function () {
     return Auth::user()?->isAdmin()
         ? redirect()->route('admin.dashboard')
@@ -107,10 +115,10 @@ Route::prefix('admin')
         | P3 - Kelola Brand dan Portofolio
         |--------------------------------------------------------------------------
         */
-        Route::resource('brands', Admin\BrandController::class)
+        Route::resource('brands', BrandController::class)
             ->except('show');
 
-        Route::resource('portfolios', Admin\PortfolioController::class)
+        Route::resource('portfolios', PortfolioController::class)
             ->except('show');
 
         /*
@@ -125,13 +133,16 @@ Route::prefix('admin')
         | P6 - Kelola Booking Admin
         |--------------------------------------------------------------------------
         */
-        // Route Kalender Admin akan ditambahkan pada commit P6 berikutnya.
+        Route::get('/bookings/calendar', [
+            BookingController::class,
+            'calendar'
+        ])->name('bookings.calendar');
 
     });
 
 /*
 |--------------------------------------------------------------------------
-| P5 - Form Booking (Sisi User) & WhatsApp
+| P5 - Form Booking (Sisi User) dan WhatsApp
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
