@@ -2,24 +2,29 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+// Pemilik: P1
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Urutan penting: users -> services -> sisanya (booking & review butuh user + service).
+        // class_exists: seeder yang belum di-merge ke branch-mu dilewati, bukan error.
+        $seeders = [
+            AdminSeeder::class,         // P1
+            ServiceSeeder::class,       // P2
+            TransportFeeSeeder::class,  // P2
+            BrandSeeder::class,         // P3
+            PortfolioSeeder::class,     // P3
+            BookingSeeder::class,       // P5
+            ReviewSeeder::class,        // P4
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($seeders as $seeder) {
+            if (class_exists($seeder)) {
+                $this->call($seeder);
+            }
+        }
     }
 }
