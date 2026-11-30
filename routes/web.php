@@ -6,11 +6,12 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+use App\Http\Controllers\Admin;
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -52,10 +53,22 @@ Route::prefix('admin')
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         // P2: admin.services.* & admin.transport-fees.*
+        Route::resource('services', Admin\ServiceController::class)->except('show');
+        Route::resource('transport-fees', Admin\TransportFeeController::class)->except('show');
+
         // P3: admin.portfolios.* & admin.brands.*
         // P4: admin.reviews.*
         // P6: admin.bookings.*
     });
+
+/*
+|--------------------------------------------------------------------------
+| P2 - Katalog (publik)
+|--------------------------------------------------------------------------
+*/
+Route::get('/layanan', [CatalogController::class, 'index'])->name('services.index');
+
+
 
 /*
 |--------------------------------------------------------------------------
