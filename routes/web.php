@@ -1,23 +1,29 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\TransportFeeController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CatalogController;
+
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| P3 - Beranda
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 /*
 |--------------------------------------------------------------------------
 | P1 - Halaman Publik & Autentikasi
 |--------------------------------------------------------------------------
 */
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
-
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
@@ -60,6 +66,9 @@ Route::prefix('admin')
         Route::resource('transport-fees', TransportFeeController::class)->except('show');
 
         // P3: admin.portfolios.* & admin.brands.*
+        Route::resource('brands', Admin\BrandController::class)->except('show');
+        Route::resource('portfolios', Admin\PortfolioController::class)->except('show');
+
         // P4: admin.reviews.*
         // P6: admin.bookings.*
     });
