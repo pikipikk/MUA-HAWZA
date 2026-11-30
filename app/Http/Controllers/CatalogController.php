@@ -28,4 +28,17 @@ class CatalogController extends Controller
             'transportFees' => TransportFee::orderBy('fee')->get(),
         ]);
     }
+
+    public function show(Service $service): View
+    {
+        return view('catalog.show', [
+            'service' => $service,
+            'transportFees' => TransportFee::orderBy('fee')->get(),
+            'related' => Service::where('category', $service->category)
+                ->whereKeyNot($service->id)
+                ->orderBy('price')
+                ->limit(3)
+                ->get(),
+        ]);
+    }
 }

@@ -67,7 +67,7 @@ Route::prefix('admin')
 |--------------------------------------------------------------------------
 */
 Route::get('/layanan', [CatalogController::class, 'index'])->name('services.index');
-
+Route::get('/layanan/{service}', [CatalogController::class, 'show'])->name('services.show');
 
 
 /*
