@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+// Pemilik: P2
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('services', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('category', 50);          // contoh: Wisuda, Pesta, Pernikahan
+            $table->text('description')->nullable();
+            $table->unsignedInteger('price');         // dalam rupiah
+            $table->string('image')->nullable();      // path relatif dari folder public
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('services');
+    }
+};
