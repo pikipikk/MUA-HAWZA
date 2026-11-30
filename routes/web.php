@@ -5,3 +5,66 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| P1 - Halaman Publik & Autentikasi
+|--------------------------------------------------------------------------
+*/
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
+
+    Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+    Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
+});
+
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::get('/dashboard', function () {
+    return Auth::user()?->isAdmin()
+        ? redirect()->route('admin.dashboard')
+        : redirect()->route('home');
+})->middleware('auth')->name('dashboard');
+
+/*
+|--------------------------------------------------------------------------
+| P1 - Panel Admin (Role: admin)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'role:admin'])
+    ->group(function () {
+        Route::get('/', fn () => redirect()->route('admin.dashboard'));
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // P2: admin.services.* & admin.transport-fees.*
+        // P3: admin.portfolios.* & admin.brands.*
+        // P4: admin.reviews.*
+        // P6: admin.bookings.*
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Referensi Route Publik Tim Lain (P2 - P5)
+|--------------------------------------------------------------------------
+| Navbar & footer otomatis mengaktifkan tautan jika route di bawah ini
+| sudah didaftarkan oleh masing-masing branch:
+| - P2: services.index
+| - P3: portfolios.index
+| - P4: reviews.index
+| - P5: bookings.create, bookings.index
+*/

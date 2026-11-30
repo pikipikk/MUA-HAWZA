@@ -10,5 +10,5 @@ return [
     | di depan maupun tanda "+" (contoh: 6281234567890).
     |
     */
-    'wa_number' => env('BOOKING_WA_NUMBER', '6281234567890'),
+    'wa_number' => env('BOOKING_WA_NUMBER', '+62 895-0539-0953'),
 ];
