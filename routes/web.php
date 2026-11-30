@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\Admin\BookingController;
@@ -26,7 +25,7 @@ Route::get('/', [HomeController::class, 'index'])
 
 /*
 |--------------------------------------------------------------------------
-| P1 - Halaman Publik dan Autentikasi
+| P1 - Autentikasi
 |--------------------------------------------------------------------------
 */
 Route::middleware('guest')->group(function () {
@@ -84,7 +83,7 @@ Route::get('/schedule/events', [ScheduleEventController::class, 'index'])
 
 /*
 |--------------------------------------------------------------------------
-| P1 - Panel Admin (Role: admin)
+| P1 - Panel Admin
 |--------------------------------------------------------------------------
 */
 Route::prefix('admin')
@@ -130,38 +129,59 @@ Route::prefix('admin')
 
         /*
         |--------------------------------------------------------------------------
-        | P6 - Kelola Booking Admin
+        | P6 - Kelola Booking Admin dan Kalender
         |--------------------------------------------------------------------------
         */
+
+        // Kalender Admin
         Route::get('/bookings/calendar', [
             BookingController::class,
             'calendar'
         ])->name('bookings.calendar');
 
+        // Data event Kalender Admin
+        Route::get('/bookings/calendar/events', [
+            BookingController::class,
+            'calendarEvents'
+        ])->name('bookings.calendar.events');
+
+        // Mengubah status booking
+        Route::patch('/bookings/{booking}/status', [
+            BookingController::class,
+            'updateStatus'
+        ])->name('bookings.status');
+
+        // CRUD Booking Admin
+        Route::resource('bookings', BookingController::class);
+
     });
 
 /*
 |--------------------------------------------------------------------------
-| P5 - Form Booking (Sisi User) dan WhatsApp
+| P5 - Form Booking Pelanggan dan WhatsApp
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
 
+    // Form Booking
     Route::get('/booking', [
         \App\Http\Controllers\BookingController::class,
         'create'
     ])->name('bookings.create');
 
+    // Menyimpan Booking
     Route::post('/booking', [
         \App\Http\Controllers\BookingController::class,
         'store'
     ])->name('bookings.store');
 
+    // Riwayat Booking
     Route::get('/booking/riwayat', [
         \App\Http\Controllers\BookingController::class,
         'index'
     ])->name('bookings.index');
 
+    // Halaman sukses Booking
     Route::get('/booking/{booking}/sukses', [
         \App\Http\Controllers\BookingController::class,
         'success'

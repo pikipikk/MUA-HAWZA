@@ -2,86 +2,123 @@
 
 @push('styles')
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/skeleton.css" rel="stylesheet">
-
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/theme.css" rel="stylesheet">
-
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/palette.css" rel="stylesheet">
+
+    <style>
+        .schedule-calendar-card {
+            border: 0;
+            border-radius: 14px;
+        }
+
+        #calendar {
+            min-height: 450px;
+        }
+    </style>
 @endpush
 
 @section('content')
+
 <div class="container py-5">
 
     <div class="text-center mb-4">
-        <h2 class="fw-bold">Kalender Jadwal MUA Hawza</h2>
+
+        <h2 class="fw-bold">
+            Kalender Jadwal MUA Hawza
+        </h2>
+
         <p class="text-muted">
             Lihat ketersediaan jadwal makeup kami.
         </p>
+
     </div>
 
-    <div class="card border-0 shadow-sm">
+    <div class="card shadow-sm schedule-calendar-card">
+
         <div class="card-body p-3 p-md-4">
+
             <div id="calendar"></div>
+
         </div>
+
     </div>
 
     <div class="mt-3">
-        <span class="badge bg-success">Terisi</span>
+
+        <span class="badge bg-success">
+            Terisi
+        </span>
+
         <small class="text-muted ms-1">
             Jadwal telah dikonfirmasi
         </small>
+
     </div>
 
 </div>
+
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/all/global.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/all/global.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/locales/id/global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/global.js"></script>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/locales/id/global.js"></script>
 
-            const calendarEl = document.getElementById('calendar');
+<script>
+document.addEventListener('DOMContentLoaded', function () {
 
-            const calendar = new FullCalendar.Calendar(calendarEl, {
+    const calendarElement = document.getElementById('calendar');
 
-                initialView: 'dayGridMonth',
+    const calendar = new FullCalendar.Calendar(calendarElement, {
 
-                height: 'auto',
+        initialView: 'dayGridMonth',
 
-                locale: 'id',
+        height: 'auto',
 
-                firstDay: 1,
+        locale: 'id',
 
-                headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek,listMonth'
-                },
+        timeZone: 'Asia/Jakarta',
 
-                events: '/schedule/events',
+        firstDay: 1,
 
-                displayEventTime: true,
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,listMonth'
+        },
 
-                eventTimeFormat: {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    hour12: false
-                },
+        buttonText: {
+            today: 'Hari ini',
+            month: 'Bulan',
+            week: 'Minggu',
+            list: 'Daftar'
+        },
 
-                eventDisplay: 'block',
+        // Mengambil jadwal confirmed dari database.
+        events: "{{ route('schedule.events') }}",
 
-                eventClick: function(info) {
-                    info.jsEvent.preventDefault();
-                }
+        displayEventTime: true,
 
-            });
+        eventTimeFormat: {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        },
 
-            calendar.render();
+        eventDisplay: 'block',
 
-        });
-    </script>
+        eventClick: function (info) {
+            info.jsEvent.preventDefault();
+        }
+
+    });
+
+    calendar.render();
+
+});
+</script>
+
 @endpush

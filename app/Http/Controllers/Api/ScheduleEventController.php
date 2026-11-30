@@ -3,34 +3,41 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 
 class ScheduleEventController extends Controller
 {
+    /**
+     * Menampilkan jadwal booking yang sudah dikonfirmasi
+     * kepada pengunjung website.
+     *
+     * Informasi pelanggan tidak ditampilkan di kalender publik.
+     */
     public function index(): JsonResponse
     {
-        // Gunakan zona waktu Indonesia (WIB)
-        $today = now('Asia/Jakarta');
+        $bookings = Booking::query()
+            ->where('status', 'confirmed')
+            ->get([
+                'id',
+                'event_date',
+                'event_time',
+            ]);
 
-        // Data dummy untuk pengembangan kalender
-        $events = [
-            [
+        $events = $bookings->map(function (Booking $booking) {
+
+            $start = Carbon::parse(
+                $booking->event_date->format('Y-m-d') . ' ' . $booking->event_time,
+                'Asia/Jakarta'
+            );
+
+            return [
                 'title' => 'Terisi',
-                'start' => $today->copy()
-                    ->addDays(2)
-                    ->setTime(10, 0)
-                    ->toIso8601String(),
+                'start' => $start->toIso8601String(),
                 'allDay' => false,
-            ],
-            [
-                'title' => 'Terisi',
-                'start' => $today->copy()
-                    ->addDays(5)
-                    ->setTime(13, 30)
-                    ->toIso8601String(),
-                'allDay' => false,
-            ],
-        ];
+            ];
+        });
 
         return response()->json($events);
     }
