@@ -58,7 +58,7 @@ class ServiceController extends Controller
 
     public function destroy(Service $service): RedirectResponse
     {
-        // bookings.service_id memakai restrictOnDelete, cek dulu supaya tidak error SQL
+
         if (DB::table('bookings')->where('service_id', $service->id)->exists()) {
             return back()->with('error', 'Layanan ini sudah dipakai di data booking, jadi tidak bisa dihapus.');
         }
@@ -69,7 +69,7 @@ class ServiceController extends Controller
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil dihapus.');
     }
 
-    // Upload ke public/uploads, path relatif disimpan di database
+    // Upload ke public/uploads
     private function storeImage(UploadedFile $file): string
     {
         $dir = public_path('uploads');
@@ -84,7 +84,7 @@ class ServiceController extends Controller
         return 'uploads/'.$name;
     }
 
-    // Hanya hapus file hasil upload, gambar seeder (images/seed) tidak disentuh
+    // Hanya hapus file hasil upload
     private function deleteImage(?string $path): void
     {
         if ($path && str_starts_with($path, 'uploads/') && is_file(public_path($path))) {
