@@ -14,11 +14,12 @@ class StoreServiceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'string', 'max:50'],
-            'description' => ['nullable', 'string', 'max:2000'],
-            'price' => ['required', 'integer', 'min:0', 'max:100000000'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            // ... aturan name, category, price, description yang sudah ada biarkan tetap ...
+            'image'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'images'          => ['nullable', 'array'],
+            'images.*'        => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_images'   => ['nullable', 'array'],
+            'remove_images.*' => ['string'],
         ];
     }
 

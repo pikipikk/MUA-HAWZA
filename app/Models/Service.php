@@ -7,7 +7,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
-    protected $fillable = ['name', 'category', 'description', 'price', 'image'];
+    protected $fillable = ['name', 'category', 'price', 'description', 'image', 'images'];
+
+    protected $casts = [
+        'images' => 'array',
+    ];
 
     public function bookings(): HasMany
     {
@@ -29,6 +33,25 @@ class Service extends Model
     public function getImageUrlAttribute(): ?string
     {
         return $this->image ? asset($this->image) : null;
+    }
+
+    // Gabungan foto utama + kumpulan foto tambahan untuk galeri geser di katalog
+    public function getGalleryUrlsAttribute(): array
+    {
+        $urls = [];
+
+        if ($this->image_url) {
+            $urls[] = $this->image_url;
+        }
+
+        foreach ($this->images ?? [] as $path) {
+            $url = str_starts_with($path, 'http') ? $path : asset($path);
+            if (! in_array($url, $urls)) {
+                $urls[] = $url;
+            }
+        }
+
+        return $urls;
     }
 
     // Tombol "Tanya via WhatsApp" di katalog (nomor dari config/booking.php)

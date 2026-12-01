@@ -27,13 +27,13 @@ class BookingSeeder extends Seeder
         $bookings = [
             // confirmed -> tampil di kalender
             ['user_id' => $sari, 'name' => 'Sari Wulandari', 'days' => 3,  'time' => '08:00', 'location' => 'Gedung Serbaguna',
-             'service' => 'Pernikahan',   'notes' => 'Kebaya warna putih', 'status' => 'confirmed'],
+             'service' => 'Lamaran',   'notes' => 'Kebaya warna putih', 'status' => 'confirmed'],
             ['user_id' => $dewi, 'name' => 'Dewi Anggraini', 'days' => 3,  'time' => '14:00', 'location' => 'Rumah pemesan',
              'service' => 'Fresh Look',    'notes' => null,                 'status' => 'confirmed'],
             ['user_id' => $rina, 'name' => 'Rina Maharani',  'days' => 7,  'time' => '06:30', 'location' => 'Kampus',
              'service' => 'Wisuda',       'notes' => 'Pakai toga',         'status' => 'confirmed'],
             ['user_id' => null,  'name' => 'Bu Lestari (booking manual)', 'days' => 12, 'time' => '09:00', 'location' => 'Hotel',
-             'service' => 'Pernikahan',      'notes' => 'Dipesan lewat telepon', 'status' => 'confirmed'],
+             'service' => 'Lamaran', 'notes' => 'Dipesan lewat telepon', 'status' => 'confirmed'],
             ['user_id' => $sari, 'name' => 'Sari Wulandari', 'days' => 18, 'time' => '10:00', 'location' => 'Studio foto',
              'service' => 'Wisuda',   'notes' => null,                 'status' => 'confirmed'],
 
