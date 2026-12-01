@@ -211,7 +211,30 @@ Route::middleware('auth')->group(function () {
     // Menghapus ulasan
     Route::delete('/ulasan/{review}', [ReviewController::class, 'destroy'])
         ->name('reviews.destroy');
+
+Route::get('/portofolio', function () {
+    return view('home', [
+        'portfolios'         => \App\Models\Portfolio::orderByDesc('id')->get(),
+        'heroPortfolio'      => \App\Models\Portfolio::orderByDesc('id')->first(),
+        'secondaryPortfolio' => \App\Models\Portfolio::orderByDesc('id')->skip(1)->first(),
+        'brands'             => \App\Models\Brand::orderBy('name')->get(),
+        'services'           => collect(),
+        'reviews'            => collect(),
+    ]);
+})->name('portfolios.index');
+
+Route::get('/brand', function () {
+    return view('home', [
+        'portfolios'         => \App\Models\Portfolio::orderByDesc('id')->limit(4)->get(),
+        'heroPortfolio'      => \App\Models\Portfolio::orderByDesc('id')->first(),
+        'secondaryPortfolio' => \App\Models\Portfolio::orderByDesc('id')->skip(1)->first(),
+        'brands'             => \App\Models\Brand::orderBy('name')->get(),
+        'services'           => collect(),
+        'reviews'            => collect(),
+    ]);
+})->name('brands.index');
 });
+
 
 
 /*

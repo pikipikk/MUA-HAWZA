@@ -13,8 +13,6 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        // Tabel services (P2) dan reviews (P4) dicek dulu supaya halaman home
-        // tidak error kalau migration teman belum dijalankan.
         $services = Schema::hasTable('services')
             ? DB::table('services')->orderBy('id')->limit(6)->get()
             : collect();
@@ -28,11 +26,15 @@ class HomeController extends Controller
                 ->get()
             : collect();
 
+        $portfolios = Portfolio::orderByDesc('id')->limit(8)->get();
+
         return view('home', [
-            'portfolios' => Portfolio::orderByDesc('id')->limit(8)->get(),
-            'brands'     => Brand::orderBy('name')->get(),
-            'services'   => $services,
-            'reviews'    => $reviews,
+            'portfolios'         => $portfolios,
+            'heroPortfolio'      => $portfolios->first(),
+            'secondaryPortfolio' => $portfolios->skip(1)->first(),
+            'brands'             => Brand::orderBy('name')->get(),
+            'services'           => $services,
+            'reviews'            => $reviews,
         ]);
     }
 }
