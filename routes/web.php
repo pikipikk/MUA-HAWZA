@@ -12,7 +12,6 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\HomeController;
-
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Auth;
@@ -125,36 +124,31 @@ Route::prefix('admin')
 
         /*
         |--------------------------------------------------------------------------
-        | P4 - Kelola Reviews
+        | P4 - Kelola Reviews Admin
         |--------------------------------------------------------------------------
         */
-        // Route P4 ditambahkan oleh anggota P4.
+        // Route P4 Admin akan ditambahkan setelah AdminReviewController dibuat.
 
         /*
         |--------------------------------------------------------------------------
         | P6 - Kelola Booking Admin dan Kalender
         |--------------------------------------------------------------------------
         */
-
-        // Kalender Admin
         Route::get('/bookings/calendar', [
             BookingController::class,
             'calendar'
         ])->name('bookings.calendar');
 
-        // Data event Kalender Admin
         Route::get('/bookings/calendar/events', [
             BookingController::class,
             'calendarEvents'
         ])->name('bookings.calendar.events');
 
-        // Mengubah status booking
         Route::patch('/bookings/{booking}/status', [
             BookingController::class,
             'updateStatus'
         ])->name('bookings.status');
 
-        // CRUD Booking Admin
         Route::resource('bookings', BookingController::class);
 
     });
@@ -166,62 +160,59 @@ Route::prefix('admin')
 */
 Route::middleware('auth')->group(function () {
 
-    // Form Booking
     Route::get('/booking', [
         \App\Http\Controllers\BookingController::class,
         'create'
-    ])->name('bookings.create')
-      
+    ])->name('bookings.create');
+
+    Route::post('/booking', [
+        \App\Http\Controllers\BookingController::class,
+        'store'
+    ])->name('bookings.store');
+
+    Route::get('/booking/riwayat', [
+        \App\Http\Controllers\BookingController::class,
+        'index'
+    ])->name('bookings.index');
+
+    Route::get('/booking/{booking}/sukses', [
+        \App\Http\Controllers\BookingController::class,
+        'success'
+    ])->name('bookings.success');
+
+});
+
 /*
 |--------------------------------------------------------------------------
-| P4 - Ulasan (Reviews)
+| P4 - Ulasan dan Testimoni
 |--------------------------------------------------------------------------
 */
 
-// Menampilkan daftar ulasan
+// Menampilkan semua ulasan
 Route::get('/ulasan', [ReviewController::class, 'index'])
     ->name('reviews.index');
 
 // Route khusus pengguna yang sudah login
 Route::middleware('auth')->group(function () {
 
-    // Menambahkan ulasan
+    // Menampilkan form tambah ulasan
+    Route::get('/ulasan/tulis', [ReviewController::class, 'create'])
+        ->name('reviews.create');
+
+    // Menyimpan ulasan baru
     Route::post('/ulasan', [ReviewController::class, 'store'])
         ->name('reviews.store');
+
+    // Menampilkan form edit ulasan
+    Route::get('/ulasan/{review}/edit', [ReviewController::class, 'edit'])
+        ->name('reviews.edit');
+
+    // Memperbarui ulasan
+    Route::put('/ulasan/{review}', [ReviewController::class, 'update'])
+        ->name('reviews.update');
 
     // Menghapus ulasan
     Route::delete('/ulasan/{review}', [ReviewController::class, 'destroy'])
         ->name('reviews.destroy');
-});
-
-
-/*
-|--------------------------------------------------------------------------
-| Referensi Route Publik Tim Lain (P2 - P5)
-| Referensi Route Publik Tim Lain (P3 - P5)
-|--------------------------------------------------------------------------
-| Navbar & footer otomatis mengaktifkan tautan jika route di bawah ini
-| sudah didaftarkan oleh masing-masing branch:
-| - P3: portfolios.index
-| - P4: reviews.index
-| - P5: bookings.create, bookings.index
-*/
-    // Menyimpan Booking
-    Route::post('/booking', [
-        \App\Http\Controllers\BookingController::class,
-        'store'
-    ])->name('bookings.store');
-
-    // Riwayat Booking
-    Route::get('/booking/riwayat', [
-        \App\Http\Controllers\BookingController::class,
-        'index'
-    ])->name('bookings.index');
-
-    // Halaman sukses Booking
-    Route::get('/booking/{booking}/sukses', [
-        \App\Http\Controllers\BookingController::class,
-        'success'
-    ])->name('bookings.success');
 
 });
