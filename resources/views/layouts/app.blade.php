@@ -48,6 +48,39 @@
             .public-alert-wrap { padding:20px 16px 0; }
             .public-alert { padding:12px 14px; }
         }
+
+            /* Penyesuaian layar HP */
+        @media (max-width: 575.98px) {
+        .auth-section {
+            padding: 1.25rem 0 2rem;
+        }
+
+        .auth-card {
+            border-radius: 1rem;
+        }
+
+        .auth-form-wrap {
+            padding: 1.5rem 1.15rem;
+        }
+
+        .auth-panel {
+            padding: 1.5rem 1.15rem;
+            gap: 1.5rem;
+        }
+
+        .auth-panel-title {
+            font-size: 1.8rem;
+        }
+
+        .auth-password .auth-input.form-control {
+            padding-right: 5.5rem;
+        }
+
+        .auth-toggle {
+            right: .35rem;
+            font-size: .7rem;
+        }
+    }
     </style>
     @stack('styles')
 </head>
