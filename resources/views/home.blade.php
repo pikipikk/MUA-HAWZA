@@ -930,27 +930,6 @@
             </div>
         @endif
 
-        @if ($reviews->isNotEmpty())
-            <div class="ulasan-marquee-viewport mt-4">
-                <div class="ulasan-marquee-track reverse-track">
-                    @foreach ([0, 1] as $loopPass)
-                        @foreach ($reviews as $review)
-                            <blockquote class="ulasan-flow-quote m-0" aria-hidden="{{ $loopPass === 1 ? 'true' : 'false' }}">
-                                <div class="small mb-1" style="color: var(--mua-gold);">
-                                    {{ str_repeat('★', (int) $review->rating) }}<span style="color: var(--mua-blush);">{{ str_repeat('★', 5 - (int) $review->rating) }}</span>
-                                </div>
-                                <p class="text-muted small mb-1.5 fst-italic" style="line-height: 1.6;">
-                                    “{{ \Illuminate\Support\Str::limit($review->comment, 130) }}”
-                                </p>
-                                <footer class="fw-bold small" style="color: var(--mua-espresso);">
-                                    &mdash; {{ $review->user_name }}
-                                </footer>
-                            </blockquote>
-                        @endforeach
-                    @endforeach
-                </div>
-            </div>
-        @endif
     </section>
 </div>
 @endsection
