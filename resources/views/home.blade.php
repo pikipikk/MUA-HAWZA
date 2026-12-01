@@ -10,8 +10,7 @@
         background-color: #161112;
         background-image:
             radial-gradient(circle at 82% 25%, rgba(201, 128, 124, 0.22) 0%, transparent 45%),
-            linear-gradient(115deg, rgba(22, 17, 18, 0.94) 0%, rgba(22, 17, 18, 0.84) 55%, rgba(22, 17, 18, 0.72) 100%),
-            url("{{ asset('images/bg-makeup-dark.jpg') }}");
+            linear-gradient(115deg, rgba(22, 17, 18, 0.94) 0%, rgba(22, 17, 18, 0.84) 55%, rgba(22, 17, 18, 0.72) 100%);
         background-size: cover;
         background-position: center;
         color: var(--mua-cream);
@@ -110,7 +109,7 @@
         border-radius: 8rem 1.5rem 1.5rem 1.5rem;
         overflow: hidden;
         aspect-ratio: 4 / 5;
-        max-height: 465px;
+        max-height: 500px;
         width: 100%;
         border: 1px solid rgba(184, 147, 90, 0.45);
         box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
@@ -119,9 +118,9 @@
 
     .hero-showcase-floating {
         position: relative;
-        margin-top: -4rem;
+        margin-top: -3.5rem;
         margin-left: auto;
-        width: 58%;
+        width: 56%;
         max-width: 230px;
         background: #211719;
         padding: 0.45rem;
@@ -134,7 +133,7 @@
         width: 100%;
         aspect-ratio: 4 / 3;
         object-fit: cover;
-        object-position: center 25%;
+        object-position: 50% 25%;
         border-radius: 1.15rem 0.4rem 1.15rem 0.4rem;
         display: block;
     }
@@ -156,7 +155,7 @@
         border-radius: 5rem 1.5rem 5rem 1.5rem;
         overflow: hidden;
         aspect-ratio: 4 / 5;
-        max-height: 350px;
+        max-height: 360px;
         border: 1px solid rgba(184, 147, 90, 0.35);
         box-shadow: 0 14px 28px rgba(59, 42, 42, 0.09);
     }
@@ -214,11 +213,9 @@
         position: relative;
         background-color: #161112;
         background-image:
-            linear-gradient(180deg, rgba(22, 17, 18, 0.88) 0%, rgba(22, 17, 18, 0.76) 50%, rgba(22, 17, 18, 0.92) 100%),
-            url("{{ asset('images/bg-makeup-dark.jpg') }}");
+            linear-gradient(180deg, rgba(22, 17, 18, 0.92) 0%, rgba(22, 17, 18, 0.84) 50%, rgba(22, 17, 18, 0.95) 100%);
         background-size: cover;
         background-position: center;
-        background-attachment: fixed;
         color: var(--mua-cream);
         border-top: 1px solid rgba(184, 147, 90, 0.38);
         border-bottom: 1px solid rgba(184, 147, 90, 0.38);
@@ -275,14 +272,14 @@
     .lookbook-img-tall {
         aspect-ratio: 3 / 4;
         object-fit: cover;
-        object-position: 50% 15%;
+        object-position: 50% 25%;
         width: 100%;
         display: block;
     }
     .lookbook-img-std {
         aspect-ratio: 4 / 5;
         object-fit: cover;
-        object-position: 50% 15%;
+        object-position: 50% 25%;
         width: 100%;
         display: block;
     }
@@ -334,10 +331,6 @@
         animation: hawzaMarqueeLeft 36s linear infinite;
     }
 
-    .ulasan-marquee-track.reverse-track {
-        animation: hawzaMarqueeRight 42s linear infinite;
-    }
-
     .ulasan-marquee-viewport:hover .ulasan-marquee-track {
         animation-play-state: paused;
     }
@@ -348,15 +341,6 @@
         }
         100% {
             transform: translateX(-50%);
-        }
-    }
-
-    @keyframes hawzaMarqueeRight {
-        0% {
-            transform: translateX(-50%);
-        }
-        100% {
-            transform: translateX(0);
         }
     }
 
@@ -383,15 +367,8 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center;
+        object-position: 50% 25%;
         display: block;
-    }
-
-    .ulasan-flow-quote {
-        flex: 0 0 auto;
-        width: 330px;
-        padding: 0.35rem 1.15rem;
-        border-left: 2px solid var(--mua-gold);
     }
 
     .ulasan-pill-tag {
@@ -423,22 +400,18 @@
         .hawza-top-hero {
             padding: 2.5rem 0 3rem;
         }
-        .portfolio-dark-stage {
-            background-attachment: scroll;
-        }
         .hero-showcase-main {
             border-radius: 4.5rem 1.25rem 1.25rem 1.25rem;
-            max-height: 390px;
+            aspect-ratio: 4 / 5;
+            max-height: none;
         }
         .hero-showcase-floating {
-            margin-top: -2.75rem;
-            width: 54%;
+            margin-top: -3.25rem;
+            width: 48%;
+            max-width: 220px;
         }
         .ulasan-flow-item {
             width: 265px;
-        }
-        .ulasan-flow-quote {
-            width: 285px;
         }
     }
 </style>
@@ -494,14 +467,14 @@
 
     // Koleksi portofolio dengan penyesuaian posisi fokus foto (termasuk rias tari agar tidak turun)
     $curatedLocalLooks = [
-        ['title' => 'Makeup Lamaran', 'category' => 'Lamaran', 'filter' => 'wisuda', 'bases' => ['images/lamaran'], 'pos' => '50% 15%'],
-        ['title' => 'Wisuda Soft Glam', 'category' => 'Wisuda', 'filter' => 'wisuda', 'bases' => ['images/wisuda'], 'pos' => '50% 15%'],
-        ['title' => 'Rias Adat Tradisional', 'category' => 'Adat / Akad', 'filter' => 'wedding', 'bases' => ['images/adat'], 'pos' => '50% 10%'],
-        ['title' => 'Karnaval & Kreasi', 'category' => 'Karnaval', 'filter' => 'party', 'bases' => ['images/karnaval'], 'pos' => '50% 12%'],
-        ['title' => 'Wisuda Anggun', 'category' => 'Wisuda', 'filter' => 'wisuda', 'bases' => ['images/wisuda2'], 'pos' => '50% 15%'],
-        ['title' => 'Rias Tari Pertunjukan', 'category' => 'Tari / Stage', 'filter' => 'party', 'bases' => ['images/nari'], 'pos' => '50% 8%'],
-        ['title' => 'Makeup Karakter & Event', 'category' => 'Event / Party', 'filter' => 'party', 'bases' => ['images/halloween1'], 'pos' => '50% 15%'],
-        ['title' => 'Perpisahan & Acara', 'category' => 'Acara Spesial', 'filter' => 'wisuda', 'bases' => ['images/perpisahanSD'], 'pos' => '50% 15%'],
+        ['title' => 'Makeup Lamaran', 'category' => 'Lamaran', 'filter' => 'wisuda', 'bases' => ['images/lamaran'], 'pos' => '50% 25%'],
+        ['title' => 'Wisuda Soft Glam', 'category' => 'Wisuda', 'filter' => 'wisuda', 'bases' => ['images/wisuda'], 'pos' => '50% 25%'],
+        ['title' => 'Rias Adat Tradisional', 'category' => 'Adat / Akad', 'filter' => 'wedding', 'bases' => ['images/adat'], 'pos' => '50% 20%'],
+        ['title' => 'Karnaval & Kreasi', 'category' => 'Karnaval', 'filter' => 'party', 'bases' => ['images/karnaval'], 'pos' => '50% 20%'],
+        ['title' => 'Wisuda Anggun', 'category' => 'Wisuda', 'filter' => 'wisuda', 'bases' => ['images/wisuda2'], 'pos' => '50% 25%'],
+        ['title' => 'Rias Tari Pertunjukan', 'category' => 'Tari / Stage', 'filter' => 'party', 'bases' => ['images/nari'], 'pos' => '50% 18%'],
+        ['title' => 'Makeup Karakter & Event', 'category' => 'Event / Party', 'filter' => 'party', 'bases' => ['images/halloween1'], 'pos' => '50% 25%'],
+        ['title' => 'Perpisahan & Acara', 'category' => 'Acara Spesial', 'filter' => 'wisuda', 'bases' => ['images/perpisahanSD'], 'pos' => '50% 25%'],
     ];
 
     $displayLooks = collect();
@@ -518,15 +491,12 @@
                 } elseif (str_contains($haystack, 'wisuda') || str_contains($haystack, 'graduation') || str_contains($haystack, 'lamaran') || str_contains($haystack, 'perpisahan')) {
                     $fCat = 'wisuda';
                 }
-                $pos = (str_contains($haystack, 'tari') || str_contains($haystack, 'nari') || str_contains($haystack, 'adat'))
-                    ? '50% 8%'
-                    : '50% 15%';
                 $displayLooks->push([
                     'title'    => $p->title,
                     'category' => $p->category ?: strtoupper($fCat),
                     'filter'   => $fCat,
                     'url'      => $resolved,
-                    'pos'      => $pos,
+                    'pos'      => '50% 25%',
                 ]);
             }
         }
@@ -552,7 +522,7 @@
                 'category' => $p->category ?: 'Look',
                 'filter'   => 'party',
                 'url'      => $findImageAsset([$p->image ?? ''], 'images/seed/portfolio-1.svg'),
-                'pos'      => '50% 15%',
+                'pos'      => '50% 25%',
             ]);
         }
     }
@@ -637,16 +607,16 @@
 
                 <div class="hero-cta-group">
                     @if (Route::has('bookings.create'))
-                        <a href="{{ route('bookings.create') }}" class="btn btn-hero-rose rounded-pill px-4 py-2.5">
+                        <a href="{{ route('bookings.create') }}" class="btn btn-hero-rose rounded-pill px-4 py-2">
                             Amankan Jadwal Booking
                         </a>
                     @endif
                     @if (Route::has('schedule.index'))
-                        <a href="{{ route('schedule.index') }}" class="btn btn-hero-gold rounded-pill px-4 py-2.5">
+                        <a href="{{ route('schedule.index') }}" class="btn btn-hero-gold rounded-pill px-4 py-2">
                             Cek Tanggal Kosong
                         </a>
                     @endif
-                    <a href="#portofolio" class="btn btn-hero-champagne rounded-pill px-4 py-2.5">
+                    <a href="#portofolio" class="btn btn-hero-champagne rounded-pill px-4 py-2">
                         Lihat Hasil Riasan
                     </a>
                 </div>
@@ -673,14 +643,13 @@
                         <img src="{{ $heroMainUrl }}"
                              alt="Hasil Makeup MUA HAWZA"
                              class="w-100 h-100 object-fit-cover"
-                             style="object-position: 50% 15%;">
+                             style="object-position: 50% 30%;">
                     </div>
 
                     <div class="hero-showcase-floating">
                         <div class="overflow-hidden" style="border-radius: 1.15rem 0.4rem 1.15rem 0.4rem;">
                             <img src="{{ $heroClassUrl }}"
-                                 alt="Kelas Makeup bersama Owner MUA HAWZA"
-                                 loading="lazy">
+                                 alt="Kelas Makeup bersama Owner MUA HAWZA">
                         </div>
                         <div class="pt-2 px-1 d-flex justify-content-between align-items-center small">
                             <span style="color: var(--mua-cream);">Kelas Makeup</span>
@@ -704,8 +673,7 @@
                         <img src="{{ $ownerUrl }}"
                              alt="Owner MUA HAWZA"
                              class="w-100 h-100 object-fit-cover"
-                             style="object-position: 50% 15%;"
-                             loading="lazy">
+                             style="object-position: 50% 25%;">
                     </div>
                 </div>
                 <div class="col-md-8 col-lg-9">
@@ -762,8 +730,7 @@
                             <div class="brand-logo-box">
                                 @if ($brand['logo_url'] !== '')
                                     <img src="{{ $brand['logo_url'] }}"
-                                         alt="Logo {{ $brand['name'] }}"
-                                         loading="lazy">
+                                         alt="Logo {{ $brand['name'] }}">
                                 @else
                                     <span class="font-display fs-4" style="color: var(--mua-gold);">&#10022;</span>
                                 @endif
@@ -825,25 +792,19 @@
                                 <div class="lookbook-media-wrap {{ $shapeClass }}">
                                     <img src="{{ $look['url'] }}"
                                          alt="{{ $look['title'] }}"
-                                         loading="lazy"
                                          class="{{ $isTall ? 'lookbook-img-tall' : 'lookbook-img-std' }}"
                                          style="object-position: {{ $look['pos'] }};">
                                 </div>
-
-                                <figcaption class="pt-3 px-1 d-flex flex-column justify-content-between flex-grow-1">
-                                    <div>
-                                        <span class="text-uppercase fw-semibold d-block"
-                                              style="color: var(--mua-gold); font-size: 0.7rem; letter-spacing: 1.4px;">
-                                            {{ $look['category'] }}
-                                        </span>
-                                        <div class="font-display fw-bold fs-4 lh-sm mt-0.5" style="color: var(--mua-cream);">
-                                            {{ $look['title'] }}
-                                        </div>
+                                <figcaption class="pt-3 px-1">
+                                    <div class="small text-uppercase fw-semibold" style="color: var(--mua-gold); letter-spacing: 1px;">
+                                        {{ $look['category'] }}
+                                    </div>
+                                    <div class="font-display fs-4 fw-bold" style="color: var(--mua-cream);">
+                                        {{ $look['title'] }}
                                     </div>
                                     @if (Route::has('bookings.create'))
-                                        <a href="{{ route('bookings.create', ['look' => $look['title']]) }}"
-                                           class="btn-request-look">
-                                            <span>Request look ini</span>
+                                        <a href="{{ route('bookings.create', ['look' => $look['title']]) }}" class="btn-request-look">
+                                            <span>Request Look Ini</span>
                                             <span aria-hidden="true">&rarr;</span>
                                         </a>
                                     @endif
@@ -853,34 +814,10 @@
                     @endforeach
                 </div>
             @endif
-
-            @if (Route::has('bookings.create'))
-                <div class="mt-5 pt-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"
-                     style="border-top: 1px solid rgba(184, 147, 90, 0.35);">
-                    <div>
-                        <h3 class="font-display fw-bold mb-1" style="color: var(--mua-cream); font-size: 1.85rem;">
-                            Sudah menemukan look yang cocok dengan acaramu?
-                        </h3>
-                        <p class="stage-subtitle mb-0">Konsultasikan konsep riasan atau kelas makeup dan amankan slot tanggalmu.</p>
-                    </div>
-                    <div class="d-flex flex-wrap gap-3 flex-shrink-0">
-                        @if (Route::has('schedule.index'))
-                            <a href="{{ route('schedule.index') }}"
-                               class="btn btn-hero-gold rounded-pill px-4 py-2.5">
-                                Cek Tanggal Kosong
-                            </a>
-                        @endif
-                        <a href="{{ route('bookings.create') }}"
-                           class="btn btn-mua-primary rounded-pill px-4 py-2.5 fw-semibold">
-                            Booking Sekarang
-                        </a>
-                    </div>
-                </div>
-            @endif
         </div>
     </section>
 
-    {{-- 5. ULASAN BERJALAN (NON-BOX, MENGALIR HALUS & PAUSE SAAT DIARAHKAN) --}}
+    {{-- 5. ULASAN BERJALAN (GALERI FOTO) --}}
     <section id="ulasan" class="ulasan-marquee-section">
         <div class="container mb-3">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2">
@@ -906,10 +843,9 @@
                     @foreach ([0, 1] as $loopPass)
                         @foreach ($ulasanGallery as $i => $shot)
                             <article class="ulasan-flow-item {{ $i % 2 === 1 ? 'mt-3' : '' }}" aria-hidden="{{ $loopPass === 1 ? 'true' : 'false' }}">
-                                <div class="ulasan-flow-photo mb-2.5">
+                                <div class="ulasan-flow-photo mb-2">
                                     <img src="{{ $shot['url'] }}"
-                                         alt="{{ $shot['title'] }}"
-                                         loading="lazy">
+                                         alt="{{ $shot['title'] }}">
                                 </div>
                                 <div class="px-1">
                                     <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
@@ -929,7 +865,6 @@
                 </div>
             </div>
         @endif
-
     </section>
 </div>
 @endsection
