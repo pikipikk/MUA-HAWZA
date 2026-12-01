@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\Admin\BookingController;
@@ -170,8 +169,28 @@ Route::middleware('auth')->group(function () {
     Route::get('/booking', [
         \App\Http\Controllers\BookingController::class,
         'create'
-    ])->name('bookings.create')
-      
+    ])->name('bookings.create');
+
+    // Menyimpan Booking
+    Route::post('/booking', [
+        \App\Http\Controllers\BookingController::class,
+        'store'
+    ])->name('bookings.store');
+
+    // Riwayat Booking
+    Route::get('/booking/riwayat', [
+        \App\Http\Controllers\BookingController::class,
+        'index'
+    ])->name('bookings.index');
+
+    // Halaman sukses Booking
+    Route::get('/booking/{booking}/sukses', [
+        \App\Http\Controllers\BookingController::class,
+        'success'
+    ])->name('bookings.success');
+
+});
+
 /*
 |--------------------------------------------------------------------------
 | P4 - Ulasan (Reviews)
@@ -198,7 +217,6 @@ Route::middleware('auth')->group(function () {
 /*
 |--------------------------------------------------------------------------
 | Referensi Route Publik Tim Lain (P2 - P5)
-| Referensi Route Publik Tim Lain (P3 - P5)
 |--------------------------------------------------------------------------
 | Navbar & footer otomatis mengaktifkan tautan jika route di bawah ini
 | sudah didaftarkan oleh masing-masing branch:
@@ -206,22 +224,3 @@ Route::middleware('auth')->group(function () {
 | - P4: reviews.index
 | - P5: bookings.create, bookings.index
 */
-    // Menyimpan Booking
-    Route::post('/booking', [
-        \App\Http\Controllers\BookingController::class,
-        'store'
-    ])->name('bookings.store');
-
-    // Riwayat Booking
-    Route::get('/booking/riwayat', [
-        \App\Http\Controllers\BookingController::class,
-        'index'
-    ])->name('bookings.index');
-
-    // Halaman sukses Booking
-    Route::get('/booking/{booking}/sukses', [
-        \App\Http\Controllers\BookingController::class,
-        'success'
-    ])->name('bookings.success');
-
-});
