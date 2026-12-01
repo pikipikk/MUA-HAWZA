@@ -246,4 +246,4 @@ Route::get('/brand', function () {
 | - P3: portfolios.index
 | - P4: reviews.index
 | - P5: bookings.create, bookings.index
-*/
+*/ 

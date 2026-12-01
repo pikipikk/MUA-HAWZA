@@ -6,7 +6,6 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 // Pemilik: P2
-// Harga hanya data dummy, silakan sesuaikan.
 class ServiceSeeder extends Seeder
 {
     public function run(): void
