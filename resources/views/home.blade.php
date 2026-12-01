@@ -3,115 +3,122 @@
 @section('title', 'Beranda')
 
 @section('content')
-{{-- Pemilik: P3 --}}
-
-{{-- 1. Galeri portofolio (paling atas) --}}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-    <div class="text-center max-w-2xl mx-auto">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#B8935A]">Portofolio</span>
-        <h1 class="mt-2 font-display text-4xl sm:text-5xl font-bold text-[#3B2A2A]">Hasil Makeup MUA HAWZA</h1>
-        <p class="mt-3 text-sm sm:text-base text-[#3B2A2A]/70">Tata rias halus, tahan lama, dan personal untuk setiap momen spesialmu.</p>
+<div class="container py-5">
+    {{-- 1. Header / Hero --}}
+    <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+        <span class="text-uppercase fw-bold" style="color: var(--mua-gold); letter-spacing: 2px; font-size: 0.8rem;">Portofolio</span>
+        <h1 class="mt-2 font-display fw-bold" style="color: var(--mua-espresso);">Hasil Makeup MUA HAWZA</h1>
+        <p class="mt-3 text-muted">Tata rias halus, tahan lama, dan personal untuk setiap momen spesialmu.</p>
     </div>
 
+    {{-- Grid Portofolio --}}
     @if ($portfolios->isEmpty())
-        <p class="mt-10 text-center text-sm text-[#3B2A2A]/60">Portofolio akan segera hadir.</p>
+        <p class="text-center text-muted mt-4">Portofolio akan segera hadir.</p>
     @else
-        <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div class="row g-4">
             @foreach ($portfolios as $portfolio)
-                <figure class="group relative overflow-hidden rounded-2xl border border-[#F2C9C4] bg-white">
-                    <img src="{{ asset($portfolio->image) }}" alt="{{ $portfolio->title }}" loading="lazy"
-                         class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105">
-                    <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3B2A2A]/85 to-transparent px-3 pb-3 pt-10 text-sm font-semibold text-[#FDF4F2]">
-                        {{ $portfolio->title }}
-                    </figcaption>
-                </figure>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <figure class="position-relative overflow-hidden rounded-3 border bg-white shadow-sm m-0">
+                        <img src="{{ asset($portfolio->image) }}" alt="{{ $portfolio->title }}" loading="lazy"
+                             class="w-100 object-fit-cover" style="aspect-ratio: 1/1;">
+                        <figcaption class="position-absolute bottom-0 start-0 w-100 text-white p-3 fw-semibold" 
+                                    style="background: linear-gradient(to top, rgba(59,42,42,0.9), transparent);">
+                            {{ $portfolio->title }}
+                        </figcaption>
+                    </figure>
+                </div>
             @endforeach
         </div>
     @endif
 
     @if (Route::has('bookings.create'))
-        <div class="mt-8 text-center">
-            <a href="{{ route('bookings.create') }}"
-               class="inline-flex rounded-full bg-[#C9807C] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#3B2A2A]">Booking Sekarang</a>
+        <div class="text-center mt-5">
+            <a href="{{ route('bookings.create') }}" class="btn rounded-pill px-4 py-2 fw-semibold text-white" style="background-color: var(--mua-rose); border: none;">
+                Booking Sekarang
+            </a>
         </div>
     @endif
-</section>
+</div>
 
-{{-- 2. Ringkasan layanan --}}
+{{-- 2. Ringkasan Layanan --}}
 @if ($services->isNotEmpty())
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
-    <div class="flex items-end justify-between gap-4">
+<div class="container py-5 mt-4">
+    <div class="d-flex justify-content-between align-items-end mb-4">
         <div>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#B8935A]">Layanan</span>
-            <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold">Layanan Kami</h2>
+            <span class="text-uppercase fw-bold" style="color: var(--mua-gold); letter-spacing: 2px; font-size: 0.8rem;">Layanan</span>
+            <h2 class="mt-1 font-display fw-bold" style="color: var(--mua-espresso);">Layanan Kami</h2>
         </div>
         @if (Route::has('services.index'))
-            <a href="{{ route('services.index') }}" class="text-sm font-semibold text-[#C9807C] hover:text-[#3B2A2A]">Lihat semua &rarr;</a>
+            <a href="{{ route('services.index') }}" class="text-decoration-none fw-semibold" style="color: var(--mua-rose);">Lihat semua &rarr;</a>
         @endif
     </div>
-    <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    
+    <div class="row g-4">
         @foreach ($services as $service)
-            <div class="overflow-hidden rounded-2xl border border-[#F2C9C4] bg-white shadow-sm">
-                @if ($service->image)
-                    <img src="{{ asset($service->image) }}" alt="{{ $service->name }}" loading="lazy" class="h-44 w-full object-cover">
-                @endif
-                <div class="p-5">
-                    <span class="rounded-full bg-[#F2C9C4]/50 px-3 py-1 text-[11px] font-semibold text-[#3B2A2A]">{{ $service->category }}</span>
-                    <h3 class="mt-3 font-display text-xl font-bold">{{ $service->name }}</h3>
-                    <p class="mt-1 text-sm font-semibold text-[#B8935A]">Rp {{ number_format($service->price, 0, ',', '.') }}</p>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border rounded-4 overflow-hidden">
+                    @if ($service->image)
+                        <img src="{{ asset($service->image) }}" alt="{{ $service->name }}" loading="lazy" class="card-img-top object-fit-cover" style="height: 200px;">
+                    @endif
+                    <div class="card-body p-4">
+                        <span class="badge rounded-pill mb-2" style="background-color: var(--mua-blush); color: var(--mua-espresso);">{{ $service->category }}</span>
+                        <h3 class="h5 fw-bold mt-2" style="color: var(--mua-espresso);">{{ $service->name }}</h3>
+                        <p class="fw-semibold mb-0" style="color: var(--mua-gold);">Rp {{ number_format($service->price, 0, ',', '.') }}</p>
+                    </div>
                 </div>
             </div>
         @endforeach
     </div>
-</section>
+</div>
 @endif
 
-{{-- 3. Brand yang dipakai --}}
+{{-- 3. Brand --}}
 @if ($brands->isNotEmpty())
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
-    <div class="text-center">
-        <span class="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#B8935A]">Produk</span>
-        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold">Brand yang Kami Pakai</h2>
+<div class="container py-5 mt-4">
+    <div class="text-center mb-4">
+        <span class="text-uppercase fw-bold" style="color: var(--mua-gold); letter-spacing: 2px; font-size: 0.8rem;">Produk</span>
+        <h2 class="mt-1 font-display fw-bold" style="color: var(--mua-espresso);">Brand yang Kami Pakai</h2>
     </div>
-    <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    <div class="row g-3 justify-content-center">
         @foreach ($brands as $brand)
-            <div class="flex flex-col items-center rounded-2xl border border-[#F2C9C4] bg-white p-4 text-center">
-                @if ($brand->logo)
-                    <img src="{{ asset($brand->logo) }}" alt="{{ $brand->name }}" loading="lazy" class="h-16 w-16 object-contain">
-                @endif
-                <p class="mt-2 text-sm font-semibold">{{ $brand->name }}</p>
-                @if ($brand->description)
-                    <p class="mt-0.5 text-[11px] text-[#3B2A2A]/60">{{ $brand->description }}</p>
-                @endif
+            <div class="col-4 col-md-3 col-lg-2">
+                <div class="card h-100 text-center p-3 shadow-sm border rounded-4">
+                    @if ($brand->logo)
+                        <img src="{{ asset($brand->logo) }}" alt="{{ $brand->name }}" loading="lazy" class="mx-auto mb-2 object-fit-contain" style="height: 60px;">
+                    @endif
+                    <p class="fw-semibold mb-0 small" style="color: var(--mua-espresso);">{{ $brand->name }}</p>
+                </div>
             </div>
         @endforeach
     </div>
-</section>
+</div>
 @endif
 
-{{-- 4. Potongan testimoni (review-card dari P4) --}}
+{{-- 4. Testimoni --}}
 @if ($reviews->isNotEmpty())
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
-    <div class="flex items-end justify-between gap-4">
+<div class="container py-5 mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
         <div>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#B8935A]">Testimoni</span>
-            <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold">Kata Mereka</h2>
+            <span class="text-uppercase fw-bold" style="color: var(--mua-gold); letter-spacing: 2px; font-size: 0.8rem;">Testimoni</span>
+            <h2 class="mt-1 font-display fw-bold" style="color: var(--mua-espresso);">Kata Mereka</h2>
         </div>
         @if (Route::has('reviews.index'))
-            <a href="{{ route('reviews.index') }}" class="text-sm font-semibold text-[#C9807C] hover:text-[#3B2A2A]">Semua ulasan &rarr;</a>
+            <a href="{{ route('reviews.index') }}" class="text-decoration-none fw-semibold" style="color: var(--mua-rose);">Semua ulasan &rarr;</a>
         @endif
     </div>
-    <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+    <div class="row g-4">
         @foreach ($reviews as $review)
-            <div class="rounded-2xl border border-[#F2C9C4] bg-white p-6 shadow-sm">
-                <p class="text-[#B8935A]" aria-label="Rating {{ $review->rating }} dari 5">
-                    {{ str_repeat('★', (int) $review->rating) }}<span class="text-[#F2C9C4]">{{ str_repeat('★', 5 - (int) $review->rating) }}</span>
-                </p>
-                <p class="mt-3 text-sm leading-relaxed text-[#3B2A2A]/80">“{{ \Illuminate\Support\Str::limit($review->comment, 140) }}”</p>
-                <p class="mt-4 text-sm font-semibold">{{ $review->user_name }}</p>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border rounded-4 p-4">
+                    <p class="fs-5 mb-2" style="color: var(--mua-gold);">
+                        {{ str_repeat('★', (int) $review->rating) }}<span style="color: var(--mua-blush);">{{ str_repeat('★', 5 - (int) $review->rating) }}</span>
+                    </p>
+                    <p class="text-muted small mb-3">“{{ \Illuminate\Support\Str::limit($review->comment, 140) }}”</p>
+                    <p class="fw-bold mb-0" style="color: var(--mua-espresso);">{{ $review->user_name }}</p>
+                </div>
             </div>
         @endforeach
     </div>
-</section>
+</div>
 @endif
 @endsection
