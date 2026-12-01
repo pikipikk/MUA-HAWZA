@@ -2,59 +2,87 @@
 
 @section('title', $service->name)
 
+@push('styles')
+<style>
+    
+    .btn-primary {
+        --bs-btn-bg: var(--mua-rose); --bs-btn-border-color: var(--mua-rose);
+        --bs-btn-hover-bg: #b56d69; --bs-btn-hover-border-color: #b56d69;
+        --bs-btn-active-bg: #b56d69; --bs-btn-active-border-color: #b56d69;
+    }
+    .btn-outline-warning {
+        --bs-btn-color: var(--mua-espresso); --bs-btn-border-color: var(--mua-gold); --bs-btn-bg: #fff;
+        --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--mua-gold); --bs-btn-hover-border-color: var(--mua-gold);
+        --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--mua-gold); --bs-btn-active-border-color: var(--mua-gold);
+    }
+    .table-dark { --bs-table-bg: var(--mua-espresso); --bs-table-color: var(--mua-blush); --bs-table-border-color: var(--mua-espresso); }
+    .text-primary { color: var(--mua-rose) !important; }
+    .text-warning { color: var(--mua-gold) !important; }
+    .badge.text-bg-light { background-color: #fff !important; color: var(--mua-gold) !important; border-color: rgba(184,147,90,.5) !important; }
+    .card { border-color: var(--mua-blush); }
+    .table { --bs-table-hover-bg: rgba(253,244,242,.8); }
+    .breadcrumb { --bs-breadcrumb-divider-color: rgba(59,42,42,.4); --bs-breadcrumb-item-active-color: var(--mua-espresso); }
+    .breadcrumb a:hover, .link-back:hover, a.card:hover .card-title { color: var(--mua-rose) !important; }
+
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+@endpush
+
 @section('content')
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+<section class="container py-4 py-md-5">
     {{-- Breadcrumb --}}
-    <nav class="mb-8 flex flex-wrap items-center gap-2 text-xs font-medium text-[#3B2A2A]/60" aria-label="Breadcrumb">
-        <a href="{{ route('home') }}" class="transition hover:text-[#C9807C]">Beranda</a>
-        <span>/</span>
-        <a href="{{ route('services.index') }}" class="transition hover:text-[#C9807C]">Layanan &amp; Harga</a>
-        <span>/</span>
-        <span class="text-[#3B2A2A]">{{ $service->name }}</span>
+    <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb small mb-4">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-decoration-none text-muted">Beranda</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('services.index') }}" class="text-decoration-none text-muted">Layanan &amp; Harga</a></li>
+            <li class="breadcrumb-item active text-break" aria-current="page">{{ $service->name }}</li>
+        </ol>
     </nav>
 
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+    <div class="row g-4 g-lg-5">
         {{-- Gambar --}}
-        <div class="lg:col-span-6">
-            <div class="relative overflow-hidden rounded-3xl border border-[#F2C9C4] bg-[#F2C9C4]/40 shadow-[0_20px_50px_-24px_rgba(59,42,42,0.25)]">
-                @if ($service->image_url)
-                    <img src="{{ $service->image_url }}" alt="{{ $service->name }}" class="aspect-[4/3] w-full object-cover">
-                @else
-                    <div class="flex aspect-[4/3] w-full items-center justify-center font-display text-8xl font-bold text-[#C9807C]/60">{{ strtoupper(substr($service->name, 0, 1)) }}</div>
-                @endif
-                <span class="absolute left-5 top-5 rounded-full border border-[#B8935A]/50 bg-white/90 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#B8935A] backdrop-blur">
-                    {{ $service->category }}
-                </span>
+        <div class="col-12 col-lg-6">
+            <div class="position-relative overflow-hidden rounded-4 border shadow bg-light" style="border-color: var(--mua-blush) !important;">
+                <div class="ratio ratio-4x3">
+                    @if ($service->image_url)
+                        <img src="{{ $service->image_url }}" alt="{{ $service->name }}" class="object-fit-cover">
+                    @else
+                        <div class="d-flex align-items-center justify-content-center display-1 fw-bold text-primary font-display" style="opacity:.6;">
+                            {{ strtoupper(substr($service->name, 0, 1)) }}
+                        </div>
+                    @endif
+                </div>
+                <span class="badge rounded-pill text-bg-light border position-absolute top-0 start-0 m-3 text-uppercase">{{ $service->category }}</span>
             </div>
         </div>
 
         {{-- Detail --}}
-        <div class="lg:col-span-6 flex flex-col">
-            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#B8935A]">{{ $service->category }}</span>
-            <h1 class="mt-2 font-display text-4xl sm:text-5xl font-bold leading-tight text-[#3B2A2A]">{{ $service->name }}</h1>
+        <div class="col-12 col-lg-6">
+            <div class="small text-uppercase text-warning fw-semibold">{{ $service->category }}</div>
+            <h1 class="display-5 fw-bold font-display mt-1 text-break">{{ $service->name }}</h1>
 
-            <p class="mt-5 font-display text-4xl font-bold text-[#C9807C]">{{ $service->price_formatted }}</p>
-            <p class="mt-1 text-xs text-[#3B2A2A]/55">Belum termasuk biaya transport. Lihat tabel di bawah.</p>
+            <div class="display-6 fw-bold text-primary font-display mt-3">{{ $service->price_formatted }}</div>
+            <div class="small text-muted">Belum termasuk biaya transport. Lihat tabel di bawah.</div>
 
-            <div class="mt-6 border-t border-[#F2C9C4] pt-6">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-[#3B2A2A]">Deskripsi layanan</h2>
-                <p class="mt-3 whitespace-pre-line text-sm sm:text-base leading-relaxed text-[#3B2A2A]/75">{{ $service->description ?: 'Belum ada deskripsi untuk layanan ini. Silakan tanyakan detailnya via WhatsApp.' }}</p>
-            </div>
+            <hr class="my-4">
 
-            <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <h2 class="small text-uppercase fw-semibold">Deskripsi layanan</h2>
+            <p class="text-muted mb-0" style="white-space: pre-line;">{{ $service->description ?: 'Belum ada deskripsi untuk layanan ini. Silakan tanyakan detailnya via WhatsApp.' }}</p>
+
+            <div class="row g-2 mt-4">
                 @if (Route::has('bookings.create'))
-                    <a href="{{ route('bookings.create', ['service' => $service->id]) }}"
-                       class="rounded-full bg-[#C9807C] px-6 py-3.5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#b56d69]">
-                        Booking layanan ini
-                    </a>
+                    <div class="col-12 col-sm-6">
+                        <a href="{{ route('bookings.create', ['service' => $service->id]) }}"
+                           class="btn btn-primary btn-lg rounded-pill w-100 fs-6">Booking layanan ini</a>
+                    </div>
                 @endif
-                <a href="{{ $service->whatsapp_url }}" target="_blank" rel="noopener noreferrer"
-                   class="rounded-full border border-[#B8935A] bg-white px-6 py-3.5 text-center text-sm font-semibold text-[#3B2A2A] transition hover:bg-[#B8935A] hover:text-white {{ Route::has('bookings.create') ? '' : 'sm:col-span-2' }}">
-                    Tanya via WhatsApp
-                </a>
+                <div class="col-12 {{ Route::has('bookings.create') ? 'col-sm-6' : '' }}">
+                    <a href="{{ $service->whatsapp_url }}" target="_blank" rel="noopener noreferrer"
+                       class="btn btn-outline-warning btn-lg rounded-pill w-100 fs-6">Tanya via WhatsApp</a>
+                </div>
             </div>
 
-            <a href="{{ route('services.index') }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#3B2A2A]/70 transition hover:text-[#C9807C]">
+            <a href="{{ route('services.index') }}" class="link-back d-inline-block mt-4 small fw-semibold text-muted text-decoration-none">
                 &larr; Kembali ke semua layanan
             </a>
         </div>
@@ -62,26 +90,26 @@
 
     {{-- Biaya transport --}}
     @if ($transportFees->isNotEmpty())
-        <div class="mt-16">
-            <h2 class="font-display text-3xl font-bold text-[#3B2A2A]">Biaya Transport</h2>
-            <p class="mt-1 text-sm text-[#3B2A2A]/70">Tambahan biaya sesuai jarak dari studio ke lokasi acara.</p>
+        <div class="mt-5 pt-3">
+            <h2 class="h2 fw-bold font-display mb-1">Biaya Transport</h2>
+            <p class="text-muted small">Tambahan biaya sesuai jarak dari studio ke lokasi acara.</p>
 
-            <div class="mt-5 max-w-3xl overflow-hidden rounded-3xl border border-[#F2C9C4] bg-white shadow-sm">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
-                        <thead class="bg-[#3B2A2A] text-[11px] uppercase tracking-wider text-[#F2C9C4]">
+            <div class="card shadow-sm overflow-hidden rounded-4" style="max-width: 768px;">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
                             <tr>
-                                <th class="px-6 py-4 font-semibold">Area</th>
-                                <th class="px-6 py-4 font-semibold text-right">Biaya</th>
-                                <th class="px-6 py-4 font-semibold">Keterangan</th>
+                                <th scope="col">Area</th>
+                                <th scope="col" class="text-end">Biaya</th>
+                                <th scope="col">Keterangan</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-[#F2C9C4]/50">
+                        <tbody>
                             @foreach ($transportFees as $f)
-                                <tr class="hover:bg-[#FDF4F2]/60 transition">
-                                    <td class="px-6 py-4 font-semibold text-[#3B2A2A]">{{ $f->area }}</td>
-                                    <td class="px-6 py-4 text-right whitespace-nowrap font-semibold {{ $f->fee > 0 ? 'text-[#C9807C]' : 'text-[#B8935A]' }}">{{ $f->fee_formatted }}</td>
-                                    <td class="px-6 py-4 text-[#3B2A2A]/70">{{ $f->notes ?: '-' }}</td>
+                                <tr>
+                                    <td class="fw-semibold">{{ $f->area }}</td>
+                                    <td class="text-end text-nowrap fw-semibold {{ $f->fee > 0 ? 'text-primary' : 'text-warning' }}">{{ $f->fee_formatted }}</td>
+                                    <td class="text-muted">{{ $f->notes ?: '-' }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -93,16 +121,19 @@
 
     {{-- Layanan lain di kategori yang sama --}}
     @if ($related->isNotEmpty())
-        <div class="mt-16">
-            <h2 class="font-display text-3xl font-bold text-[#3B2A2A]">Layanan {{ $service->category }} Lainnya</h2>
-            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-5 pt-3">
+            <h2 class="h2 fw-bold font-display">Layanan {{ $service->category }} Lainnya</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-md-4 mt-1">
                 @foreach ($related as $r)
-                    <a href="{{ route('services.show', $r) }}"
-                       class="group flex flex-col rounded-3xl border border-[#F2C9C4] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#C9807C]">
-                        <h3 class="font-display text-2xl font-bold text-[#3B2A2A] transition group-hover:text-[#C9807C]">{{ $r->name }}</h3>
-                        <p class="mt-2 flex-1 text-sm leading-relaxed text-[#3B2A2A]/70 line-clamp-2">{{ $r->description }}</p>
-                        <p class="mt-4 font-display text-2xl font-bold text-[#C9807C]">{{ $r->price_formatted }}</p>
-                    </a>
+                    <div class="col">
+                        <a href="{{ route('services.show', $r) }}" class="card h-100 shadow-sm rounded-4 text-decoration-none text-reset">
+                            <div class="card-body d-flex flex-column p-4">
+                                <h3 class="card-title h4 fw-bold font-display text-break">{{ $r->name }}</h3>
+                                <p class="text-muted small flex-grow-1 line-clamp-2">{{ $r->description }}</p>
+                                <div class="fs-4 fw-bold text-primary font-display mt-2">{{ $r->price_formatted }}</div>
+                            </div>
+                        </a>
+                    </div>
                 @endforeach
             </div>
         </div>
