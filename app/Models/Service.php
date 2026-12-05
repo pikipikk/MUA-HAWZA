@@ -23,19 +23,18 @@ class Service extends Model
         return $this->hasMany(Review::class);
     }
 
-    // Rp 250.000
     public function getPriceFormattedAttribute(): string
     {
         return 'Rp '.number_format($this->price, 0, ',', '.');
     }
 
-    // null kalau belum ada gambar, view menampilkan placeholder sendiri
+   
     public function getImageUrlAttribute(): ?string
     {
         return $this->image ? asset($this->image) : null;
     }
 
-    // Gabungan foto utama + kumpulan foto tambahan untuk galeri geser di katalog
+    
     public function getGalleryUrlsAttribute(): array
     {
         $urls = [];
@@ -54,18 +53,14 @@ class Service extends Model
         return $urls;
     }
 
-    // Tombol "Tanya via WhatsApp" di katalog (nomor dari config/booking.php)
     public function getWhatsappUrlAttribute(): string
     {
-        $message = "Halo kak, saya ingin bertanya tentang layanan {$this->name}. Apakah masih tersedia?";
+        $message = "Halo kak, saya ingin bertanya tentang layanan {$this->name}. Apakah tersedia?";
 
         return 'https://wa.me/'.config('booking.wa_number').'?text='.rawurlencode($message);
     }
 
-    /**
-     * Ambil semua layanan dari database.
-     * Jika tabel masih kosong, otomatis isi data bawaan sekali saja.
-     */
+ 
     public static function getAllOrInit()
     {
         if (static::count() === 0) {
@@ -84,9 +79,6 @@ class Service extends Model
         return static::orderBy('id')->get();
     }
 
-    /**
-     * Daftar data bawaan layanan MUA HAWZA.
-     */
     public static function curatedList(): array
     {
         return [
@@ -102,14 +94,14 @@ class Service extends Model
                 'category'    => 'Sekolah',
                 'price'       => 80000,
                 'description' => 'Riasan yang manis, playful, dan fotogenik untuk mengabadikan momen buku tahunan sekolah. Fokus pada perona pipi yang segar, riasan mata ekspresif, serta base makeup yang menyatu halus di kulit remaja agar tetap glowing di bawah pencahayaan luar ruangan maupun studio. Kisaran harga Rp80.000 – Rp100.000.',
-                'photos'      => ['images/yearbook.png', 'images/yearbook2.png'],
+                'photos'      => ['images/yearbook.png', 'images/yearbook2.png','images/yearbook3.png'],
             ],
             [
                 'name'        => 'Photoshoot',
                 'category'    => 'Photoshoot',
                 'price'       => 100000,
                 'description' => 'Riasan berpresisi tinggi dengan teknik sculpting, highlight, dan kontur tegas yang diformulasikan khusus agar wajah tidak terlihat pucat atau datar di depan lensa kamera maupun lampu flash studio. Warna dan dimensi riasan disesuaikan dengan konsep pemotretan (editorial, katalog, maupun potret personal).',
-                'photos'      => ['images/halloween2.jpeg'],
+                'photos'      => ['images/halloween2.jpeg', 'images/photo.png'],
             ],
             [
                 'name'        => 'Karnaval',
@@ -122,22 +114,22 @@ class Service extends Model
                 'name'        => 'Wisuda',
                 'category'    => 'Wisuda',
                 'price'       => 120000,
-                'description' => 'Riasan yang elegan dengan ketahanan ekstra (long-wear) agar wajah tetap flawless dan tidak mudah luntur sepanjang acara. Perpaduan complexion mulus dengan riasan mata lembut yang bikin wajah tampak cerah berkelas di balik toga.',
-                'photos'      => ['images/wisudaa.jpeg', 'images/wisuda2.jpeg'],
+                'description' => 'Riasan yang elegan dengan ketahanan ekstra agar wajah tetap flawless dan tidak mudah luntur sepanjang acara. Perpaduan complexion mulus dengan riasan mata lembut yang bikin wajah tampak cerah berkelas di balik toga.',
+                'photos'      => ['images/wisudaa.jpeg', 'images/wisuda2.jpeg','images/wisuda-3.png'],
             ],
             [
                 'name'        => 'Lamaran',
                 'category'    => 'Pernikahan',
                 'price'       => 135000,
                 'description' => 'Riasan romantis bernuansa manis dan anggun untuk momen spesial pertunangan. Menekankan tampilan kulit sehat bercahaya dengan gradasi eyeshadow hangat dan riasan bibir memikat yang selaras dengan kebaya maupun busana lamaranmu, sehingga tampak memukau saat sesi tukar cincin.',
-                'photos'      => ['images/lamaran.jpeg', 'images/lamaran2.jpeg'],
+                'photos'      => ['images/lamaran2.jpeg', 'images/lamaran.jpeg','images/lamaran.png'],
             ],
             [
                 'name'        => 'Unduh Mantu',
                 'category'    => 'Pernikahan',
                 'price'       => 150000,
                 'description' => 'Riasan spesial bernuansa mewah dan berwibawa untuk acara resepsi keluarga maupun prosesi unduh mantu. Menggunakan teknik complexion berdaya tutup optimal yang halus namun tetap nyaman dipakai berjam-jam menyapa tamu, dipadukan dengan riasan mata tegas dan elegan agar aura pengantin atau tuan rumah tampil maksimal.',
-                'photos'      => ['images/unduhmantu.png', 'images/unduhmantu2.png'],
+                'photos'      => ['images/unduhmantu.png', 'images/unduhmantu2.png','images/unduhmantuu.png'],
             ],
         ];
     }

@@ -47,7 +47,7 @@
         <label for="image" class="form-label fw-semibold">Foto Utama</label>
         <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp"
                class="form-control @error('image') is-invalid @enderror">
-        <div class="form-text">Foto sampul untuk kartu layanan. JPG, PNG, atau WEBP (maks. 2 MB).</div>
+        <div class="form-text">Foto sampul untuk kartu layanan. JPG, PNG, atau WEBP (maks. 10 MB).</div>
         @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
 
         @if (! empty($service->image))
@@ -64,7 +64,7 @@
         <label for="images" class="form-label fw-semibold">Kumpulan Foto Layanan (Bisa Pilih Banyak)</label>
         <input type="file" id="images" name="images[]" multiple accept="image/png,image/jpeg,image/webp"
                class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
-        <div class="form-text">Tahan tombol <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> saat memilih file untuk mengunggah beberapa foto sekaligus (maks. 2 MB per foto).</div>
+        <div class="form-text">Tahan tombol <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> saat memilih file untuk mengunggah beberapa foto sekaligus (maks. 10 MB per foto).</div>
         @error('images')<div class="invalid-feedback">{{ $message }}</div>@enderror
         @error('images.*')<div class="invalid-feedback">{{ $message }}</div>@enderror
 

@@ -8,16 +8,15 @@ class StoreServiceRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // akses dibatasi middleware role:admin di routes
+        return true; 
     }
 
     public function rules(): array
     {
         return [
-            // ... aturan name, category, price, description yang sudah ada biarkan tetap ...
-            'image'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'images'          => ['nullable', 'array'],
-            'images.*'        => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'images.*'        => ['image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'remove_images'   => ['nullable', 'array'],
             'remove_images.*' => ['string'],
         ];
@@ -26,11 +25,12 @@ class StoreServiceRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'name' => 'nama layanan',
-            'category' => 'kategori',
+            'name'        => 'nama layanan',
+            'category'    => 'kategori',
             'description' => 'deskripsi',
-            'price' => 'harga',
-            'image' => 'gambar',
+            'price'       => 'harga',
+            'image'       => 'gambar',
+            'images.*'    => 'gambar',
         ];
     }
 }

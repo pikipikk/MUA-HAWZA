@@ -62,7 +62,7 @@ class ServiceController extends Controller
 
         $currentImages = $service->images ?? [];
 
-        // Hapus foto lama yang dicentang oleh admin
+        // Hapus foto lama
         $removeImages = $request->input('remove_images', []);
         if (! empty($removeImages)) {
             foreach ($removeImages as $oldPath) {
@@ -118,7 +118,7 @@ class ServiceController extends Controller
         return 'uploads/'.$name;
     }
 
-    // Hanya hapus file hasil upload
+    //hapus file hasil upload
     private function deleteImage(?string $path): void
     {
         if ($path && str_starts_with($path, 'uploads/') && is_file(public_path($path))) {

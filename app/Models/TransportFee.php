@@ -13,10 +13,6 @@ class TransportFee extends Model
         return $this->fee > 0 ? 'Rp '.number_format($this->fee, 0, ',', '.') : 'Gratis';
     }
 
-    /**
-     * Ambil semua tarif transport dari database.
-     * Jika tabel masih kosong, otomatis isi data bawaan sekali saja.
-     */
     public static function getAllOrInit()
     {
         if (static::count() === 0) {
@@ -28,9 +24,6 @@ class TransportFee extends Model
         return static::orderBy('fee')->get();
     }
 
-    /**
-     * Daftar data bawaan biaya transport MUA HAWZA.
-     */
     public static function curatedList(): array
     {
         return [

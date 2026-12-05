@@ -4,11 +4,29 @@
 
 @push('styles')
 <style>
+    /* 0. Latar Belakang Halaman Gradasi */
+    html, body {
+        background: linear-gradient(160deg, #fffdf9 0%, #f9dfda 35%, #f5e6d3 70%, #f3d2cd 100%) !important;
+        min-height: 100vh;
+    }
+    main {
+        background: transparent !important;
+    }
+    .catalog-page-bg {
+        background:
+            radial-gradient(circle at 10% 12%, rgba(244, 194, 188, 0.55) 0%, transparent 40%),
+            radial-gradient(circle at 90% 30%, rgba(212, 175, 118, 0.32) 0%, transparent 45%),
+            radial-gradient(circle at 15% 78%, rgba(212, 175, 118, 0.28) 0%, transparent 45%),
+            radial-gradient(circle at 85% 88%, rgba(244, 194, 188, 0.50) 0%, transparent 42%);
+        min-height: 100vh;
+    }
+
     /* 1. Filter Kategori */
     .btn-cat {
-        background: #fff;
+        background: rgba(255, 255, 255, 0.9);
         color: var(--mua-espresso);
         border: 1px solid rgba(184, 147, 90, 0.45);
+        backdrop-filter: blur(4px);
     }
     .btn-cat.active, .btn-cat:hover {
         background: var(--mua-espresso);
@@ -47,7 +65,7 @@
         scroll-snap-align: start;
         display: flex;
         flex-direction: column;
-        background: #fff;
+        background: rgba(255, 255, 255, 0.95);
         border: 1.5px solid rgba(184, 147, 90, 0.35);
         border-radius: 1.35rem 0.65rem 1.35rem 0.65rem;
         padding: 0.75rem;
@@ -57,6 +75,7 @@
     }
     .service-card-item:hover, .service-card-item.active {
         transform: translateY(-4px);
+        background: #fff;
         border-color: var(--mua-gold);
         box-shadow: 0 10px 24px rgba(59, 42, 42, 0.12);
     }
@@ -207,6 +226,7 @@
     $first = $servicesData->first();
 @endphp
 
+<div class="catalog-page-bg">
 <section class="container py-5">
     {{-- 1. Judul & Filter Kategori --}}
     <div class="text-center mb-4">
@@ -327,17 +347,20 @@
                         </span>
 
                         {{-- Nama Layanan --}}
-                        <h2 class="font-display fw-bold mb-1" style="color: var(--mua-espresso); font-size: clamp(2.1rem, 3.5vw, 2.85rem); line-height: 1.1;" id="detailName">
+                        <h2 class="font-display fw-bold mb-2" style="color: var(--mua-espresso); font-size: clamp(2.1rem, 3.5vw, 2.85rem); line-height: 1.1;" id="detailName">
                             {{ $first['name'] }}
                         </h2>
 
-                        {{-- Harga Paket & Link Jump Transport --}}
+                        {{-- Keterangan Harga Mulai Dari & Nominal Harga --}}
                         <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
+                            <span class="font-display fst-italic" style="font-size: 1.28rem; color: var(--mua-espresso); letter-spacing: 0.3px;">
+                                Harga mulai dari
+                            </span>
                             <span class="font-display fw-bold" style="color: var(--mua-rose); font-size: 2.15rem; line-height: 1.15;" id="detailPrice">
                                 {{ $first['price'] }}
                             </span>
                             <span class="small text-muted">
-                                &bull; Gratis transport 0–5 km &bull;
+                                &bull;
                                 <a href="#biaya-transport"
                                    onclick="event.preventDefault(); document.getElementById('biaya-transport').scrollIntoView({ behavior: 'smooth' });"
                                    class="fw-semibold text-decoration-none"
@@ -353,7 +376,7 @@
                         <div class="small text-uppercase fw-bold mb-2" style="color: var(--mua-gold); letter-spacing: 1px;">
                             Deskripsi Detail Layanan
                         </div>
-                        <p class="text-muted mb-3" style="line-height: 1.8; font-size: 0.98rem;" id="detailDescription">
+                        <p class="text-muted mb-3" style="line-height: 1.85; font-size: 0.96rem; text-align: justify;" id="detailDescription">
                             {{ $first['description'] }}
                         </p>
 
@@ -430,6 +453,7 @@
         </div>
     </div>
 </section>
+</div>
 
 {{-- 5. Modal Preview Foto Layar Penuh (Muncul saat foto diketuk) --}}
 <div class="modal fade" id="photoPreviewModal" tabindex="-1" aria-hidden="true">
