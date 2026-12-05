@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PortfolioController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\TransportFeeController;
 use App\Http\Controllers\Api\ScheduleEventController;
@@ -124,7 +125,17 @@ Route::prefix('admin')
         | P4 - Kelola Reviews Admin
         |--------------------------------------------------------------------------
         */
-        // Route P4 Admin akan ditambahkan setelah AdminReviewController dibuat.
+        Route::get('/reviews', [AdminReviewController::class, 'index'])
+            ->name('reviews.index');
+
+        Route::get('/reviews/{review}/edit', [AdminReviewController::class, 'edit'])
+            ->name('reviews.edit');
+
+        Route::put('/reviews/{review}', [AdminReviewController::class, 'update'])
+            ->name('reviews.update');
+
+        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])
+            ->name('reviews.destroy');
 
         /*
         |--------------------------------------------------------------------------
@@ -195,23 +206,18 @@ Route::get('/ulasan', [ReviewController::class, 'index'])
 // Route khusus pengguna yang sudah login
 Route::middleware('auth')->group(function () {
 
-    // Menampilkan form tambah ulasan
     Route::get('/ulasan/tulis', [ReviewController::class, 'create'])
         ->name('reviews.create');
 
-    // Menyimpan ulasan baru
     Route::post('/ulasan', [ReviewController::class, 'store'])
         ->name('reviews.store');
 
-    // Menampilkan form edit ulasan
     Route::get('/ulasan/{review}/edit', [ReviewController::class, 'edit'])
         ->name('reviews.edit');
 
-    // Memperbarui ulasan
     Route::put('/ulasan/{review}', [ReviewController::class, 'update'])
         ->name('reviews.update');
 
-    // Menghapus ulasan
     Route::delete('/ulasan/{review}', [ReviewController::class, 'destroy'])
         ->name('reviews.destroy');
 
