@@ -237,7 +237,6 @@ Route::get('/brand', function () {
         'reviews'            => collect(),
     ]);
 })->name('brands.index');
-});
 
 
 

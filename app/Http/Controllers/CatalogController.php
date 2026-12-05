@@ -11,6 +11,10 @@ class CatalogController extends Controller
 {
     public function index(Request $request): View
     {
+        // Otomatis mengisi tabel services & transport_fees jika masih kosong
+        Service::getAllOrInit();
+        TransportFee::getAllOrInit();
+
         $category = $request->query('kategori');
 
         $services = Service::query()

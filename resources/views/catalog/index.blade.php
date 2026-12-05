@@ -191,15 +191,16 @@
 @php
     $shapes = ['shape-arch', 'shape-petal', 'shape-crest'];
 
+    // Ambil langsung dari variabel $services yang dikirim CatalogController (dari database)
     $servicesData = $services->values()->map(function ($s) {
         return [
-            'name' => $s->name,
-            'category' => $s->category,
+            'name'        => $s->name,
+            'category'    => $s->category,
             'description' => $s->description ?: 'Layanan tata rias profesional dari MUA HAWZA.',
-            'price' => $s->price_formatted,
-            'photos' => $s->gallery_urls,
+            'price'       => $s->price_formatted,
+            'photos'      => $s->gallery_urls,
             'booking_url' => Route::has('bookings.create') ? route('bookings.create', ['service' => $s->id]) : '#',
-            'wa_url' => $s->whatsapp_url,
+            'wa_url'      => $s->whatsapp_url,
         ];
     });
 
@@ -230,6 +231,12 @@
                     {{ $c }}
                 </a>
             @endforeach
+            <a href="#biaya-transport"
+               onclick="event.preventDefault(); document.getElementById('biaya-transport').scrollIntoView({ behavior: 'smooth' });"
+               class="btn btn-sm rounded-pill px-3"
+               style="background: var(--mua-blush); color: var(--mua-espresso); border: 1px solid var(--mua-gold); font-weight: 600;">
+                Info Biaya Transport &darr;
+            </a>
         </div>
     </div>
 
@@ -324,13 +331,19 @@
                             {{ $first['name'] }}
                         </h2>
 
-                        {{-- Harga Paket --}}
+                        {{-- Harga Paket & Link Jump Transport --}}
                         <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
                             <span class="font-display fw-bold" style="color: var(--mua-rose); font-size: 2.15rem; line-height: 1.15;" id="detailPrice">
                                 {{ $first['price'] }}
                             </span>
                             <span class="small text-muted">
-                                &bull; Belum termasuk biaya transport <em>home service</em>
+                                &bull; Gratis transport 0–5 km &bull;
+                                <a href="#biaya-transport"
+                                   onclick="event.preventDefault(); document.getElementById('biaya-transport').scrollIntoView({ behavior: 'smooth' });"
+                                   class="fw-semibold text-decoration-none"
+                                   style="color: var(--mua-rose); border-bottom: 1px dashed var(--mua-rose);">
+                                    Lihat tarif transport &darr;
+                                </a>
                             </span>
                         </div>
 
@@ -366,38 +379,54 @@
         </div>
     @endif
 
-    {{-- 4. Tabel Biaya Transport --}}
-    <div class="mt-5 pt-3">
-        <h2 class="font-display fw-bold text-center mb-1" style="color: var(--mua-espresso);">Biaya Transport</h2>
-        <p class="text-muted small text-center mb-4">Tambahan biaya menyesuaikan jarak dari studio MUA HAWZA ke lokasi acara.</p>
-
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mx-auto" style="max-width: 820px; border: 1px solid rgba(184, 147, 90, 0.35) !important;">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead style="background: var(--mua-espresso); color: var(--mua-cream);">
-                        <tr>
-                            <th class="py-3 px-4">Area / Jarak</th>
-                            <th class="py-3 px-4 text-end">Biaya</th>
-                            <th class="py-3 px-4">Keterangan</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($transportFees as $f)
-                            <tr>
-                                <td class="px-4 fw-semibold">{{ $f->area }}</td>
-                                <td class="px-4 text-end fw-bold" style="color: var(--mua-rose);">
-                                    {{ $f->fee > 0 ? $f->fee_formatted : 'Gratis' }}
-                                </td>
-                                <td class="px-4 text-muted small">{{ $f->notes ?: '-' }}</td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="3" class="text-center text-muted py-4">Belum ada data biaya transport.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+    {{-- 4. Tabel Biaya Transport (Mengambil langsung dari $transportFees di database) --}}
+    <div id="biaya-transport" class="mt-5 pt-3" style="scroll-margin-top: 90px;">
+        <div class="mx-auto p-4 p-md-5 rounded-4 shadow-sm"
+             style="max-width: 820px; background: linear-gradient(180deg, #ffffff 0%, var(--mua-cream) 100%); border: 1.5px solid rgba(184, 147, 90, 0.55);">
+            
+            {{-- Header dengan Ikon Lokasi --}}
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2"
+                     style="width: 46px; height: 46px; background: var(--mua-blush); color: var(--mua-espresso); border: 1px solid var(--mua-gold);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                <h2 class="font-display fw-bold mb-1" style="color: var(--mua-espresso);">Biaya Transport</h2>
+                <p class="text-muted small mb-0">Tambahan biaya menyesuaikan jarak dari studio MUA HAWZA ke lokasi acara.</p>
             </div>
+
+            {{-- Tabel Tarif --}}
+            <div class="card border-0 rounded-4 overflow-hidden" style="border: 1px solid rgba(184, 147, 90, 0.35) !important;">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead style="background: var(--mua-espresso); color: var(--mua-cream);">
+                            <tr>
+                                <th class="py-3 px-4">Area / Jarak</th>
+                                <th class="py-3 px-4 text-end">Biaya</th>
+                                <th class="py-3 px-4">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($transportFees as $f)
+                                <tr>
+                                    <td class="px-4 fw-semibold" style="color: var(--mua-espresso);">{{ $f->area }}</td>
+                                    <td class="px-4 text-end fw-bold" style="color: var(--mua-rose);">
+                                        {{ $f->fee_formatted }}
+                                    </td>
+                                    <td class="px-4 text-muted small">{{ $f->notes ?: '-' }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-4">Belum ada data biaya transport.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
