@@ -26,11 +26,20 @@ class ServiceController extends Controller
 
     public function store(StoreServiceRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except('image');
+        $data = $request->safe()->except(['image', 'images', 'remove_images']);
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->storeImage($request->file('image'));
         }
+
+        // Simpan kumpulan foto tambahan
+        $galleryPaths = [];
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $file) {
+                $galleryPaths[] = $this->storeImage($file);
+            }
+        }
+        $data['images'] = $galleryPaths;
 
         Service::create($data);
 
@@ -44,12 +53,32 @@ class ServiceController extends Controller
 
     public function update(StoreServiceRequest $request, Service $service): RedirectResponse
     {
-        $data = $request->safe()->except('image');
+        $data = $request->safe()->except(['image', 'images', 'remove_images']);
 
         if ($request->hasFile('image')) {
             $this->deleteImage($service->image);
             $data['image'] = $this->storeImage($request->file('image'));
         }
+
+        $currentImages = $service->images ?? [];
+
+        // Hapus foto lama yang dicentang oleh admin
+        $removeImages = $request->input('remove_images', []);
+        if (! empty($removeImages)) {
+            foreach ($removeImages as $oldPath) {
+                $this->deleteImage($oldPath);
+            }
+            $currentImages = array_values(array_diff($currentImages, $removeImages));
+        }
+
+        // Tambahkan foto-foto baru yang baru diunggah
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $file) {
+                $currentImages[] = $this->storeImage($file);
+            }
+        }
+
+        $data['images'] = $currentImages;
 
         $service->update($data);
 
@@ -58,12 +87,17 @@ class ServiceController extends Controller
 
     public function destroy(Service $service): RedirectResponse
     {
-
         if (DB::table('bookings')->where('service_id', $service->id)->exists()) {
             return back()->with('error', 'Layanan ini sudah dipakai di data booking, jadi tidak bisa dihapus.');
         }
 
         $this->deleteImage($service->image);
+
+        // Hapus juga seluruh kumpulan foto tambahan saat layanan dihapus
+        foreach ($service->images ?? [] as $path) {
+            $this->deleteImage($path);
+        }
+
         $service->delete();
 
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil dihapus.');

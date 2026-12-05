@@ -4,166 +4,541 @@
 
 @push('styles')
 <style>
-    .btn-primary {
-        --bs-btn-bg: var(--mua-rose); --bs-btn-border-color: var(--mua-rose);
-        --bs-btn-hover-bg: #b56d69; --bs-btn-hover-border-color: #b56d69;
-        --bs-btn-active-bg: #b56d69; --bs-btn-active-border-color: #b56d69;
+    /* 1. Filter Kategori */
+    .btn-cat {
+        background: #fff;
+        color: var(--mua-espresso);
+        border: 1px solid rgba(184, 147, 90, 0.45);
     }
-    .btn-outline-secondary {  
-        --bs-btn-color: rgba(59,42,42,.8); --bs-btn-border-color: var(--mua-blush); --bs-btn-bg: #fff;
-        --bs-btn-hover-color: var(--mua-rose); --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: var(--mua-rose);
-        --bs-btn-active-color: var(--mua-rose); --bs-btn-active-bg: #fff; --bs-btn-active-border-color: var(--mua-rose);
+    .btn-cat.active, .btn-cat:hover {
+        background: var(--mua-espresso);
+        color: var(--mua-cream);
+        border-color: var(--mua-gold);
     }
-    .btn-outline-warning {  
-        --bs-btn-color: var(--mua-espresso); --bs-btn-border-color: var(--mua-gold); --bs-btn-bg: #fff;
-        --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--mua-gold); --bs-btn-hover-border-color: var(--mua-gold);
-        --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--mua-gold); --bs-btn-active-border-color: var(--mua-gold);
-    }
-    .table-dark { --bs-table-bg: var(--mua-espresso); --bs-table-color: var(--mua-blush); --bs-table-border-color: var(--mua-espresso); }
-    .text-bg-dark { background-color: var(--mua-espresso) !important; }
-    .text-primary { color: var(--mua-rose) !important; }
-    .text-warning { color: var(--mua-gold) !important; }
-    .badge.text-bg-light { background-color: #fff !important; color: var(--mua-gold) !important; border-color: rgba(184,147,90,.5) !important; }
-    .badge.text-bg-success { background-color: rgba(184,147,90,.12) !important; color: var(--mua-gold) !important; border: 1px solid rgba(184,147,90,.4); }
-    .card { border-color: var(--mua-blush); }
-    .table { --bs-table-hover-bg: rgba(253,244,242,.8); }
 
+    /* 2. Deretan Card Layanan Bergulir Horizontal */
+    .carousel-track {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding: 0.5rem 0.25rem 1rem;
+        scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
 
-    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .carousel-arrow {
+        position: absolute;
+        top: 42%;
+        transform: translateY(-50%);
+        z-index: 5;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--mua-espresso);
+        color: var(--mua-cream);
+        border: 1px solid var(--mua-gold);
+    }
+    .carousel-arrow:hover { background: var(--mua-rose); color: #fff; border-color: var(--mua-rose); }
+
+    .service-card-item {
+        flex: 0 0 215px;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border: 1.5px solid rgba(184, 147, 90, 0.35);
+        border-radius: 1.35rem 0.65rem 1.35rem 0.65rem;
+        padding: 0.75rem;
+        text-align: left;
+        white-space: normal;
+        transition: all 0.2s ease;
+    }
+    .service-card-item:hover, .service-card-item.active {
+        transform: translateY(-4px);
+        border-color: var(--mua-gold);
+        box-shadow: 0 10px 24px rgba(59, 42, 42, 0.12);
+    }
+    .service-card-item.active { border-width: 2px; }
+
+    /* Variasi Frame Foto Card Atas */
+    .card-photo-box {
+        height: 185px;
+        overflow: hidden;
+        background: linear-gradient(145deg, var(--mua-blush) 0%, var(--mua-rose) 100%);
+        position: relative;
+    }
+    .shape-arch  { border-radius: 4.5rem 4.5rem 1rem 1rem; }
+    .shape-petal { border-radius: 1rem 3.25rem 1rem 2.25rem; }
+    .shape-crest { border-radius: 3.25rem 1rem 2.25rem 1rem; }
+    .card-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+
+    /* 3. Detail Layanan Dua Warna (Bingkai Espresso + Panel Detail Cream) */
+    .detail-split-wrap {
+        scroll-margin-top: 85px;
+    }
+
+    /* Sisi Kiri: Bingkai Foto dengan Warna Espresso & Gold */
+    .detail-photo-stage {
+        background: var(--mua-espresso);
+        border: 1.5px solid var(--mua-gold);
+        border-radius: 2rem;
+        box-shadow: 0 20px 44px rgba(59, 42, 42, 0.18);
+    }
+    .detail-gallery-wrap {
+        position: relative;
+        height: 500px;
+        border-radius: 5.5rem 1.25rem 1.25rem 1.25rem;
+        overflow: hidden;
+        background: linear-gradient(145deg, var(--mua-blush) 0%, var(--mua-rose) 100%);
+        border: 1px solid rgba(184, 147, 90, 0.5);
+    }
+    .detail-photo-track {
+        display: flex;
+        height: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+    }
+    .detail-photo-track::-webkit-scrollbar { display: none; }
+
+    .detail-photo-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100%;
+        scroll-snap-align: start;
+    }
+    .detail-photo-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+        cursor: zoom-in;
+        transition: transform 0.3s ease;
+    }
+    .detail-photo-slide img:hover { transform: scale(1.02); }
+
+    /* Sisi Kanan: Panel Informasi Menyatu di Samping Bingkai Foto */
+    .detail-info-card {
+        background: linear-gradient(135deg, #ffffff 0%, var(--mua-cream) 100%);
+        border: 1px solid rgba(184, 147, 90, 0.45);
+        border-left: 0;
+        border-radius: 0 2rem 2rem 0;
+        box-shadow: 0 16px 36px rgba(59, 42, 42, 0.08);
+        min-height: 485px;
+    }
+
+    .gallery-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 4;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(59, 42, 42, 0.82);
+        color: var(--mua-cream);
+        border: 1px solid var(--mua-gold);
+    }
+    .gallery-nav-btn:hover { background: var(--mua-rose); color: #fff; border-color: var(--mua-rose); }
+
+    .gallery-counter-pill {
+        position: absolute;
+        bottom: 14px;
+        right: 16px;
+        z-index: 4;
+        background: rgba(59, 42, 42, 0.85);
+        color: var(--mua-cream);
+        border: 1px solid rgba(184, 147, 90, 0.6);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+    }
+
+    .btn-mua-primary {
+        background: var(--mua-rose);
+        color: #fff;
+        border: 1px solid var(--mua-rose);
+        font-weight: 600;
+    }
+    .btn-mua-primary:hover { background: var(--mua-espresso); border-color: var(--mua-gold); color: var(--mua-cream); }
+
+    .btn-mua-outline {
+        background: #fff;
+        color: var(--mua-espresso);
+        border: 1px solid var(--mua-gold);
+        font-weight: 600;
+    }
+    .btn-mua-outline:hover { background: var(--mua-blush); color: var(--mua-espresso); border-color: var(--mua-rose); }
+
+    @media (max-width: 991.98px) {
+        .detail-photo-stage { border-radius: 1.75rem 1.75rem 0 0; }
+        .detail-gallery-wrap { height: 400px; border-radius: 4.5rem 1.25rem 1.25rem 1.25rem; }
+        .detail-info-card {
+            min-height: auto;
+            border-left: 1px solid rgba(184, 147, 90, 0.45);
+            border-top: 0;
+            border-radius: 0 0 1.75rem 1.75rem;
+        }
+    }
 </style>
 @endpush
 
 @section('content')
-{{-- Hero --}}
-<section class="border-bottom">
-    <div class="container py-5 text-center">
-        <span class="badge rounded-pill text-bg-light border text-uppercase px-3 py-2">Layanan &amp; Harga</span>
-        <h1 class="display-5 fw-bold font-display mt-3">Pilih Paket Makeup untuk Momen Istimewamu</h1>
-        <p class="lead text-muted mx-auto mb-0" style="max-width: 672px;">
-            Semua harga dalam rupiah. Biaya transport dihitung terpisah sesuai jarak dari lokasi kami.
-        </p>
-    </div>
-</section>
+@php
+    $shapes = ['shape-arch', 'shape-petal', 'shape-crest'];
+
+    $servicesData = $services->values()->map(function ($s) {
+        return [
+            'name' => $s->name,
+            'category' => $s->category,
+            'description' => $s->description ?: 'Layanan tata rias profesional dari MUA HAWZA.',
+            'price' => $s->price_formatted,
+            'photos' => $s->gallery_urls,
+            'booking_url' => Route::has('bookings.create') ? route('bookings.create', ['service' => $s->id]) : '#',
+            'wa_url' => $s->whatsapp_url,
+        ];
+    });
+
+    $first = $servicesData->first();
+@endphp
 
 <section class="container py-5">
-    {{-- Jangkauan harga --}}
-    @if ($minPrice !== null)
-        <div class="rounded-4 text-bg-dark p-4 p-sm-5">
-            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-md-between gap-4">
-                <div class="d-flex flex-wrap align-items-center gap-4 gap-sm-5">
-                    <div>
-                        <div class="small text-uppercase text-warning fw-semibold">Mulai dari</div>
-                        <div class="fs-2 fw-bold font-display">Rp {{ number_format($minPrice, 0, ',', '.') }}</div>
-                    </div>
-                    <div>
-                        <div class="small text-uppercase text-warning fw-semibold">Hingga</div>
-                        <div class="fs-2 fw-bold font-display">Rp {{ number_format($maxPrice, 0, ',', '.') }}</div>
+    {{-- 1. Judul & Filter Kategori --}}
+    <div class="text-center mb-4">
+        <span class="small text-uppercase fw-bold" style="color: var(--mua-gold); letter-spacing: 2px;">
+            MUA HAWZA &bull; Layanan &amp; Harga
+        </span>
+        <h1 class="font-display fw-bold mt-1 mb-2" style="color: var(--mua-espresso);">
+            Temukan Layanan yang Ingin Kamu Cari
+        </h1>
+        <p class="text-muted small mb-3">
+            Geser dan ketuk salah satu kartu paket untuk melihat kumpulan foto dan detailnya di bawah.
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="{{ route('services.index') }}"
+               class="btn btn-sm rounded-pill px-3 btn-cat {{ $activeCategory ? '' : 'active' }}">
+                Semua Paket
+            </a>
+            @foreach ($categories as $c)
+                <a href="{{ route('services.index', ['kategori' => $c]) }}"
+                   class="btn btn-sm rounded-pill px-3 btn-cat {{ $activeCategory === $c ? 'active' : '' }}">
+                    {{ $c }}
+                </a>
+            @endforeach
+        </div>
+    </div>
+
+    @if ($services->isEmpty())
+        <div class="bg-white rounded-4 p-5 text-center border" style="border-color: rgba(184, 147, 90, 0.35) !important;">
+            <p class="fw-bold mb-2">Belum ada layanan di kategori ini.</p>
+            <a href="{{ route('services.index') }}" class="btn btn-sm btn-mua-primary rounded-pill px-4">Lihat Semua</a>
+        </div>
+    @else
+        {{-- 2. Deretan Card Layanan Bergulir Horizontal --}}
+        <div class="position-relative mb-4">
+            <button type="button" class="carousel-arrow start-0" id="btnPrevSlide" aria-label="Geser kiri">&lsaquo;</button>
+
+            <div class="carousel-track px-3" id="carouselTrack">
+                @foreach ($servicesData as $i => $item)
+                    <button type="button"
+                            class="service-card-item {{ $i === 0 ? 'active' : '' }}"
+                            data-index="{{ $i }}">
+                        <div class="card-photo-box {{ $shapes[$i % 3] }} mb-2">
+                            @if (!empty($item['photos'][0]))
+                                <img src="{{ $item['photos'][0] }}" alt="{{ $item['name'] }}" loading="lazy">
+                            @else
+                                <div class="h-100 d-flex align-items-center justify-content-center text-white fw-bold font-display fs-4 px-2 text-center">
+                                    {{ $item['name'] }}
+                                </div>
+                            @endif
+                            <span class="badge rounded-pill position-absolute bottom-0 start-0 m-2"
+                                  style="background: rgba(59, 42, 42, 0.85); color: var(--mua-cream); font-size: 0.65rem;">
+                                {{ $item['category'] }}
+                            </span>
+                        </div>
+
+                        <div class="font-display fw-bold fs-5 mb-1"
+                             style="color: var(--mua-espresso); line-height: 1.2; overflow-wrap: break-word;">
+                            {{ $item['name'] }}
+                        </div>
+                        <div class="fw-bold small mt-auto" style="color: var(--mua-rose);">
+                            {{ $item['price'] }}
+                        </div>
+                    </button>
+                @endforeach
+            </div>
+
+            <button type="button" class="carousel-arrow end-0" id="btnNextSlide" aria-label="Geser kanan">&rsaquo;</button>
+        </div>
+
+        {{-- 3. Detail Layanan: Bingkai Foto Espresso (Kiri) + Panel Detail Cream (Kanan) --}}
+        <div class="row g-0 align-items-center detail-split-wrap" id="detailLayananBox">
+            {{-- Kolom Kiri: Bingkai Espresso Tinggi untuk Kumpulan Foto --}}
+            <div class="col-lg-5">
+                <div class="detail-photo-stage p-3 p-md-4">
+                    <div class="detail-gallery-wrap">
+                        <button type="button" class="gallery-nav-btn start-0 ms-2" id="btnPhotoPrev" aria-label="Foto sebelumnya">&lsaquo;</button>
+
+                        <div class="detail-photo-track" id="detailPhotoTrack">
+                            @forelse ($first['photos'] as $pIndex => $photoUrl)
+                                <div class="detail-photo-slide">
+                                    <img src="{{ $photoUrl }}"
+                                         data-photo-index="{{ $pIndex }}"
+                                         alt="{{ $first['name'] }} - Foto {{ $pIndex + 1 }}"
+                                         title="Ketuk untuk memperbesar foto">
+                                </div>
+                            @empty
+                                <div class="detail-photo-slide d-flex align-items-center justify-content-center text-white font-display fs-2">
+                                    {{ $first['name'] }}
+                                </div>
+                            @endforelse
+                        </div>
+
+                        <button type="button" class="gallery-nav-btn end-0 me-2" id="btnPhotoNext" aria-label="Foto berikutnya">&rsaquo;</button>
+
+                        <span class="gallery-counter-pill" id="galleryCounter">
+                            1 / {{ max(1, count($first['photos'])) }}
+                        </span>
                     </div>
                 </div>
-                <p class="small text-white-50 mb-0" style="max-width: 384px;">
-                    Jangkauan harga seluruh layanan. Harga pasti menyesuaikan paket dan lokasi acara.
-                </p>
+            </div>
+
+            {{-- Kolom Kanan: Panel Detail Menyatu di Sampingnya --}}
+            <div class="col-lg-7">
+                <div class="detail-info-card p-4 p-md-5 d-flex flex-column justify-content-center">
+                    <div>
+                        {{-- Kategori Layanan --}}
+                        <span class="badge rounded-pill px-3 py-1.5 mb-2 text-uppercase"
+                              style="background: var(--mua-blush); color: var(--mua-espresso); font-size: 0.75rem; letter-spacing: 1px;"
+                              id="detailCategory">
+                            {{ $first['category'] }}
+                        </span>
+
+                        {{-- Nama Layanan --}}
+                        <h2 class="font-display fw-bold mb-1" style="color: var(--mua-espresso); font-size: clamp(2.1rem, 3.5vw, 2.85rem); line-height: 1.1;" id="detailName">
+                            {{ $first['name'] }}
+                        </h2>
+
+                        {{-- Harga Paket --}}
+                        <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
+                            <span class="font-display fw-bold" style="color: var(--mua-rose); font-size: 2.15rem; line-height: 1.15;" id="detailPrice">
+                                {{ $first['price'] }}
+                            </span>
+                            <span class="small text-muted">
+                                &bull; Belum termasuk biaya transport <em>home service</em>
+                            </span>
+                        </div>
+
+                        <hr class="my-3" style="border-color: rgba(184, 147, 90, 0.35);">
+
+                        {{-- Deskripsi Detail Layanan --}}
+                        <div class="small text-uppercase fw-bold mb-2" style="color: var(--mua-gold); letter-spacing: 1px;">
+                            Deskripsi Detail Layanan
+                        </div>
+                        <p class="text-muted mb-3" style="line-height: 1.8; font-size: 0.98rem;" id="detailDescription">
+                            {{ $first['description'] }}
+                        </p>
+
+                        <ul class="list-unstyled small text-muted mb-4 d-grid gap-2">
+                            <li><span style="color: var(--mua-gold);">&#10022;</span> Konsultasi <em>look</em> riasan sebelum hari acara</li>
+                            <li><span style="color: var(--mua-gold);">&#10022;</span> Tersedia layanan di studio maupun <em>home service</em></li>
+                        </ul>
+
+                        {{-- Tombol Amankan Jadwal Booking & Tanya via WhatsApp --}}
+                        <div class="d-flex flex-wrap gap-3 pt-1">
+                            @if (Route::has('bookings.create'))
+                                <a href="{{ $first['booking_url'] }}" id="detailBookingBtn" class="btn btn-mua-primary rounded-pill px-4 py-2.5">
+                                    Amankan Jadwal Booking
+                                </a>
+                            @endif
+                            <a href="{{ $first['wa_url'] }}" id="detailWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-mua-outline rounded-pill px-4 py-2.5">
+                                Tanya via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     @endif
 
-    {{-- Filter kategori --}}
-    <div class="d-flex flex-wrap gap-2 mt-4">
-        <a href="{{ route('services.index') }}"
-           class="btn btn-sm rounded-pill px-3 {{ $activeCategory ? 'btn-outline-secondary' : 'btn-primary' }}">Semua</a>
-        @foreach ($categories as $c)
-            <a href="{{ route('services.index', ['kategori' => $c]) }}"
-               class="btn btn-sm rounded-pill px-3 {{ $activeCategory === $c ? 'btn-primary' : 'btn-outline-secondary' }}">{{ $c }}</a>
-        @endforeach
-    </div>
-
-    {{-- Daftar layanan --}}
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-md-4 mt-1">
-        @forelse ($services as $s)
-            <div class="col">
-                <div class="card h-100 shadow-sm overflow-hidden rounded-4">
-                    <a href="{{ route('services.show', $s) }}" class="position-relative d-block" aria-label="Lihat detail {{ $s->name }}">
-                        <div class="ratio ratio-4x3 bg-light">
-                            @if ($s->image_url)
-                                <img src="{{ $s->image_url }}" alt="{{ $s->name }}" loading="lazy" class="object-fit-cover">
-                            @else
-                                <div class="d-flex align-items-center justify-content-center display-1 fw-bold text-primary font-display" style="opacity:.6;">
-                                    {{ strtoupper(substr($s->name, 0, 1)) }}
-                                </div>
-                            @endif
-                        </div>
-                        <span class="badge rounded-pill text-bg-light border position-absolute top-0 start-0 m-3 text-uppercase">{{ $s->category }}</span>
-                    </a>
-
-                    <div class="card-body d-flex flex-column p-4">
-                        <h2 class="h4 fw-bold font-display">
-                            <a href="{{ route('services.show', $s) }}" class="text-reset text-decoration-none">{{ $s->name }}</a>
-                        </h2>
-                        <p class="text-muted small flex-grow-1 line-clamp-3">{{ $s->description }}</p>
-
-                        <div class="fs-3 fw-bold text-primary font-display mt-2">{{ $s->price_formatted }}</div>
-
-                        <div class="d-grid gap-2 mt-3">
-                            <a href="{{ route('services.show', $s) }}" class="btn btn-primary rounded-pill">Lihat Detail</a>
-                            <a href="{{ $s->whatsapp_url }}" target="_blank" rel="noopener noreferrer"
-                               class="btn btn-outline-warning rounded-pill">Tanya via WhatsApp</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @empty
-            <div class="col-12">
-                <div class="border border-2 border-dashed rounded-4 p-5 text-center text-muted" style="border-color: var(--mua-blush) !important;">
-                    Belum ada layanan pada kategori ini.
-                </div>
-            </div>
-        @endforelse
-    </div>
-
-    {{-- Biaya transport --}}
+    {{-- 4. Tabel Biaya Transport --}}
     <div class="mt-5 pt-3">
-        <div class="text-center mb-4">
-            <div class="small text-uppercase text-warning fw-semibold">Home service</div>
-            <h2 class="display-6 fw-bold font-display">Biaya Transport</h2>
-            <p class="text-muted mb-0">Kami datang ke lokasimu. Biaya menyesuaikan jarak dari studio.</p>
-        </div>
+        <h2 class="font-display fw-bold text-center mb-1" style="color: var(--mua-espresso);">Biaya Transport</h2>
+        <p class="text-muted small text-center mb-4">Tambahan biaya menyesuaikan jarak dari studio MUA HAWZA ke lokasi acara.</p>
 
-        <div class="row justify-content-center">
-            <div class="col-lg-9">
-                <div class="card shadow-sm overflow-hidden rounded-4">
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0">
-                            <thead class="table-dark">
-                                <tr>
-                                    <th scope="col">Area</th>
-                                    <th scope="col" class="text-end">Biaya</th>
-                                    <th scope="col">Keterangan</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($transportFees as $f)
-                                    <tr>
-                                        <td class="fw-semibold">{{ $f->area }}</td>
-                                        <td class="text-end text-nowrap">
-                                            @if ($f->fee > 0)
-                                                <span class="fw-semibold text-primary">{{ $f->fee_formatted }}</span>
-                                            @else
-                                                <span class="badge rounded-pill text-bg-success">Gratis</span>
-                                            @endif
-                                        </td>
-                                        <td class="text-muted">{{ $f->notes ?: '-' }}</td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="3" class="text-center text-muted py-5">Belum ada data biaya transport.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mx-auto" style="max-width: 820px; border: 1px solid rgba(184, 147, 90, 0.35) !important;">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead style="background: var(--mua-espresso); color: var(--mua-cream);">
+                        <tr>
+                            <th class="py-3 px-4">Area / Jarak</th>
+                            <th class="py-3 px-4 text-end">Biaya</th>
+                            <th class="py-3 px-4">Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($transportFees as $f)
+                            <tr>
+                                <td class="px-4 fw-semibold">{{ $f->area }}</td>
+                                <td class="px-4 text-end fw-bold" style="color: var(--mua-rose);">
+                                    {{ $f->fee > 0 ? $f->fee_formatted : 'Gratis' }}
+                                </td>
+                                <td class="px-4 text-muted small">{{ $f->notes ?: '-' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">Belum ada data biaya transport.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 </section>
+
+{{-- 5. Modal Preview Foto Layar Penuh (Muncul saat foto diketuk) --}}
+<div class="modal fade" id="photoPreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rounded-4 overflow-hidden" style="background: var(--mua-espresso); border: 1.5px solid var(--mua-gold);">
+            <div class="modal-header border-0 py-3 px-4 d-flex align-items-center gap-3" style="background: var(--mua-espresso); color: var(--mua-cream);">
+                <span class="font-display fw-bold fs-4 me-auto" id="modalServiceTitle">{{ $first['name'] ?? '' }}</span>
+
+                <span class="badge rounded-pill px-3 py-1.5"
+                      style="background: rgba(184, 147, 90, 0.2); color: var(--mua-blush); border: 1px solid var(--mua-gold); font-size: 0.78rem;"
+                      id="modalPhotoCounter">
+                    1 / 1
+                </span>
+
+                <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+
+            <div class="modal-body p-0 position-relative d-flex align-items-center justify-content-center" style="min-height: 400px; background: rgba(59, 42, 42, 0.95);">
+                <button type="button" class="gallery-nav-btn start-0 ms-3" id="btnModalPrev" aria-label="Foto sebelumnya">&lsaquo;</button>
+
+                <img src="" id="modalPreviewImage" alt="Preview foto" style="max-height: 75vh; max-width: 100%; width: auto; object-fit: contain;">
+
+                <button type="button" class="gallery-nav-btn end-0 me-3" id="btnModalNext" aria-label="Foto berikutnya">&rsaquo;</button>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const services = @json($servicesData);
+    if (!services.length) return;
+
+    const track = document.getElementById('carouselTrack');
+    const cards = document.querySelectorAll('.service-card-item');
+    const detailBox = document.getElementById('detailLayananBox');
+    const photoTrack = document.getElementById('detailPhotoTrack');
+    const galleryCounter = document.getElementById('galleryCounter');
+
+    let currentService = services[0];
+    let modalPhotoIndex = 0;
+
+    const photoModal = new bootstrap.Modal(document.getElementById('photoPreviewModal'));
+    const modalImage = document.getElementById('modalPreviewImage');
+    const modalTitle = document.getElementById('modalServiceTitle');
+    const modalCounter = document.getElementById('modalPhotoCounter');
+
+    function showModalPhoto(index) {
+        const photos = currentService.photos || [];
+        if (!photos.length) return;
+
+        modalPhotoIndex = (index + photos.length) % photos.length;
+        modalImage.src = photos[modalPhotoIndex];
+        modalTitle.textContent = currentService.name;
+        modalCounter.textContent = `${modalPhotoIndex + 1} / ${photos.length}`;
+    }
+
+    // Ketuk foto di galeri -> buka modal foto besar
+    photoTrack.addEventListener('click', function (e) {
+        const clickedImg = e.target.closest('img');
+        if (!clickedImg) return;
+
+        const idx = Number(clickedImg.dataset.photoIndex || 0);
+        showModalPhoto(idx);
+        photoModal.show();
+    });
+
+    // Tombol panah di dalam modal
+    document.getElementById('btnModalPrev')?.addEventListener('click', () => showModalPhoto(modalPhotoIndex - 1));
+    document.getElementById('btnModalNext')?.addEventListener('click', () => showModalPhoto(modalPhotoIndex + 1));
+
+    // Update nomor foto saat digulir
+    function updateGalleryCounter() {
+        const total = (currentService.photos || []).length || 1;
+        if (!photoTrack.clientWidth) return;
+        const currentSlide = Math.round(photoTrack.scrollLeft / photoTrack.clientWidth) + 1;
+        galleryCounter.textContent = `${Math.min(currentSlide, total)} / ${total}`;
+    }
+
+    photoTrack.addEventListener('scroll', updateGalleryCounter);
+
+    // Tombol panah geser kumpulan foto
+    document.getElementById('btnPhotoPrev')?.addEventListener('click', () => {
+        photoTrack.scrollBy({ left: -photoTrack.clientWidth, behavior: 'smooth' });
+    });
+    document.getElementById('btnPhotoNext')?.addEventListener('click', () => {
+        photoTrack.scrollBy({ left: photoTrack.clientWidth, behavior: 'smooth' });
+    });
+
+    // Ketuk card layanan -> ganti isi detail + otomatis gulir ke bawah
+    cards.forEach(card => {
+        card.addEventListener('click', function () {
+            const item = services[Number(this.dataset.index)];
+            if (!item) return;
+
+            currentService = item;
+            cards.forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+
+            document.getElementById('detailCategory').textContent = item.category;
+            document.getElementById('detailName').textContent = item.name;
+            document.getElementById('detailDescription').textContent = item.description;
+            document.getElementById('detailPrice').textContent = item.price;
+
+            const bookingBtn = document.getElementById('detailBookingBtn');
+            if (bookingBtn) bookingBtn.href = item.booking_url;
+            document.getElementById('detailWaBtn').href = item.wa_url;
+
+            const total = item.photos.length || 1;
+            if (item.photos.length > 0) {
+                photoTrack.innerHTML = item.photos.map((url, idx) => `
+                    <div class="detail-photo-slide">
+                        <img src="${url}" data-photo-index="${idx}" alt="${item.name} - Foto ${idx + 1}" title="Ketuk untuk memperbesar foto">
+                    </div>
+                `).join('');
+            } else {
+                photoTrack.innerHTML = `
+                    <div class="detail-photo-slide d-flex align-items-center justify-content-center text-white font-display fs-2">
+                        ${item.name}
+                    </div>`;
+            }
+
+            photoTrack.scrollTo({ left: 0 });
+            galleryCounter.textContent = `1 / ${total}`;
+
+            detailBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // Tombol panah geser deretan card di atas
+    document.getElementById('btnPrevSlide')?.addEventListener('click', () => {
+        track.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+    document.getElementById('btnNextSlide')?.addEventListener('click', () => {
+        track.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+});
+</script>
+@endpush

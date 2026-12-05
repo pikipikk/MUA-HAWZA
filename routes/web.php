@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\Admin\BookingController;
@@ -69,8 +68,6 @@ Route::get('/dashboard', function () {
 Route::get('/layanan', [CatalogController::class, 'index'])
     ->name('services.index');
 
-Route::get('/layanan/{service}', [CatalogController::class, 'show'])
-    ->name('services.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -165,16 +162,19 @@ Route::middleware('auth')->group(function () {
         'create'
     ])->name('bookings.create');
 
+    // Menyimpan Booking
     Route::post('/booking', [
         \App\Http\Controllers\BookingController::class,
         'store'
     ])->name('bookings.store');
 
+    // Riwayat Booking
     Route::get('/booking/riwayat', [
         \App\Http\Controllers\BookingController::class,
         'index'
     ])->name('bookings.index');
 
+    // Halaman sukses Booking
     Route::get('/booking/{booking}/sukses', [
         \App\Http\Controllers\BookingController::class,
         'success'
@@ -216,3 +216,38 @@ Route::middleware('auth')->group(function () {
         ->name('reviews.destroy');
 
 });
+Route::get('/portofolio', function () {
+    return view('home', [
+        'portfolios'         => \App\Models\Portfolio::orderByDesc('id')->get(),
+        'heroPortfolio'      => \App\Models\Portfolio::orderByDesc('id')->first(),
+        'secondaryPortfolio' => \App\Models\Portfolio::orderByDesc('id')->skip(1)->first(),
+        'brands'             => \App\Models\Brand::orderBy('name')->get(),
+        'services'           => collect(),
+        'reviews'            => collect(),
+    ]);
+})->name('portfolios.index');
+
+Route::get('/brand', function () {
+    return view('home', [
+        'portfolios'         => \App\Models\Portfolio::orderByDesc('id')->limit(4)->get(),
+        'heroPortfolio'      => \App\Models\Portfolio::orderByDesc('id')->first(),
+        'secondaryPortfolio' => \App\Models\Portfolio::orderByDesc('id')->skip(1)->first(),
+        'brands'             => \App\Models\Brand::orderBy('name')->get(),
+        'services'           => collect(),
+        'reviews'            => collect(),
+    ]);
+})->name('brands.index');
+});
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Referensi Route Publik Tim Lain (P2 - P5)
+|--------------------------------------------------------------------------
+| Navbar & footer otomatis mengaktifkan tautan jika route di bawah ini
+| sudah didaftarkan oleh masing-masing branch:
+| - P3: portfolios.index
+| - P4: reviews.index
+| - P5: bookings.create, bookings.index
+*/ 
