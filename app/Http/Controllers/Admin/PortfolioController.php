@@ -2,67 +2,94 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Concerns\HandlesImageUpload;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePortfolioRequest;
 use App\Models\Portfolio;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
-// Pemilik: P3
 class PortfolioController extends Controller
 {
-    use HandlesImageUpload;
-
     public function index(): View
     {
-        return view('admin.portfolios.index', [
-            'portfolios' => Portfolio::orderByDesc('id')->paginate(12),
-        ]);
+        $portfolios = Portfolio::latest()->paginate(12);
+
+        return view('portfolios.index', compact('portfolios'));
     }
 
     public function create(): View
     {
-        return view('admin.portfolios.create');
+        return view('portfolios.create');
     }
 
     public function store(StorePortfolioRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except('image');
-        $data['image'] = $this->storeImage($request->file('image'), 'portfolios');
+        $data = $request->validated();
+        $data['is_featured'] = $request->boolean('is_featured');
+        $data['focus_position'] = $data['focus_position'] ?? '50% 25%';
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('portfolios', 'public');
+        }
 
         Portfolio::create($data);
 
-        return redirect()->route('admin.portfolios.index')
+        return redirect()
+            ->route('admin.portfolios.index')
             ->with('success', 'Portofolio berhasil ditambahkan.');
     }
 
     public function edit(Portfolio $portfolio): View
     {
-        return view('admin.portfolios.edit', ['portfolio' => $portfolio]);
+        return view('portfolios.edit', compact('portfolio'));
     }
 
-    public function update(StorePortfolioRequest $request, Portfolio $portfolio): RedirectResponse
+    public function update(Request $request, Portfolio $portfolio): RedirectResponse
     {
-        $data = $request->safe()->except('image');
+        $data = $request->validate([
+            'title'          => ['required', 'string', 'max:150'],
+            'category'       => ['required', 'string', 'max:100'],
+            'description'    => ['nullable', 'string', 'max:1000'],
+            'focus_position' => ['nullable', 'string', 'max:50'],
+            'is_featured'    => ['nullable', 'boolean'],
+            'image'          => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ], [
+            'title.required'    => 'Judul portofolio wajib diisi.',
+            'category.required' => 'Kategori riasan/pelatihan wajib diisi.',
+            'image.image'       => 'File harus berupa gambar.',
+            'image.mimes'       => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
+            'image.max'         => 'Ukuran gambar maksimal 4 MB.',
+        ]);
+
+        $data['is_featured'] = $request->boolean('is_featured');
+        $data['focus_position'] = $data['focus_position'] ?? ($portfolio->focus_position ?? '50% 25%');
 
         if ($request->hasFile('image')) {
-            $this->deleteImage($portfolio->image);
-            $data['image'] = $this->storeImage($request->file('image'), 'portfolios');
+            if (!empty($portfolio->image) && Storage::disk('public')->exists($portfolio->image)) {
+                Storage::disk('public')->delete($portfolio->image);
+            }
+            $data['image'] = $request->file('image')->store('portfolios', 'public');
         }
 
         $portfolio->update($data);
 
-        return redirect()->route('admin.portfolios.index')
-            ->with('success', 'Portofolio berhasil diperbarui.');
+        return redirect()
+            ->route('admin.portfolios.index')
+            ->with('success', 'Portofolio berhasil diubah.');
     }
 
     public function destroy(Portfolio $portfolio): RedirectResponse
     {
-        $this->deleteImage($portfolio->image);
+        if (!empty($portfolio->image) && Storage::disk('public')->exists($portfolio->image)) {
+            Storage::disk('public')->delete($portfolio->image);
+        }
+
         $portfolio->delete();
 
-        return redirect()->route('admin.portfolios.index')
+        return redirect()
+            ->route('admin.portfolios.index')
             ->with('success', 'Portofolio berhasil dihapus.');
     }
 }

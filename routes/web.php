@@ -1,9 +1,9 @@
-
 <?php
 
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HomeSettingController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\ServiceController;
@@ -97,6 +97,17 @@ Route::prefix('admin')
 
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+        /*
+        |--------------------------------------------------------------------------
+        | P3 - Kelola Konten Beranda
+        |--------------------------------------------------------------------------
+        */
+        Route::get('/home', [HomeSettingController::class, 'edit'])
+            ->name('home.edit');
+
+        Route::put('/home', [HomeSettingController::class, 'update'])
+            ->name('home.update');
 
         /*
         |--------------------------------------------------------------------------
@@ -223,10 +234,12 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::get('/portofolio', function () {
-    return view('home', [
-        'portfolios'         => \App\Models\Portfolio::orderByDesc('id')->get(),
-        'heroPortfolio'      => \App\Models\Portfolio::orderByDesc('id')->first(),
-        'secondaryPortfolio' => \App\Models\Portfolio::orderByDesc('id')->skip(1)->first(),
+    $portfolios = \App\Models\Portfolio::orderByDesc('id')->paginate(12);
+
+    return view('portfolios.index', [
+        'portfolios'         => $portfolios,
+        'heroPortfolio'      => $portfolios->first(),
+        'secondaryPortfolio' => $portfolios->skip(1)->first(),
         'brands'             => \App\Models\Brand::orderBy('name')->get(),
         'services'           => collect(),
         'reviews'            => collect(),
@@ -248,13 +261,3 @@ Route::get('/brand', function () {
         'reviews'            => collect(),
     ]);
 })->name('brands.index');
-
-/*
-|--------------------------------------------------------------------------
-| Referensi Route Publik Tim Lain (P2 - P5)
-|--------------------------------------------------------------------------
-| P3: portfolios.index
-| P4: reviews.index
-| P5: bookings.create, bookings.index
-|--------------------------------------------------------------------------
-*/

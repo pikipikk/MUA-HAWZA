@@ -28,6 +28,39 @@
             color: var(--mua-espresso);
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
+
+        @keyframes hawzaPageEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.hawza-page-transition {
+            animation: hawzaPageEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transition: opacity 0.24s ease, transform 0.24s ease;
+        }
+
+        body.hawza-page-leaving {
+            opacity: 0 !important;
+            transform: translateY(-6px) !important;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.hawza-page-transition,
+            body.hawza-page-leaving {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
         .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
         .public-alert-wrap { max-width: 1280px; width:100%; margin:0 auto; padding:24px 24px 0; }
         .public-alert {
@@ -49,38 +82,38 @@
             .public-alert { padding:12px 14px; }
         }
 
-            /* Penyesuaian layar HP */
+        /* Penyesuaian layar HP */
         @media (max-width: 575.98px) {
-        .auth-section {
-            padding: 1.25rem 0 2rem;
-        }
+            .auth-section {
+                padding: 1.25rem 0 2rem;
+            }
 
-        .auth-card {
-            border-radius: 1rem;
-        }
+            .auth-card {
+                border-radius: 1rem;
+            }
 
-        .auth-form-wrap {
-            padding: 1.5rem 1.15rem;
-        }
+            .auth-form-wrap {
+                padding: 1.5rem 1.15rem;
+            }
 
-        .auth-panel {
-            padding: 1.5rem 1.15rem;
-            gap: 1.5rem;
-        }
+            .auth-panel {
+                padding: 1.5rem 1.15rem;
+                gap: 1.5rem;
+            }
 
-        .auth-panel-title {
-            font-size: 1.8rem;
-        }
+            .auth-panel-title {
+                font-size: 1.8rem;
+            }
 
-        .auth-password .auth-input.form-control {
-            padding-right: 5.5rem;
-        }
+            .auth-password .auth-input.form-control {
+                padding-right: 5.5rem;
+            }
 
-        .auth-toggle {
-            right: .35rem;
-            font-size: .7rem;
+            .auth-toggle {
+                right: .35rem;
+                font-size: .7rem;
+            }
         }
-    }
     </style>
     @stack('styles')
 </head>
@@ -126,6 +159,68 @@
     @include('partials.footer')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.body.classList.add('hawza-page-transition');
+
+            const homeRoute = @json(Route::has('home') ? route('home') : url('/'));
+            const portfolioRoute = @json(Route::has('portfolios.index') ? route('portfolios.index') : url('/portofolio'));
+
+            const normalizePath = (urlStr) => {
+                try {
+                    const u = new URL(urlStr, window.location.origin);
+                    return u.pathname.replace(/\/+$/, '') || '/';
+                } catch (_) {
+                    return '';
+                }
+            };
+
+            const targetPaths = new Set([
+                normalizePath(homeRoute),
+                normalizePath(portfolioRoute),
+            ]);
+
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0) return;
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+                const link = e.target.closest('a[href]');
+                if (!link) return;
+                if (link.target && link.target !== '_self') return;
+                if (link.hasAttribute('download')) return;
+
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+
+                const targetUrl = new URL(link.href, window.location.origin);
+                if (targetUrl.origin !== window.location.origin) return;
+
+                const isNavTransitionTarget =
+                    targetPaths.has(normalizePath(targetUrl.href)) ||
+                    link.matches('a[href*="portofolio"], a[href*="portfolio"]');
+
+                if (!isNavTransitionTarget) return;
+
+                const isSamePageAnchor =
+                    targetUrl.pathname === window.location.pathname &&
+                    targetUrl.search === window.location.search &&
+                    targetUrl.hash;
+
+                if (isSamePageAnchor) return;
+
+                e.preventDefault();
+                document.body.classList.add('hawza-page-leaving');
+
+                setTimeout(function () {
+                    window.location.href = targetUrl.href;
+                }, 220);
+            });
+
+            window.addEventListener('pageshow', function () {
+                document.body.classList.remove('hawza-page-leaving');
+            });
+        });
+    </script>
     @stack('scripts')
 </body>
 </html>

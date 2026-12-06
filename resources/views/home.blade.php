@@ -160,6 +160,95 @@
         box-shadow: 0 14px 28px rgba(59, 42, 42, 0.09);
     }
 
+    /* 2B. KEUNGGULAN BERANDA (EDITORIAL SPLIT & STRIP BERNOMOR) */
+    .home-perks-band {
+        background: linear-gradient(180deg, rgba(242, 201, 196, 0.22) 0%, rgba(255, 255, 255, 0.35) 100%);
+        border-bottom: 1px solid rgba(184, 147, 90, 0.24);
+    }
+
+    .home-perks-header {
+        border-bottom: 1px solid rgba(184, 147, 90, 0.28);
+    }
+
+    .home-perks-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.45rem 1rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(184, 147, 90, 0.35);
+        color: var(--mua-espresso);
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .home-perk-panel {
+        height: 100%;
+        padding: 1.55rem 1.45rem;
+        border-radius: 1.75rem 0.65rem 1.75rem 0.65rem;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(184, 147, 90, 0.32);
+        border-left: 4px solid var(--mua-rose);
+        box-shadow: 0 10px 24px rgba(59, 42, 42, 0.05);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .home-perk-panel:hover {
+        transform: translateY(-4px);
+        border-color: var(--mua-gold);
+        box-shadow: 0 16px 30px rgba(59, 42, 42, 0.09);
+    }
+
+    .home-perk-panel--dark {
+        background: #1b1415;
+        color: var(--mua-cream);
+        border-color: rgba(184, 147, 90, 0.45);
+        border-left: 4px solid var(--mua-gold);
+        box-shadow: 0 14px 28px rgba(22, 17, 18, 0.18);
+    }
+
+    .home-perk-panel--dark .home-perk-desc {
+        color: rgba(253, 244, 242, 0.8);
+    }
+
+    .home-perk-index {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--mua-gold);
+    }
+
+    .home-perk-tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 0.24rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(242, 201, 196, 0.35);
+        color: var(--mua-espresso);
+    }
+
+    .home-perk-tag--dark {
+        background: rgba(184, 147, 90, 0.18);
+        color: var(--mua-blush);
+        border: 1px solid rgba(184, 147, 90, 0.35);
+    }
+
+    .home-perk-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .home-perk-desc {
+        font-size: 0.86rem;
+        line-height: 1.65;
+        color: #6c5a5a;
+    }
+
     .brand-editorial-band {
         background: linear-gradient(180deg, rgba(242, 201, 196, 0.26) 0%, rgba(242, 201, 196, 0.44) 100%);
         border-bottom: 1px solid rgba(184, 147, 90, 0.25);
@@ -611,6 +700,69 @@
         </div>
     </section>
     @endif
+
+    {{-- 2B. KEUNGGULAN LAYANAN BERANDA --}}
+    <section class="home-perks-band py-5">
+        <div class="container">
+            <div class="row align-items-end justify-content-between g-3 mb-4 pb-3 home-perks-header">
+                <div class="col-lg-7">
+                    <span class="text-uppercase fw-bold" style="color: var(--mua-gold); letter-spacing: 2px; font-size: 0.78rem;">
+                        Mengapa MUA HAWZA
+                    </span>
+                    <h2 class="font-display fw-bold mt-1 mb-0" style="color: var(--mua-espresso); font-size: 2.15rem;">
+                        Alasan Pilih Kami
+                    </h2>
+                </div>
+                <div class="col-lg-5 text-lg-end">
+                    <span class="home-perks-note">
+                        <span style="color: var(--mua-gold);">&#10022;</span>
+                        <span>Rapi, On-Time &amp; Ramah Konsultasi</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-3 g-lg-4">
+                <div class="col-lg-4">
+                    <div class="home-perk-panel">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="home-perk-index">01</span>
+                            <span class="home-perk-tag">Datang ke Lokasi</span>
+                        </div>
+                        <h3 class="font-display home-perk-title" style="color: var(--mua-espresso);">Home Service</h3>
+                        <p class="home-perk-desc mb-0">
+                            Datang langsung ke lokasi acaramu: rumah, hotel, gedung, atau venue acara dengan persiapan rapi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="home-perk-panel home-perk-panel--dark">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="home-perk-index">02</span>
+                            <span class="home-perk-tag home-perk-tag--dark">Jadwal Terukur</span>
+                        </div>
+                        <h3 class="font-display home-perk-title" style="color: var(--mua-cream);">Tepat Waktu</h3>
+                        <p class="home-perk-desc mb-0">
+                            Komitmen hadir on-time sesuai jadwal yang sudah disepakati agar proses riasan berjalan tenang tanpa terburu-buru.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="home-perk-panel">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="home-perk-index">03</span>
+                            <span class="home-perk-tag">Fast Response</span>
+                        </div>
+                        <h3 class="font-display home-perk-title" style="color: var(--mua-espresso);">Responsif</h3>
+                        <p class="home-perk-desc mb-0">
+                            Komunikasi cepat dan ramah untuk konsultasi look, cek tanggal kosong, hingga penyesuaian kebutuhan acara.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     {{-- 3. BAGIAN BRAND --}}
     <section id="brand" class="brand-editorial-band py-5">
