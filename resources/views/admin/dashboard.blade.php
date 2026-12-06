@@ -1,197 +1,393 @@
 @extends('layouts.admin')
 
 @section('title', 'Dashboard Admin')
-@section('page-title', 'Dashboard Studio')
-@section('page-subtitle', 'Ringkasan booking, layanan, dan aktivitas pelanggan MUA HAWZA')
+@section('page-title', 'Dashboard')
+@section('page-subtitle', 'Pusat informasi dan aktivitas Studio MUA HAWZA')
+
+@push('styles')
+<style>
+    .dashboard-page {
+        --dash-ink: #392827;
+        --dash-muted: #8a7774;
+        --dash-rose: #c77e7a;
+        --dash-blush: #f5dfdc;
+        --dash-cream: #fffaf8;
+        --dash-gold: #b89561;
+        color: var(--dash-ink);
+    }
+    .dashboard-page .welcome-panel {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(184,149,97,.3);
+        border-radius: 26px;
+        padding: clamp(24px, 4vw, 38px);
+        color: #fffaf8;
+        background: linear-gradient(118deg, #392827 0%, #533b39 62%, #805654 100%);
+        box-shadow: 0 16px 40px rgba(57,40,39,.12);
+    }
+    .dashboard-page .welcome-panel::before,
+    .dashboard-page .welcome-panel::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(255,250,248,.12);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+    .dashboard-page .welcome-panel::before { width: 280px; height: 280px; right: -75px; top: -155px; }
+    .dashboard-page .welcome-panel::after { width: 210px; height: 210px; right: 60px; bottom: -165px; }
+    .dashboard-page .welcome-content { position: relative; z-index: 1; }
+    .dashboard-page .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid rgba(232,202,160,.45);
+        border-radius: 999px; padding: 7px 12px;
+        color: #f3d9d5; background: rgba(255,255,255,.07);
+        font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase;
+    }
+    .dashboard-page .welcome-title {
+        margin: 16px 0 8px; color: #fffaf8;
+        font: 700 clamp(2rem, 4vw, 2.8rem)/1.05 'Cormorant Garamond', Georgia, serif;
+    }
+    .dashboard-page .welcome-copy { max-width: 610px; color: rgba(255,250,248,.72); font-size: .88rem; line-height: 1.8; }
+    .dashboard-page .btn-dash-primary {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        border: 1px solid #d9b985; border-radius: 999px; padding: 11px 17px;
+        color: #392827; background: #e7c99c; text-decoration: none;
+        font-size: .78rem; font-weight: 800; transition: .2s ease;
+    }
+    .dashboard-page .btn-dash-primary:hover { color: #392827; background: #f1dcb9; transform: translateY(-1px); }
+    .dashboard-page .btn-dash-ghost {
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid rgba(255,250,248,.35); border-radius: 999px;
+        padding: 11px 17px; color: #fffaf8; background: rgba(255,255,255,.06);
+        text-decoration: none; font-size: .78rem; font-weight: 700; transition: .2s ease;
+    }
+    .dashboard-page .btn-dash-ghost:hover { color: #fff; background: rgba(255,255,255,.14); }
+    .dashboard-page .section-kicker {
+        color: var(--dash-rose); font-size: 10px; font-weight: 800;
+        letter-spacing: .16em; text-transform: uppercase;
+    }
+    .dashboard-page .section-title {
+        margin: 3px 0 0; color: var(--dash-ink);
+        font: 700 1.65rem 'Cormorant Garamond', Georgia, serif;
+    }
+    .dashboard-page .section-description { color: var(--dash-muted); font-size: .76rem; }
+    .dashboard-page .stat-card {
+        height: 100%; position: relative; overflow: hidden;
+        border: 1px solid #f0dfdc; border-radius: 20px;
+        padding: 20px; background: #fff;
+        box-shadow: 0 7px 22px rgba(57,40,39,.035);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .dashboard-page .stat-card:hover { transform: translateY(-3px); box-shadow: 0 13px 28px rgba(57,40,39,.08); }
+    .dashboard-page .stat-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .dashboard-page .stat-label { color: var(--dash-muted); font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .dashboard-page .stat-icon {
+        width: 42px; height: 42px; flex: 0 0 42px; display:grid; place-items:center;
+        border-radius: 14px; color: var(--dash-rose); background: #fbefed;
+    }
+    .dashboard-page .stat-icon.gold { color: #a27c45; background: #f8f1e6; }
+    .dashboard-page .stat-icon.dark { color: #fff; background: #493332; }
+    .dashboard-page .stat-value { margin: 15px 0 2px; color: var(--dash-ink); font: 700 2.35rem/1 'Cormorant Garamond', Georgia, serif; }
+    .dashboard-page .stat-note { color: #a18e89; font-size: .7rem; }
+    .dashboard-page .panel {
+        height: 100%; border: 1px solid #efdfdc; border-radius: 22px;
+        background: #fff; box-shadow: 0 7px 22px rgba(57,40,39,.035); overflow: hidden;
+    }
+    .dashboard-page .panel-header {
+        display:flex; align-items:center; justify-content:space-between; gap:14px;
+        padding: 21px 23px; border-bottom: 1px solid #f3e8e5;
+    }
+    .dashboard-page .panel-heading { margin:0; color:var(--dash-ink); font:700 1.45rem 'Cormorant Garamond', Georgia, serif; }
+    .dashboard-page .panel-subheading { margin:3px 0 0; color:var(--dash-muted); font-size:.7rem; }
+    .dashboard-page .count-pill {
+        white-space:nowrap; border:1px solid #f0d9d5; border-radius:999px;
+        padding:6px 10px; color:#b66f6b; background:#fff6f4; font-size:.68rem; font-weight:800;
+    }
+    .dashboard-page .booking-table { min-width: 650px; margin:0; }
+    .dashboard-page .booking-table thead th {
+        padding: 12px 20px; border:0; color:#9b8580; background:#fffaf8;
+        font-size:.62rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    }
+    .dashboard-page .booking-table tbody td {
+        padding: 15px 20px; border-color:#f5ece9; color:#5f4a47;
+        font-size:.75rem; vertical-align:middle;
+    }
+    .dashboard-page .booking-table tbody tr:last-child td { border-bottom:0; }
+    .dashboard-page .customer-name { color:var(--dash-ink); font-weight:800; font-size:.78rem; }
+    .dashboard-page .table-muted { margin-top:3px; color:#a18e89; font-size:.66rem; }
+    .dashboard-page .status-pill {
+        display:inline-flex; align-items:center; gap:6px; border-radius:999px;
+        padding:6px 9px; font-size:.63rem; font-weight:800; white-space:nowrap;
+    }
+    .dashboard-page .status-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .dashboard-page .status-pending { color:#a56c32; background:#fbf2e6; }
+    .dashboard-page .status-confirmed { color:#55816a; background:#edf6ef; }
+    .dashboard-page .status-rejected { color:#a65e5a; background:#fbefed; }
+    .dashboard-page .empty-state { padding:42px 20px; text-align:center; color:#a18e89; font-size:.78rem; }
+    .dashboard-page .empty-icon {
+        width:48px; height:48px; display:grid; place-items:center; margin:0 auto 12px;
+        border-radius:16px; color:#bd817d; background:#fbefed;
+    }
+    .dashboard-page .text-link {
+        color:#b66f6b; text-decoration:none; font-size:.7rem; font-weight:800;
+    }
+    .dashboard-page .text-link:hover { color:#8f514e; text-decoration:underline; }
+    .dashboard-page .schedule-item {
+        position:relative; padding:14px 14px 14px 17px; border:1px solid #f1e3df;
+        border-radius:15px; background:linear-gradient(110deg,#fffaf8,#fff);
+    }
+    .dashboard-page .schedule-item::before {
+        content:""; position:absolute; top:15px; bottom:15px; left:0;
+        width:3px; border-radius:4px; background:#c77e7a;
+    }
+    .dashboard-page .schedule-date { color:#b66f6b; font-size:.67rem; font-weight:800; }
+    .dashboard-page .schedule-time { color:#9b8580; font-size:.65rem; }
+    .dashboard-page .schedule-name { margin:6px 0 2px; color:var(--dash-ink); font-size:.78rem; font-weight:800; }
+    .dashboard-page .schedule-detail { color:#9b8580; font-size:.66rem; line-height:1.6; }
+    .dashboard-page .module-row {
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+        padding:11px 0; border-bottom:1px solid #f4eae7; font-size:.73rem;
+    }
+    .dashboard-page .module-row:last-child { border-bottom:0; padding-bottom:0; }
+    .dashboard-page .module-label { display:flex; align-items:center; gap:9px; color:#786461; }
+    .dashboard-page .module-dot { width:8px; height:8px; border-radius:50%; background:#d69a95; }
+    .dashboard-page .module-value { color:var(--dash-ink); font-weight:800; }
+    @media (max-width: 767.98px) {
+        .dashboard-page .welcome-panel { border-radius:20px; }
+        .dashboard-page .panel-header { padding:18px; }
+        .dashboard-page .panel-heading { font-size:1.3rem; }
+    }
+</style>
+@endpush
 
 @section('content')
-<div class="space-y-8">
-    {{-- Welcome Banner --}}
-    <div class="rounded-3xl bg-[#3B2A2A] text-[#FDF4F2] p-6 sm:p-8 border border-[#B8935A]/40 shadow-sm relative overflow-hidden">
-        <div class="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#C9807C]/25 blur-2xl"></div>
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div>
-                <span class="inline-flex items-center gap-2 rounded-full border border-[#B8935A]/50 bg-[#FDF4F2]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F2C9C4]">
-                    Ringkasan Hari Ini &bull; {{ now()->translatedFormat('d M Y') }}
-                </span>
-                <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold text-[#FDF4F2]">
-                    Halo, {{ Auth::user()->name }}
-                </h2>
-                <p class="mt-1.5 text-sm text-[#FDF4F2]/75 max-w-2xl">
-                    Kelola antrean reservasi makeup, pantau jadwal yang sudah terkonfirmasi, dan koordinasikan konfirmasi pelanggan melalui WhatsApp admin.
-                </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-                <a href="https://wa.me/{{ $waNumber }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 rounded-full border border-[#B8935A] bg-[#C9807C] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#B8935A]">
-                    <span>WA Admin: +{{ $waNumber }}</span>
-                </a>
-                @if (Route::has('admin.bookings.index'))
-                    <a href="{{ route('admin.bookings.index') }}"
-                       class="inline-flex items-center rounded-full border border-[#F2C9C4]/50 bg-[#FDF4F2]/10 px-5 py-2.5 text-xs font-semibold text-[#FDF4F2] transition hover:bg-[#FDF4F2]/20">
-                        Kelola Semua Booking
-                    </a>
-                @endif
-            </div>
-        </div>
-    </div>
-
-    {{-- KPI Cards --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        <div class="rounded-2xl border border-[#F2C9C4] bg-white p-6 shadow-sm">
-            <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#3B2A2A]/60">Menunggu Konfirmasi</p>
-                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2C9C4]/50 text-[#C9807C] font-bold text-sm">!</span>
-            </div>
-            <p class="mt-3 font-display text-4xl font-bold text-[#3B2A2A]">{{ $stats['pending_bookings'] }}</p>
-            <p class="mt-1 text-xs text-[#C9807C] font-medium">Dari total {{ $stats['total_bookings'] }} booking masuk</p>
-        </div>
-
-        <div class="rounded-2xl border border-[#F2C9C4] bg-white p-6 shadow-sm">
-            <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#3B2A2A]/60">Booking Terkonfirmasi</p>
-                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#B8935A]/15 text-[#B8935A] font-bold text-sm">&#10003;</span>
-            </div>
-            <p class="mt-3 font-display text-4xl font-bold text-[#3B2A2A]">{{ $stats['confirmed_bookings'] }}</p>
-            <p class="mt-1 text-xs text-[#B8935A] font-medium">Tampil pada kalender jadwal MUA</p>
-        </div>
-
-        <div class="rounded-2xl border border-[#F2C9C4] bg-white p-6 shadow-sm">
-            <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#3B2A2A]/60">Paket Layanan</p>
-                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#FDF4F2] border border-[#F2C9C4] text-[#3B2A2A] font-bold text-sm">&#9830;</span>
-            </div>
-            <p class="mt-3 font-display text-4xl font-bold text-[#3B2A2A]">{{ $stats['total_services'] }}</p>
-            <p class="mt-1 text-xs text-[#3B2A2A]/65">{{ $stats['total_transport_fees'] }} zona ongkos transport</p>
-        </div>
-
-        <div class="rounded-2xl border border-[#F2C9C4] bg-white p-6 shadow-sm">
-            <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-[#3B2A2A]/60">Pelanggan &amp; Rating</p>
-                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#B8935A]/15 text-[#B8935A] font-bold text-sm">&#9733;</span>
-            </div>
-            <p class="mt-3 font-display text-4xl font-bold text-[#3B2A2A]">
-                {{ $stats['total_users'] }}
-                <span class="text-lg font-sans font-semibold text-[#B8935A]">/ {{ number_format($stats['average_rating'], 1) }}&#9733;</span>
-            </p>
-            <p class="mt-1 text-xs text-[#3B2A2A]/65">{{ $stats['total_reviews'] }} ulasan &bull; {{ $stats['total_portfolios'] }} portofolio</p>
-        </div>
-    </div>
-
-    {{-- Main Grid: Recent Bookings + Studio Overview --}}
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        {{-- Recent Bookings Table --}}
-        <div class="xl:col-span-2 rounded-3xl border border-[#F2C9C4] bg-white shadow-sm overflow-hidden">
-            <div class="px-6 py-5 border-b border-[#F2C9C4]/70 flex items-center justify-between">
+<div class="dashboard-page">
+    {{-- Welcome --}}
+    <section class="welcome-panel mb-4 mb-xl-4">
+        <div class="welcome-content">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
                 <div>
-                    <h3 class="font-display text-2xl font-bold text-[#3B2A2A]">Booking Terbaru</h3>
-                    <p class="text-xs text-[#3B2A2A]/60">Daftar permintaan jadwal masuk dari pelanggan maupun input manual</p>
+                    <span class="eyebrow">
+                        <span aria-hidden="true">✦</span>
+                        Ringkasan Studio · {{ now()->translatedFormat('d M Y') }}
+                    </span>
+                    <h2 class="welcome-title">Selamat datang, {{ Auth::user()->name }}.</h2>
+                    <p class="welcome-copy mb-0">
+                        Pantau reservasi, atur jadwal makeup, dan kelola seluruh kebutuhan Studio MUA HAWZA dari satu tempat.
+                    </p>
                 </div>
-                <span class="rounded-full bg-[#FDF4F2] border border-[#F2C9C4] px-3 py-1 text-xs font-semibold text-[#C9807C]">
-                    {{ $recentBookings->count() }} Data
-                </span>
+                <div class="d-flex flex-wrap gap-2">
+                    @if (Route::has('admin.bookings.index'))
+                        <a href="{{ route('admin.bookings.index') }}" class="btn-dash-primary">
+                            <span aria-hidden="true">＋</span> Kelola Booking
+                        </a>
+                    @endif
+                    <a href="{{ route('home') }}" class="btn-dash-ghost">Lihat Website <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
-
-            @if ($recentBookings->isEmpty())
-                <div class="p-10 text-center text-sm text-[#3B2A2A]/60">
-                    Belum ada data booking tercatat di database.
-                </div>
-            @else
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
-                        <thead class="bg-[#FDF4F2] text-[11px] uppercase tracking-wider text-[#3B2A2A]/70">
-                            <tr>
-                                <th class="px-6 py-3.5 font-semibold">Pemesan</th>
-                                <th class="px-6 py-3.5 font-semibold">Layanan</th>
-                                <th class="px-6 py-3.5 font-semibold">Tanggal &amp; Jam</th>
-                                <th class="px-6 py-3.5 font-semibold">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-[#F2C9C4]/50">
-                            @foreach ($recentBookings as $booking)
-                                <tr class="hover:bg-[#FDF4F2]/50 transition">
-                                    <td class="px-6 py-4">
-                                        <p class="font-semibold text-[#3B2A2A]">{{ $booking->name }}</p>
-                                        <p class="text-xs text-[#3B2A2A]/60">{{ $booking->location }}</p>
-                                    </td>
-                                    <td class="px-6 py-4 text-[#3B2A2A]/85">
-                                        {{ $booking->service_name ?? 'Layanan #' . $booking->service_id }}
-                                    </td>
-                                    <td class="px-6 py-4 text-xs text-[#3B2A2A]/80 whitespace-nowrap">
-                                        <span class="font-semibold text-[#3B2A2A]">{{ \Carbon\Carbon::parse($booking->event_date)->format('d M Y') }}</span>
-                                        <span class="block text-[#3B2A2A]/60">{{ substr($booking->event_time, 0, 5) }} WIB</span>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        @if ($booking->status === 'confirmed')
-                                            <span class="inline-flex rounded-full bg-[#B8935A]/15 border border-[#B8935A]/40 px-3 py-1 text-xs font-semibold text-[#B8935A]">
-                                                Terkonfirmasi
-                                            </span>
-                                        @elseif ($booking->status === 'pending')
-                                            <span class="inline-flex rounded-full bg-[#F2C9C4]/60 border border-[#C9807C]/40 px-3 py-1 text-xs font-semibold text-[#3B2A2A]">
-                                                Menunggu
-                                            </span>
-                                        @else
-                                            <span class="inline-flex rounded-full bg-[#3B2A2A]/10 px-3 py-1 text-xs font-semibold text-[#3B2A2A]/70">
-                                                Ditolak
-                                            </span>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+            @if (!empty($waNumber))
+                <div class="mt-4 pt-3 border-top" style="border-color:rgba(255,250,248,.16)!important">
+                    <span class="small" style="color:rgba(255,250,248,.65);font-size:.7rem">Kontak WhatsApp Admin</span>
+                    <a href="https://wa.me/{{ preg_replace('/\D+/', '', $waNumber) }}" target="_blank" rel="noopener noreferrer"
+                       class="ms-2 text-decoration-none fw-bold" style="color:#f0d4b0;font-size:.75rem">
+                        +{{ $waNumber }} <span aria-hidden="true">↗</span>
+                    </a>
                 </div>
             @endif
         </div>
+    </section>
 
-        {{-- Right Column: Upcoming Confirmed & Studio Modules --}}
-        <div class="space-y-6">
-            {{-- Upcoming Confirmed Schedule --}}
-            <div class="rounded-3xl border border-[#F2C9C4] bg-white p-6 shadow-sm">
-                <h3 class="font-display text-2xl font-bold text-[#3B2A2A]">Jadwal Terkonfirmasi</h3>
-                <p class="text-xs text-[#3B2A2A]/60 mb-4">Agenda makeup terdekat yang siap dilaksanakan</p>
+    {{-- Overview heading --}}
+    <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
+        <div>
+            <div class="section-kicker">Overview</div>
+            <h3 class="section-title">Ringkasan Aktivitas</h3>
+            <p class="section-description mb-0">Informasi utama operasional studio saat ini</p>
+        </div>
+        <span class="d-none d-sm-inline-block small" style="color:#a18e89;font-size:.68rem">Data diperbarui saat halaman dibuka</span>
+    </div>
 
-                @if ($upcomingSchedules->isEmpty())
-                    <p class="text-sm text-[#3B2A2A]/60 py-4">Belum ada agenda terkonfirmasi mendatang.</p>
-                @else
-                    <div class="space-y-3">
-                        @foreach ($upcomingSchedules as $schedule)
-                            <div class="rounded-2xl border border-[#F2C9C4]/80 bg-[#FDF4F2]/70 p-3.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-bold text-[#C9807C]">
-                                        {{ \Carbon\Carbon::parse($schedule->event_date)->format('d M Y') }} &bull; {{ substr($schedule->event_time, 0, 5) }}
-                                    </span>
-                                    <span class="text-[11px] font-semibold text-[#B8935A]">Confirmed</span>
-                                </div>
-                                <p class="mt-1 text-sm font-semibold text-[#3B2A2A]">{{ $schedule->name }}</p>
-                                <p class="text-xs text-[#3B2A2A]/70">
-                                    {{ $schedule->service_name ?? 'Layanan #' . $schedule->service_id }} &bull; {{ $schedule->location }}
-                                </p>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-            </div>
+    {{-- Statistics --}}
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Menunggu Konfirmasi</span>
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </span>
+                </div>
+                <div class="stat-value">{{ $stats['pending_bookings'] }}</div>
+                <div class="stat-note">Dari {{ $stats['total_bookings'] }} total booking</div>
+            </article>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Terkonfirmasi</span>
+                    <span class="stat-icon gold" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg>
+                    </span>
+                </div>
+                <div class="stat-value">{{ $stats['confirmed_bookings'] }}</div>
+                <div class="stat-note">Booking masuk kalender studio</div>
+            </article>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Paket Layanan</span>
+                    <span class="stat-icon dark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9M8 5.2l8 4.6"/></svg>
+                    </span>
+                </div>
+                <div class="stat-value">{{ $stats['total_services'] }}</div>
+                <div class="stat-note">{{ $stats['total_transport_fees'] }} zona ongkos transport</div>
+            </article>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Pelanggan Terdaftar</span>
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.4-3.3 2.5-5 6-5s5.6 1.7 6 5M17 5.5a3.5 3.5 0 0 1 0 6.8M17 15c2.3.3 3.7 1.9 4 4"/></svg>
+                    </span>
+                </div>
+                <div class="stat-value">{{ $stats['total_users'] }}</div>
+                <div class="stat-note">{{ $stats['total_reviews'] }} ulasan pelanggan</div>
+            </article>
+        </div>
+    </div>
 
-            {{-- Studio Data Summary --}}
-            <div class="rounded-3xl border border-[#F2C9C4] bg-white p-6 shadow-sm">
-                <h3 class="font-display text-xl font-bold text-[#3B2A2A]">Inventaris Konten Studio</h3>
-                <div class="mt-4 space-y-2.5 text-sm">
-                    <div class="flex items-center justify-between rounded-xl bg-[#FDF4F2] px-4 py-2.5">
-                        <span class="text-[#3B2A2A]/80">Foto Portofolio</span>
-                        <span class="font-bold text-[#3B2A2A]">{{ $stats['total_portfolios'] }}</span>
+    {{-- Bookings and schedule --}}
+    <div class="row g-3">
+        <div class="col-12 col-xl-8">
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="section-kicker">Aktivitas terbaru</div>
+                        <h3 class="panel-heading">Booking Terbaru</h3>
+                        <p class="panel-subheading">Permintaan reservasi yang baru masuk</p>
                     </div>
-                    <div class="flex items-center justify-between rounded-xl bg-[#FDF4F2] px-4 py-2.5">
-                        <span class="text-[#3B2A2A]/80">Brand Kosmetik</span>
-                        <span class="font-bold text-[#3B2A2A]">{{ $stats['total_brands'] }}</span>
-                    </div>
-                    <div class="flex items-center justify-between rounded-xl bg-[#FDF4F2] px-4 py-2.5">
-                        <span class="text-[#3B2A2A]/80">Zona Ongkos Transport</span>
-                        <span class="font-bold text-[#3B2A2A]">{{ $stats['total_transport_fees'] }}</span>
+                    <div class="text-end">
+                        <span class="count-pill">{{ $recentBookings->count() }} data</span>
+                        @if (Route::has('admin.bookings.index'))
+                            <div class="mt-2"><a class="text-link" href="{{ route('admin.bookings.index') }}">Lihat semua ↗</a></div>
+                        @endif
                     </div>
                 </div>
+
+                @if ($recentBookings->isEmpty())
+                    <div class="empty-state">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+                        </div>
+                        Belum ada data booking yang tercatat.
+                    </div>
+                @else
+                    <div class="table-responsive">
+                        <table class="table booking-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Pelanggan</th>
+                                    <th>Layanan</th>
+                                    <th>Tanggal &amp; Waktu</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($recentBookings as $booking)
+                                    <tr>
+                                        <td>
+                                            <div class="customer-name">{{ $booking->name }}</div>
+                                            <div class="table-muted">{{ $booking->location ?: 'Lokasi belum diisi' }}</div>
+                                        </td>
+                                        <td>{{ $booking->service_name ?? 'Layanan #' . $booking->service_id }}</td>
+                                        <td>
+                                            <div class="fw-bold">{{ \Carbon\Carbon::parse($booking->event_date)->format('d M Y') }}</div>
+                                            <div class="table-muted">{{ substr($booking->event_time, 0, 5) }} WIB</div>
+                                        </td>
+                                        <td>
+                                            @if ($booking->status === 'confirmed')
+                                                <span class="status-pill status-confirmed">Terkonfirmasi</span>
+                                            @elseif ($booking->status === 'pending')
+                                                <span class="status-pill status-pending">Menunggu</span>
+                                            @else
+                                                <span class="status-pill status-rejected">Ditolak</span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+            </section>
+        </div>
+
+        <div class="col-12 col-xl-4">
+            <div class="d-flex flex-column gap-3 h-100">
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <div class="section-kicker">Agenda</div>
+                            <h3 class="panel-heading">Jadwal Mendatang</h3>
+                            <p class="panel-subheading">Booking yang telah dikonfirmasi</p>
+                        </div>
+                        <span class="stat-icon gold" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+                        </span>
+                    </div>
+                    <div class="p-3">
+                        @if ($upcomingSchedules->isEmpty())
+                            <div class="empty-state py-4">Belum ada jadwal terkonfirmasi mendatang.</div>
+                        @else
+                            <div class="d-flex flex-column gap-2">
+                                @foreach ($upcomingSchedules as $schedule)
+                                    <article class="schedule-item">
+                                        <div class="d-flex align-items-center justify-content-between gap-2">
+                                            <span class="schedule-date">{{ \Carbon\Carbon::parse($schedule->event_date)->format('d M Y') }}</span>
+                                            <span class="schedule-time">{{ substr($schedule->event_time, 0, 5) }} WIB</span>
+                                        </div>
+                                        <div class="schedule-name">{{ $schedule->name }}</div>
+                                        <div class="schedule-detail">
+                                            {{ $schedule->service_name ?? 'Layanan #' . $schedule->service_id }}
+                                            @if (!empty($schedule->location)) · {{ $schedule->location }} @endif
+                                        </div>
+                                    </article>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <div class="section-kicker">Konten studio</div>
+                            <h3 class="panel-heading">Inventaris</h3>
+                            <p class="panel-subheading">Ringkasan data yang dikelola</p>
+                        </div>
+                    </div>
+                    <div class="px-4 py-2">
+                        <div class="module-row">
+                            <span class="module-label"><span class="module-dot"></span>Portofolio</span>
+                            <span class="module-value">{{ $stats['total_portfolios'] }}</span>
+                        </div>
+                        <div class="module-row">
+                            <span class="module-label"><span class="module-dot" style="background:#b89561"></span>Brand kosmetik</span>
+                            <span class="module-value">{{ $stats['total_brands'] }}</span>
+                        </div>
+                        <div class="module-row">
+                            <span class="module-label"><span class="module-dot" style="background:#8b7773"></span>Zona transport</span>
+                            <span class="module-value">{{ $stats['total_transport_fees'] }}</span>
+                        </div>
+                        <div class="module-row">
+                            <span class="module-label"><span class="module-dot" style="background:#d8aaa3"></span>Rating rata-rata</span>
+                            <span class="module-value">{{ number_format($stats['average_rating'], 1) }} / 5</span>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
     </div>
