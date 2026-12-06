@@ -449,127 +449,35 @@
     $logoUrl = $findImageAsset(['images/logo'], '');
     $ownerUrl = $findImageAsset(['images/owner', 'images/kelas_makeup'], '');
 
-    // Hanya 5 brand pilihan yang dipakai studio + logo masing-masing di folder public/images/
-    $curatedBrands = [
-        ['name' => 'Inez', 'bases' => ['images/inez']],
-        ['name' => 'Wardah', 'bases' => ['images/wardah']],
-        ['name' => 'Skintific', 'bases' => ['images/skintific']],
-        ['name' => 'LT Pro', 'bases' => ['images/LTpro', 'images/ltpro']],
-        ['name' => 'La Tulipe', 'bases' => ['images/latulipe']],
-    ];
-
-    $brandList = collect($curatedBrands)->map(function ($item) use ($findImageAsset) {
+    // Data Brand diambil dari Model Brand
+    $brandList = \App\Models\Brand::getAllOrInit()->map(function ($brand) use ($findImageAsset) {
         return [
-            'name' => $item['name'],
-            'logo_url' => $findImageAsset($item['bases'], ''),
+            'name'     => $brand->name,
+            'logo_url' => !empty($brand->logo) ? $findImageAsset([$brand->logo], '') : '',
         ];
     });
 
-    // Koleksi portofolio dengan penyesuaian posisi fokus foto (termasuk rias tari agar tidak turun)
-    $curatedLocalLooks = [
-        ['title' => 'Makeup Lamaran', 'category' => 'Lamaran', 'filter' => 'wisuda', 'bases' => ['images/lamaran'], 'pos' => '50% 25%'],
-        ['title' => 'Wisuda Soft Glam', 'category' => 'Wisuda', 'filter' => 'wisuda', 'bases' => ['images/wisuda'], 'pos' => '50% 25%'],
-        ['title' => 'Rias Adat Tradisional', 'category' => 'Adat / Akad', 'filter' => 'wedding', 'bases' => ['images/adat'], 'pos' => '50% 20%'],
-        ['title' => 'Karnaval & Kreasi', 'category' => 'Karnaval', 'filter' => 'party', 'bases' => ['images/karnaval'], 'pos' => '50% 20%'],
-        ['title' => 'Wisuda Anggun', 'category' => 'Wisuda', 'filter' => 'wisuda', 'bases' => ['images/wisuda2'], 'pos' => '50% 25%'],
-        ['title' => 'Rias Tari Pertunjukan', 'category' => 'Tari / Stage', 'filter' => 'party', 'bases' => ['images/nari'], 'pos' => '50% 18%'],
-        ['title' => 'Makeup Karakter & Event', 'category' => 'Event / Party', 'filter' => 'party', 'bases' => ['images/halloween1'], 'pos' => '50% 25%'],
-        ['title' => 'Perpisahan & Acara', 'category' => 'Acara Spesial', 'filter' => 'wisuda', 'bases' => ['images/perpisahanSD'], 'pos' => '50% 25%'],
-    ];
-
-    $displayLooks = collect();
-
-    foreach ($portfolios as $p) {
-        $imgPath = ltrim((string) ($p->image ?? ''), '/');
-        if ($imgPath !== '' && !str_contains($imgPath, 'seed/')) {
-            $resolved = $findImageAsset([$imgPath], '');
-            if ($resolved !== '') {
-                $haystack = strtolower(($p->title ?? '') . ' ' . ($p->category ?? ''));
-                $fCat = 'party';
-                if (str_contains($haystack, 'wedding') || str_contains($haystack, 'akad') || str_contains($haystack, 'adat') || str_contains($haystack, 'bridal')) {
-                    $fCat = 'wedding';
-                } elseif (str_contains($haystack, 'wisuda') || str_contains($haystack, 'graduation') || str_contains($haystack, 'lamaran') || str_contains($haystack, 'perpisahan')) {
-                    $fCat = 'wisuda';
-                }
-                $displayLooks->push([
-                    'title'    => $p->title,
-                    'category' => $p->category ?: strtoupper($fCat),
-                    'filter'   => $fCat,
-                    'url'      => $resolved,
-                    'pos'      => '50% 25%',
-                ]);
-            }
-        }
-    }
-
-    foreach ($curatedLocalLooks as $local) {
-        $resolved = $findImageAsset($local['bases'], '');
-        if ($resolved !== '' && !$displayLooks->contains('url', $resolved)) {
-            $displayLooks->push([
-                'title'    => $local['title'],
-                'category' => $local['category'],
-                'filter'   => $local['filter'],
-                'url'      => $resolved,
-                'pos'      => $local['pos'],
-            ]);
-        }
-    }
-
-    if ($displayLooks->isEmpty()) {
-        foreach ($portfolios as $p) {
-            $displayLooks->push([
-                'title'    => $p->title,
-                'category' => $p->category ?: 'Look',
-                'filter'   => 'party',
-                'url'      => $findImageAsset([$p->image ?? ''], 'images/seed/portfolio-1.svg'),
-                'pos'      => '50% 25%',
-            ]);
-        }
-    }
-
-    $displayLooks = $displayLooks->take(8);
-
-    // Koleksi ulasan asli dari folder public/images/ulasan1..ulasan5 untuk marquee berjalan
-    $curatedUlasan = [
-        [
-            'tag'     => 'Klien Terverifikasi',
-            'title'   => 'Hasil Riasan & Respons Ramah',
-            'caption' => 'Klien merasa cocok dengan look riasan yang diminta serta pelayanan yang sigap.',
-            'bases'   => ['images/ulasan1'],
-        ],
-        [
-            'tag'     => 'Puas & Sesuai Request',
-            'title'   => 'Detail Tampilan Pas di Wajah',
-            'caption' => 'Mulai dari riasan hingga penyesuaian detail terasa pas dan bikin percaya diri.',
-            'bases'   => ['images/ulasan2'],
-        ],
-        [
-            'tag'     => 'Feedback Positif',
-            'title'   => 'Nyaman & Direkomendasikan',
-            'caption' => 'Apresiasi hangat dari klien yang merasa puas dengan hasil di hari spesialnya.',
-            'bases'   => ['images/ulasan3'],
-        ],
-        [
-            'tag'     => 'Look Tahan Lama',
-            'title'   => 'Riasan Tetap On Sepanjang Acara',
-            'caption' => 'Makeup tetap rapi dan terlihat menawan sepanjang rangkaian kegiatan.',
-            'bases'   => ['images/ulasan4'],
-        ],
-        [
-            'tag'     => 'Momen Spesial',
-            'title'   => 'Tampil Serasi & Berkesan',
-            'caption' => 'Hasil riasan menyatu manis dengan busana dan momen kebersamaan klien.',
-            'bases'   => ['images/ulasan5'],
-        ],
-    ];
-
-    $ulasanGallery = collect($curatedUlasan)
-        ->map(function ($item) use ($findImageAsset) {
+    // Data Portofolio diambil dari Model Portfolio
+    $displayLooks = \App\Models\Portfolio::getAllOrInit()
+        ->take(8)
+        ->map(function ($portfolio) use ($findImageAsset) {
             return [
-                'tag'     => $item['tag'],
-                'title'   => $item['title'],
-                'caption' => $item['caption'],
-                'url'     => $findImageAsset($item['bases'], ''),
+                'title'    => $portfolio->title,
+                'category' => $portfolio->category_label,
+                'filter'   => $portfolio->filter_key,
+                'url'      => $findImageAsset([$portfolio->image ?? ''], 'images/seed/portfolio-1.svg'),
+                'pos'      => $portfolio->focus_position,
+            ];
+        });
+
+    // Data Ulasan diambil dari Model Review
+    $ulasanGallery = \App\Models\Review::getAllOrInit()
+        ->map(function ($review) use ($findImageAsset) {
+            return [
+                'tag'     => $review->tag_label,
+                'title'   => $review->title_label,
+                'caption' => $review->caption_text,
+                'url'     => !empty($review->image) ? $findImageAsset([$review->image], '') : '',
             ];
         })
         ->filter(function ($item) {
@@ -663,7 +571,7 @@
 </header>
 
 <div class="mua-ambient-bg">
-    {{-- 2. SENTUHAN PERSONAL & KELAS MAKEUP (DITARUH DI ATAS BRAND) --}}
+    {{-- 2. SENTUHAN PERSONAL & KELAS MAKEUP --}}
     @if ($ownerUrl !== '')
     <section class="personal-touch-band py-5">
         <div class="container">
@@ -704,7 +612,7 @@
     </section>
     @endif
 
-    {{-- 3. BAGIAN BRAND (INEZ, WARDAH, SKINTIFIC, LT PRO, LA TULIPE) --}}
+    {{-- 3. BAGIAN BRAND --}}
     <section id="brand" class="brand-editorial-band py-5">
         <div class="container">
             <div class="row align-items-end g-4 mb-4">
@@ -745,7 +653,7 @@
         </div>
     </section>
 
-    {{-- 4. BAGIAN PORTOFOLIO (DARK WALLPAPER STAGE AGAR FOTO MENYALA) --}}
+    {{-- 4. BAGIAN PORTOFOLIO --}}
     <section id="portofolio" class="portfolio-dark-stage py-5">
         <div class="container py-2">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
