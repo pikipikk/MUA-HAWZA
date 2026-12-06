@@ -52,7 +52,7 @@
         margin-top: 6px;
     }
 
-    /* Kotak Pratinjau Foto Saat Ini (Senada dengan Desain Portofolio) */
+    /* Kotak Pratinjau Foto Saat Ini */
     .current-photo-box {
         background-color: #faf5f0;
         border: 1px solid #ebe2dc;
@@ -88,6 +88,61 @@
         border-radius: 8px;
         display: block;
         margin-bottom: 6px;
+    }
+
+    /* Tombol Pilih & Pratinjau Foto Baru */
+    .btn-pick-gallery {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 10px;
+        padding: 9px 16px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--mua-espresso, #3b2a2a);
+        background-color: #faf5f0;
+        border: 1px dashed #c9a9a6;
+        transition: all .2s ease;
+    }
+    .btn-pick-gallery:hover {
+        background-color: #fdf4f2;
+        border-color: var(--mua-rose, #c9807c);
+        color: var(--mua-rose, #c9807c);
+    }
+    .new-thumb-wrap {
+        position: relative;
+        width: 72px;
+        height: 72px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #e2d7d0;
+        background: #faf5f0;
+    }
+    .new-thumb-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 25%;
+    }
+    .btn-remove-new-thumb {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 20px;
+        height: 20px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(59, 42, 42, 0.85);
+        color: #ffffff;
+        font-size: 12px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .btn-remove-new-thumb:hover {
+        background: var(--mua-rose, #c9807c);
     }
 
     /* Footer Tombol Rata Kanan */
@@ -181,7 +236,7 @@
             </label>
             <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp"
                    class="form-control @error('image') is-invalid @enderror">
-            <div class="form-text">Foto sampul kartu layanan. JPG, PNG, atau WEBP (maks. 10 MB).</div>
+            <div class="form-text">Foto sampul kartu layanan. JPG, PNG, atau WEBP (maks. 3 MB).</div>
             @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
@@ -198,16 +253,27 @@
             </div>
         @endif
 
-        {{-- Baris 3: Kumpulan Foto Tambahan --}}
+        {{-- Baris 3: Kumpulan Foto Tambahan (Bisa tambah satuan maupun banyak) --}}
         <div class="col-12">
-            <label for="images" class="form-label">
-                Kumpulan Foto Layanan <span class="label-opt">(Opsional &bull; Bisa pilih banyak)</span>
+            <label class="form-label">
+                Kumpulan Foto Layanan <span class="label-opt">(Opsional &bull; Bisa tambah satu per satu atau langsung banyak)</span>
             </label>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" id="btnPickImages" class="btn-pick-gallery">
+                    + Pilih / Tambah Foto
+                </button>
+                <span class="text-muted" style="font-size: 13px;" id="imagesCountLabel">Belum ada foto dipilih</span>
+            </div>
+
             <input type="file" id="images" name="images[]" multiple accept="image/png,image/jpeg,image/webp"
-                   class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
-            <div class="form-text">Tahan tombol <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> saat memilih file untuk mengunggah beberapa foto sekaligus (maks. 10 MB per foto).</div>
-            @error('images')<div class="invalid-feedback">{{ $message }}</div>@enderror
-            @error('images.*')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                   class="d-none @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
+
+            <div class="form-text">
+                Klik tombol di atas berulang kali untuk menambah foto satu per satu, atau tahan <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> untuk memilih banyak foto sekaligus (maks. 3 MB per foto).
+            </div>
+            @error('images')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+            @error('images.*')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
 
             {{-- Pratinjau Foto Baru yang Dipilih --}}
             <div id="newImagesPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
@@ -255,16 +321,89 @@
 
 @push('scripts')
 <script>
-document.getElementById('images')?.addEventListener('change', function (e) {
-    const preview = document.getElementById('newImagesPreview');
-    preview.innerHTML = '';
+document.addEventListener('DOMContentLoaded', function () {
+    const mainImageInput = document.getElementById('image');
+    const input          = document.getElementById('images');
+    const pickBtn        = document.getElementById('btnPickImages');
+    const preview        = document.getElementById('newImagesPreview');
+    const countLabel     = document.getElementById('imagesCountLabel');
+    const MAX_BYTES      = 3 * 1024 * 1024; // 3 MB
 
-    Array.from(e.target.files).forEach(file => {
-        const img = document.createElement('img');
-        img.src = URL.createObjectURL(file);
-        img.className = 'current-photo-thumb';
-        preview.appendChild(img);
+    function sanitizeFile(file) {
+        const cleanName = file.name.replace(/[^\w.\-]/g, '_');
+        return new File([file], cleanName, {
+            type: file.type,
+            lastModified: file.lastModified,
+        });
+    }
+
+    // Normalisasi nama & cek ukuran Foto Utama
+    mainImageInput?.addEventListener('change', function () {
+        if (!this.files.length) return;
+        const file = this.files[0];
+
+        if (file.size > MAX_BYTES) {
+            alert(`Ukuran file "${file.name}" melebihi 3 MB.`);
+            this.value = '';
+            return;
+        }
+
+        const dt = new DataTransfer();
+        dt.items.add(sanitizeFile(file));
+        this.files = dt.files;
     });
+
+    if (!input || !pickBtn) return;
+
+    let fileBuffer = new DataTransfer();
+
+    pickBtn.addEventListener('click', () => input.click());
+
+    input.addEventListener('change', function () {
+        for (const rawFile of this.files) {
+            if (rawFile.size > MAX_BYTES) {
+                alert(`Ukuran file "${rawFile.name}" melebihi 3 MB dan dilewati.`);
+                continue;
+            }
+
+            const file = sanitizeFile(rawFile);
+            const exists = Array.from(fileBuffer.files).some(
+                f => f.name === file.name && f.size === file.size
+            );
+            if (!exists) {
+                fileBuffer.items.add(file);
+            }
+        }
+        renderGalleryQueue();
+    });
+
+    function removeAt(idx) {
+        const next = new DataTransfer();
+        Array.from(fileBuffer.files).forEach((file, i) => {
+            if (i !== idx) next.items.add(file);
+        });
+        fileBuffer = next;
+        renderGalleryQueue();
+    }
+
+    function renderGalleryQueue() {
+        input.files = fileBuffer.files;
+
+        const total = fileBuffer.files.length;
+        countLabel.textContent = total ? `${total} foto siap diunggah` : 'Belum ada foto dipilih';
+        preview.innerHTML = '';
+
+        Array.from(fileBuffer.files).forEach((file, idx) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'new-thumb-wrap';
+            wrap.innerHTML = `
+                <img src="${URL.createObjectURL(file)}" alt="${file.name}">
+                <button type="button" class="btn-remove-new-thumb" title="Hapus foto">&times;</button>
+            `;
+            wrap.querySelector('button').addEventListener('click', () => removeAt(idx));
+            preview.appendChild(wrap);
+        });
+    }
 });
 </script>
 @endpush

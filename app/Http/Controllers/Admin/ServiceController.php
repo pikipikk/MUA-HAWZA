@@ -26,7 +26,10 @@ class ServiceController extends Controller
 
     public function store(StoreServiceRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except(['image', 'images', 'remove_images']);
+        $data = array_merge(
+            $request->only(['name', 'category', 'price', 'description']),
+            $request->safe()->except(['image', 'images', 'remove_images'])
+        );
 
         if ($request->hasFile('image')) {
             $data['image'] = $this->storeImage($request->file('image'));
@@ -53,7 +56,10 @@ class ServiceController extends Controller
 
     public function update(StoreServiceRequest $request, Service $service): RedirectResponse
     {
-        $data = $request->safe()->except(['image', 'images', 'remove_images']);
+        $data = array_merge(
+            $request->only(['name', 'category', 'price', 'description']),
+            $request->safe()->except(['image', 'images', 'remove_images'])
+        );
 
         if ($request->hasFile('image')) {
             $this->deleteImage($service->image);
@@ -118,7 +124,7 @@ class ServiceController extends Controller
         return 'uploads/'.$name;
     }
 
-    //hapus file hasil upload
+    // Hapus file hasil upload
     private function deleteImage(?string $path): void
     {
         if ($path && str_starts_with($path, 'uploads/') && is_file(public_path($path))) {

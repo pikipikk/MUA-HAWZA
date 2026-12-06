@@ -371,6 +371,10 @@
         margin-bottom: 0;
         white-space: pre-line;
     }
+    .detail-desc-paragraph.is-empty {
+        color: #8a7575;
+        font-style: italic;
+    }
     .benefit-chip {
         display: inline-flex;
         align-items: center;
@@ -412,12 +416,13 @@
     $shapes = ['shape-arch', 'shape-petal', 'shape-crest'];
 
     $servicesData = $services->values()->map(fn ($s) => [
-        'name'        => $s->name,
-        'category'    => $s->category,
-        'description' => $s->description ?: 'Layanan tata rias profesional dari MUA HAWZA dengan produk pilihan yang ringan dan tahan lama.',
-        'price'       => $s->price_formatted,
-        'photos'      => $s->gallery_urls,
-        'booking_url' => Route::has('bookings.create') ? route('bookings.create', ['service' => $s->id]) : '#',
+        'name'            => $s->name,
+        'category'        => $s->category,
+        'description'     => filled($s->description) ? $s->description : 'Belum ada deskripsi',
+        'has_description' => filled($s->description),
+        'price'           => $s->price_formatted,
+        'photos'          => $s->gallery_urls,
+        'booking_url'     => Route::has('bookings.create') ? route('bookings.create', ['service' => $s->id]) : '#',
     ]);
 
     $first = $servicesData->first();
@@ -572,7 +577,7 @@
                                 <span>Rincian &amp; Keunggulan Layanan</span>
                             </div>
 
-                            <p class="detail-desc-paragraph" id="detailDescription">{{ $first['description'] }}</p>
+                            <p class="detail-desc-paragraph {{ empty($first['has_description']) ? 'is-empty' : '' }}" id="detailDescription">{{ $first['description'] }}</p>
 
                             <hr style="margin: 0.95rem 0 0.85rem; border-color: rgba(184, 147, 90, 0.35);">
 
@@ -608,7 +613,7 @@
     {{-- 4. Tabel Biaya Transport --}}
     <div id="biaya-transport" class="mt-5 pt-3" style="scroll-margin-top: 90px;">
         <div class="mx-auto p-4 p-md-5 rounded-4 shadow-sm"
-             style="max-width: 820px; background: linear-gradient(180deg, #ffffff 0%, var(--mua-cream) 100%); border: 1.5px solid rgba(184, 147, 90, 0.55);">
+             style="max-width: 1060px; background: linear-gradient(180deg, #ffffff 0%, var(--mua-cream) 100%); border: 1.5px solid rgba(184, 147, 90, 0.55);">
             <div class="text-center mb-4">
                 <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2"
                      style="width: 46px; height: 46px; background: var(--mua-blush); color: var(--mua-espresso); border: 1px solid var(--mua-gold);">
@@ -624,19 +629,19 @@
             <div class="card border-0 rounded-4 overflow-hidden" style="border: 1px solid rgba(184, 147, 90, 0.35) !important;">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead style="background: var(--mua-espresso); color: var(--mua-cream);">
+                        <thead>
                             <tr>
-                                <th class="py-3 px-4">Area / Jarak</th>
-                                <th class="py-3 px-4 text-end">Biaya</th>
-                                <th class="py-3 px-4">Keterangan</th>
+                                <th class="py-3 px-4 text-nowrap" style="width: 34%; background: var(--mua-espresso); color: var(--mua-cream);">Area / Jarak</th>
+                                <th class="py-3 px-4 text-end text-nowrap" style="width: 18%; background: var(--mua-espresso); color: var(--mua-cream);">Biaya</th>
+                                <th class="py-3 px-4" style="width: 48%; background: var(--mua-espresso); color: var(--mua-cream);">Keterangan</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse ($transportFees as $f)
                                 <tr>
-                                    <td class="px-4 fw-semibold" style="color: var(--mua-espresso);">{{ $f->area }}</td>
-                                    <td class="px-4 text-end fw-bold" style="color: var(--mua-rose);">{{ $f->fee_formatted }}</td>
-                                    <td class="px-4 text-muted small">{{ $f->notes ?: '-' }}</td>
+                                    <td class="py-3 px-4 fw-semibold" style="color: var(--mua-espresso);">{{ $f->area }}</td>
+                                    <td class="py-3 px-4 text-end fw-bold text-nowrap" style="color: var(--mua-rose);">{{ $f->fee_formatted }}</td>
+                                    <td class="py-3 px-4 text-muted small" style="line-height: 1.55;">{{ $f->notes ?: '-' }}</td>
                                 </tr>
                             @empty
                                 <tr>
@@ -700,7 +705,11 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => {
             document.getElementById('detailCategory').textContent = item.category;
             document.getElementById('detailName').textContent = item.name;
-            document.getElementById('detailDescription').textContent = item.description;
+
+            const descEl = document.getElementById('detailDescription');
+            descEl.textContent = item.description;
+            descEl.classList.toggle('is-empty', !item.has_description);
+
             document.getElementById('detailPrice').textContent = item.price;
 
             const bookingBtn = document.getElementById('detailBookingBtn');

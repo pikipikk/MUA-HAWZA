@@ -27,11 +27,10 @@ class TransportFee extends Model
     public static function curatedList(): array
     {
         return [
-            ['area' => 'Dalam kota (0-5 km)', 'fee' => 0,      'notes' => 'Gratis transport'],
-            ['area' => '5-10 km',             'fee' => 25000,  'notes' => null],
-            ['area' => '10-20 km',            'fee' => 50000,  'notes' => null],
-            ['area' => '20-30 km',            'fee' => 80000,  'notes' => null],
-            ['area' => 'Luar kota (> 30 km)', 'fee' => 150000, 'notes' => 'Tergantung jarak, konfirmasi via WhatsApp'],
+            ['area' => 'Studio MUA/sekitarnya (0-5 km)',    'fee' => 0,      'notes' => 'Gratis biaya transport/ datang langsung ke studio'],
+            ['area' => 'Dalam kota dekat (5-10 km)',        'fee' => 15000,  'notes' => 'Area pusat kota dan sekitarnya'],
+            ['area' => 'Dalam kota jauh (11-20 km)',        'fee' => 25000,  'notes' => 'Menyesuaikan titik lokasi'],
+            ['area' => 'Luar kota (> 30 km)',               'fee' => 150000, 'notes' => 'Tergantung jarak, konfirmasi via WhatsApp'],
         ];
     }
 }
