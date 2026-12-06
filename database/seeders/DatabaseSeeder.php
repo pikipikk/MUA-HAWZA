@@ -21,10 +21,7 @@ class DatabaseSeeder extends Seeder
         TransportFee::getAllOrInit();
 
         $seeders = [
-            BrandSeeder::class,         // P3
-            PortfolioSeeder::class,     // P3
             BookingSeeder::class,       // P5
-            ReviewSeeder::class,        // P4
         ];
 
         foreach ($seeders as $seeder) {
