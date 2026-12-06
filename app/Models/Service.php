@@ -28,13 +28,11 @@ class Service extends Model
         return 'Rp '.number_format($this->price, 0, ',', '.');
     }
 
-   
     public function getImageUrlAttribute(): ?string
     {
         return $this->image ? asset($this->image) : null;
     }
 
-    
     public function getGalleryUrlsAttribute(): array
     {
         $urls = [];
@@ -53,14 +51,6 @@ class Service extends Model
         return $urls;
     }
 
-    public function getWhatsappUrlAttribute(): string
-    {
-        $message = "Halo kak, saya ingin bertanya tentang layanan {$this->name}. Apakah tersedia?";
-
-        return 'https://wa.me/'.config('booking.wa_number').'?text='.rawurlencode($message);
-    }
-
- 
     public static function getAllOrInit()
     {
         if (static::count() === 0) {

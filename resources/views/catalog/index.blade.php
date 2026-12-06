@@ -384,14 +384,19 @@
         border-radius: 999px;
     }
 
-    .btn-mua-primary, .btn-mua-outline {
+    .btn-mua-primary {
+        background: var(--mua-rose);
+        color: #fff;
+        border: 1px solid var(--mua-rose);
         font-weight: 700;
         transition: all 0.2s ease;
     }
-    .btn-mua-primary { background: var(--mua-rose); color: #fff; border: 1px solid var(--mua-rose); }
-    .btn-mua-primary:hover { background: var(--mua-espresso); border-color: var(--mua-gold); color: var(--mua-cream); transform: translateY(-2px); }
-    .btn-mua-outline { background: #fff; color: var(--mua-espresso); border: 1.5px solid var(--mua-gold); }
-    .btn-mua-outline:hover { background: var(--mua-blush); color: var(--mua-espresso); border-color: var(--mua-rose); transform: translateY(-2px); }
+    .btn-mua-primary:hover {
+        background: var(--mua-espresso);
+        border-color: var(--mua-gold);
+        color: var(--mua-cream);
+        transform: translateY(-2px);
+    }
 
     @media (max-width: 991.98px) {
         .carousel-wrapper { padding: 0 0.5rem; }
@@ -413,7 +418,6 @@
         'price'       => $s->price_formatted,
         'photos'      => $s->gallery_urls,
         'booking_url' => Route::has('bookings.create') ? route('bookings.create', ['service' => $s->id]) : '#',
-        'wa_url'      => $s->whatsapp_url,
     ]);
 
     $first = $servicesData->first();
@@ -581,16 +585,14 @@
 
                         {{-- Bagian Bawah: Tombol CTA & Catatan Kecil --}}
                         <div class="pt-3">
-                            <div class="d-flex flex-wrap gap-3">
-                                @if (Route::has('bookings.create'))
-                                    <a href="{{ $first['booking_url'] }}" id="detailBookingBtn" class="btn btn-mua-primary rounded-pill px-4 py-2.5">
+                            @if (Route::has('bookings.create'))
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="{{ $first['booking_url'] }}" id="detailBookingBtn"
+                                       class="btn btn-mua-primary rounded-pill px-5 py-2.5 w-100 w-sm-auto text-center">
                                         Amankan Jadwal Booking
                                     </a>
-                                @endif
-                                <a href="{{ $first['wa_url'] }}" id="detailWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-mua-outline rounded-pill px-4 py-2.5">
-                                    Tanya via WhatsApp
-                                </a>
-                            </div>
+                                </div>
+                            @endif
 
                             <p class="small text-muted mb-0 mt-3 d-flex align-items-center gap-2" style="font-size: 0.8rem;">
                                 <span style="color: var(--mua-gold);">&#10022;</span>
@@ -700,7 +702,6 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('detailName').textContent = item.name;
             document.getElementById('detailDescription').textContent = item.description;
             document.getElementById('detailPrice').textContent = item.price;
-            document.getElementById('detailWaBtn').href = item.wa_url;
 
             const bookingBtn = document.getElementById('detailBookingBtn');
             if (bookingBtn) bookingBtn.href = item.booking_url;
