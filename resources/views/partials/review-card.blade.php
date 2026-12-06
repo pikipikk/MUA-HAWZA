@@ -1,3 +1,4 @@
+
 <div class="card h-100 border-0 shadow-sm"
      style="border-radius: 15px;">
 
@@ -19,10 +20,11 @@
 
         @if ($review->image)
             <img
-                src="{{ Illuminate\Support\Facades\Storage::url($review->image) }}"
+                src="{{ str_starts_with($review->image, 'images/') ? asset($review->image) : \Illuminate\Support\Facades\Storage::url($review->image) }}"
                 alt="Foto ulasan"
                 class="img-fluid rounded mt-2"
-                style="max-height: 200px;"
+                style="max-height: 200px; object-fit: cover; width: 100%;"
+                onerror="this.style.display='none';"
             >
         @endif
 

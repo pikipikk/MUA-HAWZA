@@ -38,9 +38,7 @@
             </div>
         @empty
             <div class="col-12 text-center py-5">
-                <h5 style="color: #3B2A2A;">
-                    Belum ada ulasan
-                </h5>
+                <h5 style="color: #3B2A2A;">Belum ada ulasan</h5>
                 <p style="color: #8A7775;">
                     Jadilah pelanggan pertama yang memberikan ulasan!
                 </p>

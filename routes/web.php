@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\Admin\BookingController;
@@ -68,7 +69,6 @@ Route::get('/dashboard', function () {
 */
 Route::get('/layanan', [CatalogController::class, 'index'])
     ->name('services.index');
-
 
 /*
 |--------------------------------------------------------------------------
@@ -173,19 +173,16 @@ Route::middleware('auth')->group(function () {
         'create'
     ])->name('bookings.create');
 
-    // Menyimpan Booking
     Route::post('/booking', [
         \App\Http\Controllers\BookingController::class,
         'store'
     ])->name('bookings.store');
 
-    // Riwayat Booking
     Route::get('/booking/riwayat', [
         \App\Http\Controllers\BookingController::class,
         'index'
     ])->name('bookings.index');
 
-    // Halaman sukses Booking
     Route::get('/booking/{booking}/sukses', [
         \App\Http\Controllers\BookingController::class,
         'success'
@@ -195,15 +192,12 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| P4 - Ulasan dan Testimoni
+| P4 - Ulasan dan Testimoni Pelanggan
 |--------------------------------------------------------------------------
 */
-
-// Menampilkan semua ulasan
 Route::get('/ulasan', [ReviewController::class, 'index'])
     ->name('reviews.index');
 
-// Route khusus pengguna yang sudah login
 Route::middleware('auth')->group(function () {
 
     Route::get('/ulasan/tulis', [ReviewController::class, 'create'])
@@ -222,6 +216,12 @@ Route::middleware('auth')->group(function () {
         ->name('reviews.destroy');
 
 });
+
+/*
+|--------------------------------------------------------------------------
+| P3 - Portofolio Publik
+|--------------------------------------------------------------------------
+*/
 Route::get('/portofolio', function () {
     return view('home', [
         'portfolios'         => \App\Models\Portfolio::orderByDesc('id')->get(),
@@ -233,6 +233,11 @@ Route::get('/portofolio', function () {
     ]);
 })->name('portfolios.index');
 
+/*
+|--------------------------------------------------------------------------
+| P3 - Brand Publik
+|--------------------------------------------------------------------------
+*/
 Route::get('/brand', function () {
     return view('home', [
         'portfolios'         => \App\Models\Portfolio::orderByDesc('id')->limit(4)->get(),
@@ -244,15 +249,12 @@ Route::get('/brand', function () {
     ]);
 })->name('brands.index');
 
-
-
 /*
 |--------------------------------------------------------------------------
 | Referensi Route Publik Tim Lain (P2 - P5)
 |--------------------------------------------------------------------------
-| Navbar & footer otomatis mengaktifkan tautan jika route di bawah ini
-| sudah didaftarkan oleh masing-masing branch:
-| - P3: portfolios.index
-| - P4: reviews.index
-| - P5: bookings.create, bookings.index
-*/ 
+| P3: portfolios.index
+| P4: reviews.index
+| P5: bookings.create, bookings.index
+|--------------------------------------------------------------------------
+*/

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Kelola Ulasan')
 @section('page-title', 'Kelola Ulasan')
@@ -153,7 +153,7 @@
                         <td>
                             <span class="rev-star">
                                 @for ($i = 1; $i <= 5; $i++)
-                                    {{ $i <= $review->rating ? '★' : '☆' }}
+                                    {{ $i <= $review->rating ? 'â˜…' : 'â˜†' }}
                                 @endfor
                             </span>
                             <small>({{ $review->rating }}/5)</small>
@@ -165,10 +165,10 @@
 
                         <td>
                             @if ($review->image)
-                                <a href="{{ Illuminate\Support\Facades\Storage::url($review->image) }}"
+                                <a href="{{ asset($review->image) }}"
                                    target="_blank">
                                     <img
-                                        src="{{ Illuminate\Support\Facades\Storage::url($review->image) }}"
+                                        src="{{ asset($review->image) }}"
                                         alt="Foto ulasan"
                                         class="rev-photo">
                                 </a>
