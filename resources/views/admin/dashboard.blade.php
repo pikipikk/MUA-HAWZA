@@ -157,6 +157,32 @@
         .dashboard-page .panel-header { padding:18px; }
         .dashboard-page .panel-heading { font-size:1.3rem; }
     }
+
+        /* Chart Dashboard */
+    .dashboard-page .chart-panel {
+        height: 100%;
+        border: 1px solid #efdfdc;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 7px 22px rgba(57,40,39,.035);
+        overflow: hidden;
+    }
+
+    .dashboard-page .chart-body {
+        position: relative;
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .dashboard-page .chart-body canvas {
+        max-width: 100%;
+    }
+
+    .dashboard-page .rating-chart {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+
 </style>
 @endpush
 
@@ -256,6 +282,77 @@
                 <div class="stat-value">{{ $stats['total_users'] }}</div>
                 <div class="stat-note">{{ $stats['total_reviews'] }} ulasan pelanggan</div>
             </article>
+        </div>
+    </div>
+
+    {{-- Chart Dashboard --}}
+    <div class="d-flex align-items-end justify-content-between gap-3 mb-3 mt-4">
+        <div>
+            <div class="section-kicker">Analitik Studio</div>
+            <h3 class="section-title">Statistik dan Performa</h3>
+            <p class="section-description mb-0">
+                Visualisasi aktivitas dan performa Studio MUA HAWZA
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        {{-- Grafik Booking per Bulan --}}
+        <div class="col-12 col-xl-8">
+            <section class="chart-panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="section-kicker">Reservasi</div>
+                        <h3 class="panel-heading">Booking per Bulan</h3>
+                        <p class="panel-subheading">Jumlah booking selama tahun {{ now()->year }}</p>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="monthlyBookingChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        {{-- Grafik Layanan Terlaris --}}
+        <div class="col-12 col-xl-4">
+            <section class="chart-panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="section-kicker">Layanan</div>
+                        <h3 class="panel-heading">Layanan Terlaris</h3>
+                        <p class="panel-subheading">Lima layanan dengan booking terbanyak</p>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="popularServicesChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        {{-- Grafik Rating --}}
+        <div class="col-12">
+            <section class="chart-panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="section-kicker">Kepuasan Pelanggan</div>
+                        <h3 class="panel-heading">Rata-rata Rating</h3>
+                        <p class="panel-subheading">Penilaian pelanggan terhadap layanan studio</p>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <div class="rating-chart">
+                        <canvas id="averageRatingChart"></canvas>
+                    </div>
+                    <div class="text-center mt-3">
+                        <div class="fw-bold" style="font-size:1.5rem;color:#392827">
+                            {{ number_format($averageRating, 1) }} / 5
+                        </div>
+                        <div class="small" style="color:#8a7774">
+                            Rata-rata dari {{ $stats['total_reviews'] }} ulasan
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
 
@@ -393,3 +490,129 @@
     </div>
 </div>
 @endsection
+
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Grafik Booking per Bulan
+    const monthlyBookingCanvas = document.getElementById('monthlyBookingChart');
+
+    if (monthlyBookingCanvas) {
+        new Chart(monthlyBookingCanvas, {
+            type: 'line',
+            data: {
+                labels: @json($monthNames),
+                datasets: [{
+                    label: 'Jumlah Booking',
+                    data: @json($monthlyBookingData),
+                    borderColor: '#c77e7a',
+                    backgroundColor: 'rgba(199, 126, 122, 0.15)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#b89561',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // 2. Grafik Layanan Terlaris
+    const popularServicesCanvas = document.getElementById('popularServicesChart');
+
+    if (popularServicesCanvas) {
+        new Chart(popularServicesCanvas, {
+            type: 'bar',
+            data: {
+                labels: @json($popularServices->pluck('service_name')),
+                datasets: [{
+                    label: 'Jumlah Booking',
+                    data: @json($popularServices->pluck('total')),
+                    backgroundColor: [
+                        '#c77e7a',
+                        '#b89561',
+                        '#8b7773',
+                        '#d8aaa3',
+                        '#e7c99c'
+                    ],
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // 3. Grafik Rata-rata Rating
+    const averageRatingCanvas = document.getElementById('averageRatingChart');
+
+    if (averageRatingCanvas) {
+        new Chart(averageRatingCanvas, {
+            type: 'doughnut',
+            data: {
+                labels: ['Rating', 'Sisa Rating'],
+                datasets: [{
+                    data: [
+                        {{ $averageRating }},
+                        {{ $remainingRating }}
+                    ],
+                    backgroundColor: ['#c77e7a', '#f3e8e5'],
+                    borderWidth: 0,
+                    hoverOffset: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+@endpush

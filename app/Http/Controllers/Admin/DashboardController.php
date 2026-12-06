@@ -76,11 +76,67 @@ class DashboardController extends Controller
                 ->get();
         }
 
+        // Data grafik booking per bulan
+        $monthNames = [
+            'Januari', 'Februari', 'Maret', 'April',
+            'Mei', 'Juni', 'Juli', 'Agustus',
+            'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        $monthlyBookingData = array_fill(0, 12, 0);
+
+        if (
+            Schema::hasTable('bookings') &&
+            Schema::hasColumn('bookings', 'event_date')
+        ) {
+            $monthlyBookings = DB::table('bookings')
+                ->selectRaw('MONTH(event_date) as month, COUNT(*) as total')
+                ->whereYear('event_date', now()->year)
+                ->groupByRaw('MONTH(event_date)')
+                ->get();
+
+            foreach ($monthlyBookings as $item) {
+                $monthlyBookingData[$item->month - 1] = (int) $item->total;
+            }
+        }
+
+        // Data grafik layanan terlaris
+        $popularServices = collect();
+
+        if (
+            Schema::hasTable('bookings') &&
+            Schema::hasTable('services') &&
+            Schema::hasColumn('bookings', 'service_id')
+        ) {
+            $popularServices = DB::table('bookings')
+                ->join('services', 'bookings.service_id', '=', 'services.id')
+                ->select(
+                    'services.name as service_name',
+                    DB::raw('COUNT(bookings.id) as total')
+                )
+                ->groupBy('services.id', 'services.name')
+                ->orderByDesc('total')
+                ->limit(5)
+                ->get();
+        }
+
+        // Data grafik rata-rata rating
+        $averageRating = (float) $stats['average_rating'];
+        $remainingRating = max(0, 5 - $averageRating);
+
         return view('admin.dashboard', [
             'stats' => $stats,
             'recentBookings' => $recentBookings,
             'upcomingSchedules' => $upcomingSchedules,
             'waNumber' => config('booking.wa_number'),
+
+            'monthNames' => $monthNames,
+            'monthlyBookingData' => $monthlyBookingData,
+            'popularServices' => $popularServices,
+            'averageRating' => $averageRating,
+            'remainingRating' => $remainingRating,
         ]);
+
+
     }
 }
