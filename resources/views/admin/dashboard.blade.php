@@ -181,8 +181,29 @@
     }
     .dashboard-page .text-link:hover { color:#8f514e; text-decoration:underline; }
     .dashboard-page .schedule-item {
-        position:relative; padding:14px 14px 14px 17px; border:1px solid #f1e3df;
-        border-radius:15px; background:linear-gradient(110deg,#fffaf8,#fff);
+    position:relative; padding:14px 14px 14px 17px; border:1px solid #f1e3df;
+    border-radius:15px; background:linear-gradient(110deg,#fffaf8,#fff);
+    }
+
+    .dashboard-page .schedule-scroll {
+        max-height:350px;
+        overflow-y:auto;
+        scrollbar-width:thin;
+        scrollbar-color:#c77e7a #f8eeeb;
+    }
+
+    .dashboard-page .schedule-scroll::-webkit-scrollbar {
+        width:6px;
+    }
+
+    .dashboard-page .schedule-scroll::-webkit-scrollbar-track {
+        background:#f8eeeb;
+        border-radius:10px;
+    }
+
+    .dashboard-page .schedule-scroll::-webkit-scrollbar-thumb {
+        background:#c77e7a;
+        border-radius:10px;
     }
     .dashboard-page .schedule-item::before {
         content:""; position:absolute; top:15px; bottom:15px; left:0;
@@ -497,6 +518,7 @@
                         @if ($upcomingSchedules->isEmpty())
                             <div class="empty-state py-4">Belum ada jadwal terkonfirmasi mendatang.</div>
                         @else
+                            <div class="schedule-scroll">
                             <div class="d-flex flex-column gap-2">
                                 @foreach ($upcomingSchedules as $schedule)
                                     <article class="schedule-item">
@@ -511,6 +533,7 @@
                                         </div>
                                     </article>
                                 @endforeach
+                            </div>
                             </div>
                         @endif
                     </div>
