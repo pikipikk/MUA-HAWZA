@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Beranda')
+@section('body_class', 'page-transition-home')
 
 @push('styles')
 <style>
@@ -590,7 +591,7 @@
                         <img src="{{ $logoUrl }}" alt="Logo Hawa Zahra Makeup" class="studio-logo-badge">
                     @endif
                     <span class="text-uppercase fw-bold hero-kicker">
-                        MUA HAWZA &bull; Hawa Zahra Makeup Studio
+                        MUA HAWZA &bull; Hawa Zahra Makeup (Home Service)
                     </span>
                 </div>
 

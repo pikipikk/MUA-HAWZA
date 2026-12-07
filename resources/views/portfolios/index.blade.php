@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Portofolio — MUA HAWZA')
+@section('body_class', 'page-transition-portfolio')
 
 @push('styles')
     @if (file_exists(public_path('css/portfolio-espresso.css')))

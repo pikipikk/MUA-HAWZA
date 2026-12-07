@@ -44,10 +44,13 @@
 
     .site-brand { display: flex; align-items: center; gap: .75rem; margin: 0; padding: 0; text-decoration: none; }
     .site-brand-mark {
-        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
         width: 2.5rem; height: 2.5rem; border: 1px solid rgba(184, 147, 90, .6); border-radius: 50%;
         background: var(--mua-espresso); color: var(--mua-cream);
         font: 600 1.1rem 'Cormorant Garamond', Georgia, serif; letter-spacing: .05em; transition: .2s ease;
+    }
+    .site-brand-mark img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .site-brand:hover .site-brand-mark { background: var(--mua-rose); border-color: var(--mua-rose); }
     .site-brand-text { line-height: 1.15; }
@@ -95,16 +98,32 @@
     @media (max-width: 359.98px) { .site-brand-sub { display: none; } }
 </style>
 
+@php
+    $navLogoUrl = '';
+    foreach (['images/logo.jpg', 'images/logo.jpeg', 'images/logo.png', 'images/logo.webp'] as $logoCandidate) {
+        if (file_exists(public_path($logoCandidate))) {
+            $navLogoUrl = asset($logoCandidate);
+            break;
+        }
+    }
+@endphp
+
 <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg" aria-label="Navigasi utama">
         <div class="site-container">
             <div class="site-bar d-flex flex-wrap align-items-center justify-content-between w-100">
                 {{-- Brand --}}
                 <a href="{{ route('home') }}" class="site-brand navbar-brand">
-                    <span class="site-brand-mark">MH</span>
+                    <span class="site-brand-mark">
+                        @if ($navLogoUrl !== '')
+                            <img src="{{ $navLogoUrl }}" alt="Logo MUA HAWZA">
+                        @else
+                            MH
+                        @endif
+                    </span>
                     <span class="site-brand-text">
                         <span class="site-brand-title">MUA HAWZA</span>
-                        <span class="site-brand-sub">Beauty &amp; Bridal Studio</span>
+                        <span class="site-brand-sub">Makeup Artist &amp; Home Service</span>
                     </span>
                 </a>
 

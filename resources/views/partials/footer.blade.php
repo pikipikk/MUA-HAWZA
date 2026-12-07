@@ -13,10 +13,13 @@
     .footer-main { padding-block: 3rem; }
     .footer-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
     .footer-brand-mark {
-        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
         width: 2.5rem; height: 2.5rem; border: 1px solid var(--mua-gold); border-radius: 50%;
         background: rgba(253, 244, 242, .1); color: var(--mua-blush);
         font: 700 1.1rem 'Cormorant Garamond', Georgia, serif;
+    }
+    .footer-brand-mark img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .footer-brand-title { margin: 0; color: var(--mua-cream); font: 700 1.5rem/1.1 'Cormorant Garamond', Georgia, serif; letter-spacing: .04em; }
     .footer-brand-sub { margin: .15rem 0 0; color: var(--mua-gold); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
@@ -44,6 +47,16 @@
     .footer-bottom .accent { color: var(--mua-gold); }
 </style>
 
+@php
+    $footerLogoUrl = '';
+    foreach (['images/logo.jpg', 'images/logo.jpeg', 'images/logo.png', 'images/logo.webp'] as $logoCandidate) {
+        if (file_exists(public_path($logoCandidate))) {
+            $footerLogoUrl = asset($logoCandidate);
+            break;
+        }
+    }
+@endphp
+
 <footer class="site-footer">
     <div class="site-container">
         <div class="footer-main">
@@ -51,10 +64,16 @@
                 {{-- Brand Info --}}
                 <div class="col-12 col-lg-5">
                     <div class="footer-brand">
-                        <span class="footer-brand-mark">MH</span>
+                        <span class="footer-brand-mark">
+                            @if ($footerLogoUrl !== '')
+                                <img src="{{ $footerLogoUrl }}" alt="Logo MUA HAWZA">
+                            @else
+                                MH
+                            @endif
+                        </span>
                         <div>
                             <p class="footer-brand-title">MUA HAWZA</p>
-                            <p class="footer-brand-sub">Beauty &amp; Bridal Studio</p>
+                            <p class="footer-brand-sub">Makeup Artist &amp; Home Service</p>
                         </div>
                     </div>
                     <p class="footer-text">
@@ -104,7 +123,7 @@
                             <span class="footer-wa-number">+{{ config('booking.wa_number') }}</span>
                         </span>
                     </a>
-                    <p class="footer-hours">Buka setiap hari &bull; 06.00 – 20.00 WIB (Home service &amp; Studio)</p>
+                    <p class="footer-hours">Buka setiap hari &bull; 06.00 – 20.00 WIB (Home Service / Panggilan ke Lokasi)</p>
                 </div>
             </div>
         </div>

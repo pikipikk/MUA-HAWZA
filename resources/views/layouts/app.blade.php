@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', config('app.name', 'MUA HAWZA')) — Makeup Artist &amp; Beauty Studio</title>
+    <title>@yield('title', config('app.name', 'MUA HAWZA')) — Makeup Artist &amp; Home Service</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,29 @@
 
         .public-main {
             flex: 1;
+        }
+
+        @keyframes hawzaPageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.page-transition-home .public-main,
+        body.page-transition-portfolio .public-main {
+            animation: hawzaPageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.page-transition-home .public-main,
+            body.page-transition-portfolio .public-main {
+                animation: none;
+            }
         }
 
         /* Floating WhatsApp Button */
@@ -134,7 +157,7 @@
     </style>
     @stack('styles')
 </head>
-<body>
+<body class="@yield('body_class')">
     @include('partials.navbar')
 
     @if (session('success') || session('error') || session('status'))
