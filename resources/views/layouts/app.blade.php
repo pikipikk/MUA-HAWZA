@@ -200,7 +200,7 @@
 
     {{-- Floating WhatsApp Button --}}
     <a
-        href="https://wa.me/6289505390953?text=Halo%20MUA%20HAWZA%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20makeup."
+        href="https://wa.me/{{ config('booking.wa_number') }}?text={{ urlencode('Halo MUA HAWZA, saya ingin bertanya mengenai layanan makeup.') }}"
         class="floating-whatsapp"
         target="_blank"
         rel="noopener noreferrer"

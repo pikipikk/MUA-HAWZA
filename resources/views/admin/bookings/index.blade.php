@@ -86,19 +86,6 @@
 @endpush
 
 @section('content')
-@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm mb-4" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-    </div>
-@endif
-
-@if (session('error'))
-    <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm mb-4" role="alert">
-        {{ session('error') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-    </div>
-@endif
 
 {{-- Ringkasan Statistik Booking --}}
 <div class="row g-3 mb-4">
@@ -250,7 +237,7 @@
 
 @if (method_exists($bookings, 'hasPages') && $bookings->hasPages())
     <div class="mt-4 d-flex justify-content-end">
-        {{ $bookings->links() }}
+        {{ $bookings->links('pagination::bootstrap-5') }}
     </div>
 @endif
 

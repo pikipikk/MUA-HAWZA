@@ -179,12 +179,6 @@
     <p>Semua informasi jadwal, layanan, dan catatan pelanggan ada di sini.</p>
 </div>
 
-@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm mb-4" style="max-width: 860px;" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-    </div>
-@endif
 
 <div class="detail-card">
     {{-- Header Informasi Booking --}}
