@@ -20,13 +20,16 @@
 
         @if ($review->image)
             <img
-                src="{{ str_starts_with($review->image, 'images/') ? asset($review->image) : \Illuminate\Support\Facades\Storage::url($review->image) }}"
+                src="{{ str_starts_with($review->image, 'images/')
+                    ? asset($review->image)
+                    : \Illuminate\Support\Facades\Storage::disk('public')->url($review->image) }}"
                 alt="Foto ulasan"
                 class="img-fluid rounded mt-2"
                 style="max-height: 200px; object-fit: cover; width: 100%; cursor: pointer;"
                 onclick="showReviewImage(this.src)"
                 onerror="this.style.display='none';"
             >
+
             <small class="d-block mt-2 text-muted">
                 Klik gambar untuk melihat ukuran penuh
             </small>

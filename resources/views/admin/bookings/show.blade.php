@@ -179,7 +179,6 @@
     <p>Semua informasi jadwal, layanan, dan catatan pelanggan ada di sini.</p>
 </div>
 
-
 <div class="detail-card">
     {{-- Header Informasi Booking --}}
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-4" style="border-bottom: 1px solid #eee6e2;">
