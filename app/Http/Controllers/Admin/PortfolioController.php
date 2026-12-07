@@ -16,19 +16,21 @@ class PortfolioController extends Controller
     {
         $portfolios = Portfolio::latest()->paginate(12);
 
-        return view('portfolios.index', compact('portfolios'));
+        return view('admin.portfolios.index', compact('portfolios'));
     }
 
     public function create(): View
     {
-        return view('portfolios.create');
+        return view('admin.portfolios.create');
     }
 
     public function store(StorePortfolioRequest $request): RedirectResponse
     {
         $data = $request->validated();
         $data['is_featured'] = $request->boolean('is_featured');
-        $data['focus_position'] = $data['focus_position'] ?? '50% 25%';
+        $data['focus_position'] = $request->filled('focus_position')
+            ? trim((string) $request->input('focus_position'))
+            : '50% 25%';
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('portfolios', 'public');
@@ -43,7 +45,7 @@ class PortfolioController extends Controller
 
     public function edit(Portfolio $portfolio): View
     {
-        return view('portfolios.edit', compact('portfolio'));
+        return view('admin.portfolios.edit', compact('portfolio'));
     }
 
     public function update(Request $request, Portfolio $portfolio): RedirectResponse
@@ -64,7 +66,9 @@ class PortfolioController extends Controller
         ]);
 
         $data['is_featured'] = $request->boolean('is_featured');
-        $data['focus_position'] = $data['focus_position'] ?? ($portfolio->focus_position ?? '50% 25%');
+        $data['focus_position'] = $request->filled('focus_position')
+            ? trim((string) $request->input('focus_position'))
+            : ($portfolio->focus_position ?? '50% 25%');
 
         if ($request->hasFile('image')) {
             if (!empty($portfolio->image) && Storage::disk('public')->exists($portfolio->image)) {

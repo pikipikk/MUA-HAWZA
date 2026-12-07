@@ -236,11 +236,26 @@ Route::middleware('auth')->group(function () {
 Route::get('/portofolio', function () {
     $portfolios = \App\Models\Portfolio::orderByDesc('id')->paginate(12);
 
+    $heroPortfolio = $portfolios->first()
+        ?? (method_exists(\App\Models\Portfolio::class, 'getAllOrInit')
+            ? \App\Models\Portfolio::getAllOrInit()->first()
+            : null);
+
+    $secondaryPortfolio = $portfolios->skip(1)->first()
+        ?? (method_exists(\App\Models\Portfolio::class, 'getAllOrInit')
+            ? \App\Models\Portfolio::getAllOrInit()->skip(1)->first()
+            : null);
+
+    $brands = \App\Models\Brand::orderBy('name')->get();
+    if ($brands->isEmpty() && method_exists(\App\Models\Brand::class, 'getAllOrInit')) {
+        $brands = \App\Models\Brand::getAllOrInit();
+    }
+
     return view('portfolios.index', [
         'portfolios'         => $portfolios,
-        'heroPortfolio'      => $portfolios->first(),
-        'secondaryPortfolio' => $portfolios->skip(1)->first(),
-        'brands'             => \App\Models\Brand::orderBy('name')->get(),
+        'heroPortfolio'      => $heroPortfolio,
+        'secondaryPortfolio' => $secondaryPortfolio,
+        'brands'             => $brands,
         'services'           => collect(),
         'reviews'            => collect(),
     ]);
