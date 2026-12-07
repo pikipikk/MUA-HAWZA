@@ -95,13 +95,6 @@
                                         Masuk ke akun Anda untuk mengelola jadwal booking makeup, melihat status konfirmasi, atau mengakses panel admin studio.
                                     </p>
                                 </div>
-
-                                <div class="auth-panel-foot">
-                                    <p class="label mb-2">Akun Demo Seeder</p>
-                                    <p class="mb-1">Admin: <strong>admin@mua.test</strong></p>
-                                    <p class="mb-1">Pelanggan: <strong>sari@mua.test</strong></p>
-                                    <p class="mb-0">Password: <strong>password</strong></p>
-                                </div>
                             </div>
                         </div>
                     </div>
