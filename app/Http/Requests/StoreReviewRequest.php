@@ -15,7 +15,7 @@ class StoreReviewRequest extends FormRequest
     {
         return [
             'service_id' => [
-                'nullable',
+                'required',
                 'exists:services,id',
             ],
 

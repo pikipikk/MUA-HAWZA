@@ -561,19 +561,29 @@
         });
 
     // Data Ulasan diambil dari Model Review
-    $ulasanGallery = \App\Models\Review::getAllOrInit()
-        ->map(function ($review) use ($findImageAsset) {
-            return [
-                'tag'     => $review->tag_label,
-                'title'   => $review->title_label,
-                'caption' => $review->caption_text,
-                'url'     => !empty($review->image) ? $findImageAsset([$review->image], '') : '',
-            ];
-        })
-        ->filter(function ($item) {
-            return $item['url'] !== '';
-        })
-        ->values();
+$ulasanGallery = \App\Models\Review::getAllOrInit()
+    ->map(function ($review) {
+        $imageUrl = '';
+
+        if (!empty($review->image)) {
+            if (str_starts_with($review->image, 'images/')) {
+                $imageUrl = asset($review->image);
+            } else {
+                $imageUrl = \Illuminate\Support\Facades\Storage::disk('public')->url($review->image);
+            }
+        }
+
+        return [
+            'tag'     => $review->tag_label,
+            'title'   => $review->title_label,
+            'caption' => $review->caption_text,
+            'url'     => $imageUrl,
+        ];
+    })
+    ->filter(function ($item) {
+        return $item['url'] !== '';
+    })
+    ->values();
 @endphp
 
 {{-- 1. HERO UTAMA BERANDA --}}

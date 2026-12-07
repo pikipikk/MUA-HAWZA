@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Edit Ulasan')
@@ -181,6 +182,30 @@
         @method('PUT')
 
         <div class="row g-3 g-md-4">
+
+            {{-- Pilih Layanan --}}
+            <div class="col-12">
+                <label for="service_id" class="form-label">Pilih Layanan</label>
+
+                <select id="service_id"
+                        name="service_id"
+                        class="form-select @error('service_id') is-invalid @enderror"
+                        required>
+                    <option value="">-- Pilih Layanan --</option>
+
+                    @foreach ($services as $service)
+                        <option value="{{ $service->id }}"
+                            {{ old('service_id', $review->service_id) == $service->id ? 'selected' : '' }}>
+                            {{ $service->name }}
+                        </option>
+                    @endforeach
+                </select>
+
+                @error('service_id')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
             {{-- Rating Bintang --}}
             <div class="col-12">
                 <label for="rating" class="form-label">Rating Bintang</label>
@@ -194,7 +219,9 @@
                         </option>
                     @endfor
                 </select>
-                @error('rating')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                @error('rating')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
             {{-- Komentar --}}
@@ -206,7 +233,9 @@
                           placeholder="Ceritakan hasil riasan, ketahanan makeup, dan pelayanan yang kamu rasakan..."
                           class="form-control @error('comment') is-invalid @enderror"
                           required>{{ old('comment', $review->comment) }}</textarea>
-                @error('comment')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                @error('comment')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
             {{-- Foto Ulasan --}}
@@ -215,13 +244,18 @@
                     {{ $reviewImgUrl !== '' ? 'Ganti Foto Ulasan' : 'Foto Ulasan' }}
                     <span class="label-opt">(Opsional)</span>
                 </label>
+
                 <input type="file"
                        id="image"
                        name="image"
                        accept=".jpg,.jpeg,.png,.webp"
                        class="form-control @error('image') is-invalid @enderror">
+
                 <div class="form-text">Format JPG, JPEG, PNG, atau WEBP (maks. 2 MB).</div>
-                @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
+
+                @error('image')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
 
                 {{-- Kotak Pratinjau Foto --}}
                 <div class="mua-soft-box d-flex align-items-center gap-3 mt-3 {{ $reviewImgUrl === '' ? 'd-none' : '' }}" id="reviewPreviewBox">
@@ -229,6 +263,7 @@
                          id="reviewPreviewImg"
                          alt="Foto ulasan saat ini"
                          class="review-photo-thumb">
+
                     <div class="min-w-0">
                         <div class="fw-semibold" id="reviewPreviewTitle" style="font-size: 14px; color: var(--mua-espresso, #3b2a2a);">
                             Foto Ulasan Saat Ini
@@ -280,3 +315,4 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 @endpush
 @endsection
+

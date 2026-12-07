@@ -164,6 +164,31 @@
 
                 @csrf
 
+                {{-- PILIH LAYANAN --}}
+                <div class="mb-4">
+                    <label for="service_id" class="form-label">
+                        Pilih Layanan
+                    </label>
+
+                    <select name="service_id"
+                            id="service_id"
+                            class="form-control @error('service_id') is-invalid @enderror"
+                            required>
+                        <option value="">-- Pilih Layanan --</option>
+
+                        @foreach ($services as $service)
+                            <option value="{{ $service->id }}"
+                                {{ old('service_id') == $service->id ? 'selected' : '' }}>
+                                {{ $service->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    @error('service_id')
+                        <small class="text-danger">{{ $message }}</small>
+                    @enderror
+                </div>
+
                 {{-- RATING --}}
                 <div class="mb-4">
                     <label class="form-label">Berikan Rating</label>
@@ -309,4 +334,3 @@
 </script>
 
 @endsection
-```

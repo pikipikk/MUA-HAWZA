@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreReviewRequest;
 use App\Models\Review;
+use App\Models\Service;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -27,7 +28,9 @@ class ReviewController extends Controller
     // Menampilkan form tambah ulasan
     public function create(): View
     {
-        return view('reviews.create');
+        $services = Service::orderBy('name')->get();
+
+        return view('reviews.create', compact('services'));
     }
 
     // Menyimpan ulasan baru
@@ -54,7 +57,9 @@ class ReviewController extends Controller
     {
         $this->authorize('update', $review);
 
-        return view('reviews.edit', compact('review'));
+        $services = Service::orderBy('name')->get();
+
+        return view('reviews.edit', compact('review', 'services'));
     }
 
     // Memperbarui ulasan
@@ -68,18 +73,13 @@ class ReviewController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-
-            // Menghapus foto lama
             if ($review->image) {
                 Storage::disk('public')->delete($review->image);
             }
 
-            // Menyimpan foto baru
             $data['image'] = $request->file('image')
                 ->store('reviews', 'public');
-
         } else {
-            // Mempertahankan foto lama
             unset($data['image']);
         }
 
@@ -95,7 +95,6 @@ class ReviewController extends Controller
     {
         $this->authorize('delete', $review);
 
-        // Menghapus foto ulasan
         if ($review->image) {
             Storage::disk('public')->delete($review->image);
         }
