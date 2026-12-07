@@ -37,9 +37,12 @@
         .admin-brand { min-height: 80px; border-bottom: 1px solid rgba(253,244,242,.1); }
         .brand-mark {
             width: 40px; height: 40px; display: inline-flex; align-items: center;
-            justify-content: center; border-radius: 50%; border: 1px solid var(--mua-gold);
+            justify-content: center; flex-shrink: 0; overflow: hidden; border-radius: 50%; border: 1px solid var(--mua-gold);
             background: rgba(201,128,124,.2); color: var(--mua-blush);
             font: 700 1.125rem 'Cormorant Garamond', Georgia, serif;
+        }
+        .brand-mark img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
         }
         .brand-title { color: var(--mua-cream); font: 700 1.25rem 'Cormorant Garamond', Georgia, serif; letter-spacing: .04em; }
         .brand-subtitle { color: var(--mua-gold); font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
@@ -76,8 +79,11 @@
         .page-subtitle { color:rgba(59,42,42,.6); font-size:12px; }
         .user-avatar {
             width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center;
-            border-radius:50%; background:var(--mua-blush); color:var(--mua-espresso);
+            overflow:hidden; flex-shrink:0; border-radius:50%; background:var(--mua-blush); color:var(--mua-espresso);
             border:1px solid rgba(184,147,90,.5); font-size:14px; font-weight:700;
+        }
+        .user-avatar img {
+            width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block;
         }
         .admin-content { flex:1; padding:32px; }
         .flash-alert {
@@ -107,6 +113,28 @@
     @stack('styles')
 </head>
 <body>
+    @php
+        $resolveAdminAsset = function (array $baseNames): string {
+            $extensions = ['', '.jpg', '.jpeg', '.png', '.webp'];
+            foreach ($baseNames as $name) {
+                if (!is_string($name) || trim($name) === '') {
+                    continue;
+                }
+                $clean = ltrim(trim($name), '/');
+                foreach ($extensions as $ext) {
+                    $candidate = $clean . $ext;
+                    if (file_exists(public_path($candidate))) {
+                        return asset($candidate);
+                    }
+                }
+            }
+            return '';
+        };
+
+        $adminLogoUrl = $resolveAdminAsset(['images/logo']);
+        $adminAvatarUrl = $resolveAdminAsset(['images/admin-pp', 'images/owner', 'images/logo']);
+    @endphp
+
     <div class="admin-shell">
         {{-- Mobile Sidebar Overlay --}}
         <div id="admin-sidebar-backdrop" class="sidebar-backdrop" onclick="toggleAdminSidebar()"></div>
@@ -117,10 +145,16 @@
                 {{-- Brand --}}
                 <div class="admin-brand d-flex align-items-center justify-content-between px-4">
                     <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-3 text-decoration-none">
-                        <span class="brand-mark">MH</span>
+                        <span class="brand-mark">
+                            @if ($adminLogoUrl !== '')
+                                <img src="{{ $adminLogoUrl }}" alt="Logo MUA HAWZA">
+                            @else
+                                MH
+                            @endif
+                        </span>
                         <span>
                             <span class="brand-title d-block">MUA HAWZA</span>
-                            <span class="brand-subtitle d-block">Admin Studio</span>
+                            <span class="brand-subtitle d-block">Admin Panel</span>
                         </span>
                     </a>
                     <button type="button" onclick="toggleAdminSidebar()" class="btn btn-link d-lg-none text-decoration-none text-light fs-3 p-0" aria-label="Tutup sidebar">&times;</button>
@@ -210,7 +244,7 @@
                     </button>
                     <div>
                         <h1 class="font-display page-heading mb-0">@yield('page-title', 'Dashboard')</h1>
-                        <p class="page-subtitle mb-0">@yield('page-subtitle', 'Panel kontrol studio MUA HAWZA')</p>
+                        <p class="page-subtitle mb-0">@yield('page-subtitle', 'Panel kontrol MUA HAWZA')</p>
                     </div>
                 </div>
 
@@ -219,7 +253,13 @@
                         <p class="mb-0 fw-semibold small">{{ Auth::user()->name }}</p>
                         <p class="mb-0 small fw-bold text-uppercase" style="color:var(--mua-gold);font-size:11px;letter-spacing:.08em;">Admin MUA</p>
                     </div>
-                    <span class="user-avatar">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
+                    <span class="user-avatar">
+                        @if ($adminAvatarUrl !== '')
+                            <img src="{{ $adminAvatarUrl }}" alt="Foto Profil {{ Auth::user()->name }}">
+                        @else
+                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                        @endif
+                    </span>
                 </div>
             </header>
 
