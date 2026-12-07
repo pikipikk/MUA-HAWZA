@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DashboardPdfController;
 use App\Http\Controllers\Admin\HomeSettingController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
@@ -15,8 +16,10 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ScheduleController;
+use App\Exports\DashboardExport;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Maatwebsite\Excel\Facades\Excel;
 
 /*
 |--------------------------------------------------------------------------
@@ -98,6 +101,16 @@ Route::prefix('admin')
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
+                // Export Dashboard
+        Route::get('/dashboard/export-excel', function () {
+            return Excel::download(
+                new DashboardExport,
+                'laporan-dashboard-mua-hawza.xlsx'
+            );
+        })->name('dashboard.export.excel');
+
+        Route::get('/dashboard/export-pdf', [DashboardPdfController::class, 'export'])
+            ->name('dashboard.export.pdf');
         /*
         |--------------------------------------------------------------------------
         | P3 - Kelola Konten Beranda
