@@ -236,7 +236,7 @@
 
 @if (method_exists($bookings, 'hasPages') && $bookings->hasPages())
     <div class="mt-4 d-flex justify-content-end">
-        {{ $bookings->links() }}
+        {{ $bookings->links('pagination::bootstrap-5') }}
     </div>
 @endif
 
