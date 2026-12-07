@@ -2,11 +2,11 @@
 @section('title', 'Layanan & Harga')
 @push('styles')
 <style>
-    html { scroll-behavior: smooth; }
     html, body {
         background: linear-gradient(160deg, #fffdf9 0%, #f9dfda 35%, #f5e6d3 70%, #f3d2cd 100%) !important;
         min-height: 100vh;
     }
+    html:has(dialog[open]) { overflow: hidden; }
 
     /* ============ Token ============ */
     .mua-catalog {
@@ -15,7 +15,6 @@
         --c-gold: var(--mua-gold, #b8935a);
         --c-rose: var(--mua-rose, #c9807c);
         --c-blush: var(--mua-blush, #f2c9c4);
-        --c-rose-deep: #a85a56;
         --c-rose-deep: color-mix(in srgb, var(--c-rose) 68%, var(--c-esp));
         --c-line: rgba(184, 147, 90, 0.42);
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -63,7 +62,7 @@
     }
     .mua-btn-ghost:hover { background: #fff; color: var(--c-esp); }
 
-    /* ============ 1. Hero ============ */
+    /* ============ Hero ============ */
     .hero { padding-top: 3rem; padding-bottom: 1.5rem; }
     .hero-kicker {
         display: inline-flex;
@@ -97,12 +96,7 @@
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem; }
     .hero-stats { display: flex; flex-wrap: wrap; gap: 2rem; }
-    .hero-stat strong {
-        display: block;
-        font-size: 2.2rem;
-        line-height: 1;
-        color: var(--c-esp);
-    }
+    .hero-stat strong { display: block; font-size: 2.2rem; line-height: 1; color: var(--c-esp); }
     .hero-stat span { font-size: 0.85rem; color: #7a6666; }
 
     .collage { position: relative; height: 480px; max-width: 520px; margin-inline: auto; }
@@ -141,7 +135,6 @@
     }
     .collage-note i { color: var(--c-gold); font-style: normal; }
 
-    /* Satu momen gerak: foto hero muncul bergantian saat halaman dibuka */
     @keyframes heroRise {
         from { opacity: 0; transform: translateY(26px) scale(0.97); }
         to   { opacity: 1; transform: none; }
@@ -152,7 +145,7 @@
     .collage-side-a { animation-delay: 0.4s; }
     .collage-note { animation-delay: 0.65s; }
 
-    /* ============ 2. Filter ============ */
+    /* ============ Filter ============ */
     .filter-wrap {
         position: sticky;
         top: 76px;
@@ -205,7 +198,7 @@
     .grid-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; margin: 0; }
     .grid-head p { margin: 0; color: #7a6666; font-size: 0.9rem; }
 
-    /* ============ 3. Grid Kartu ============ */
+    /* ============ Grid Kartu ============ */
     .svc-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -251,7 +244,6 @@
         height: 100%;
         object-fit: cover;
         object-position: 50% 18%;
-        /* menyeragamkan warna foto yang berbeda-beda */
         filter: saturate(0.94) contrast(1.02);
         transition: transform 0.6s var(--ease), opacity 0.45s ease;
     }
@@ -263,9 +255,7 @@
         position: absolute;
         inset: 0;
         pointer-events: none;
-        background:
-            linear-gradient(180deg, transparent 55%, rgba(27, 20, 21, 0.6) 100%),
-            linear-gradient(0deg, rgba(201, 128, 124, 0.10), rgba(201, 128, 124, 0.10));
+        background: linear-gradient(180deg, rgba(201, 128, 124, 0.08) 50%, rgba(27, 20, 21, 0.6) 100%);
     }
     .svc-fallback {
         position: absolute; inset: 0;
@@ -338,7 +328,7 @@
         text-align: center;
     }
 
-    /* ============ 4. Cara booking ============ */
+    /* ============ Cara booking ============ */
     .steps {
         margin-top: 4rem;
         display: grid;
@@ -371,7 +361,7 @@
     .step h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.3rem; }
     .step p { font-size: 0.88rem; color: #6a5858; margin: 0 auto; max-width: 250px; line-height: 1.55; }
 
-    /* ============ 5. Transport ============ */
+    /* ============ Transport ============ */
     .transport-panel {
         max-width: 1060px;
         margin: 4rem auto 0;
@@ -409,7 +399,7 @@
     .transport-table td.fee { font-weight: 800; color: var(--c-rose-deep); }
     .transport-table td.note { color: #6a5858; font-size: 0.88rem; line-height: 1.55; }
 
-    /* ============ 6. CTA penutup ============ */
+    /* ============ CTA penutup ============ */
     .closing {
         margin: 3.5rem auto 1rem;
         max-width: 1060px;
@@ -445,7 +435,13 @@
     .svc-dialog[open] { animation: dlgIn 0.35s var(--ease); }
     @keyframes dlgIn { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
 
-    .dlg-shell { display: grid; grid-template-columns: 5fr 6fr; max-height: 92vh; position: relative; }
+    .dlg-shell {
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        grid-template-rows: minmax(0, 1fr);
+        max-height: 92vh;
+        position: relative;
+    }
     .dlg-close {
         position: absolute; top: 14px; right: 14px; z-index: 10;
         width: 40px; height: 40px; border-radius: 50%;
@@ -475,6 +471,7 @@
         background: linear-gradient(145deg, var(--c-blush), var(--c-rose));
         border: 1px solid rgba(212, 175, 118, 0.5);
     }
+    #dlgPhotoSlot { width: 100%; height: 100%; }
     .dlg-main img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; transition: opacity 0.25s ease; }
     .dlg-main img.is-fading { opacity: 0; }
     .dlg-main .svc-fallback { font-size: 1.8rem; }
@@ -499,7 +496,15 @@
     .dlg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .dlg-thumb:hover, .dlg-thumb.active { opacity: 1; border-color: var(--c-blush); }
 
-    .dlg-info { padding: clamp(1.4rem, 3.5vw, 2.6rem); overflow-y: auto; display: flex; flex-direction: column; gap: 1.2rem; }
+    .dlg-info {
+        padding: clamp(1.4rem, 3.5vw, 2.4rem);
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+    }
     .dlg-badge {
         align-self: flex-start;
         background: var(--c-blush);
@@ -543,7 +548,7 @@
         padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 600;
     }
     .chip i { color: var(--c-gold); font-style: normal; margin-right: 0.3rem; }
-    .dlg-cta { margin-top: auto; }
+    .dlg-cta { margin-top: auto; padding-top: 0.4rem; padding-bottom: 0.5rem; }
     .dlg-cta .mua-btn { width: 100%; padding: 0.95rem 1.5rem; font-size: 1rem; }
     .dlg-note { margin: 0.8rem 0 0; font-size: 0.82rem; color: #7a6666; }
 
@@ -554,7 +559,7 @@
         .filter-wrap { top: 68px; }
         .steps { grid-template-columns: 1fr; gap: 1.8rem; }
         .step:not(:last-child)::after { display: none; }
-        .dlg-shell { grid-template-columns: 1fr; overflow-y: auto; }
+        .dlg-shell { grid-template-columns: 1fr; grid-template-rows: auto; overflow-y: auto; }
         .dlg-gallery { padding: 1rem; }
         .dlg-main { min-height: 0; aspect-ratio: 4 / 4.4; flex: none; }
         .dlg-info { overflow: visible; }
@@ -572,7 +577,6 @@
         .transport-table th, .transport-table td { padding: 0.75rem 0.8rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
         .collage-frame, .collage-note, .svc-dialog[open] { animation: none; }
         .svc-card, .svc-photo img, .mua-btn { transition: none; }
     }
@@ -591,14 +595,13 @@
         'booking_url'     => Route::has('bookings.create') ? route('bookings.create', ['service' => $s->id]) : '#',
     ]);
 
-    $hasBooking  = Route::has('bookings.create');
-    $heroPhotos  = $servicesData->map(fn ($s) => $s['photos'][0] ?? null)->filter()->values()->take(3);
-    $totalCats   = count($categories);
+    $hasBooking = Route::has('bookings.create');
+    $heroPhotos = $servicesData->map(fn ($s) => $s['photos'][0] ?? null)->filter()->values()->take(3);
 @endphp
 
 <div class="mua-catalog">
 
-{{-- ================= 1. HERO ================= --}}
+{{-- ================= HERO ================= --}}
 <section class="container hero">
     <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
@@ -620,16 +623,16 @@
                     <span class="font-sans">Paket layanan</span>
                 </div>
                 <div class="hero-stat font-display">
-                    <strong>{{ $totalCats }}</strong>
+                    <strong>{{ count($categories) }}</strong>
                     <span class="font-sans">Kategori acara</span>
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-6">
-            <div class="collage" aria-hidden="true">
-                <div class="collage-ring"></div>
-                @if ($heroPhotos->isNotEmpty())
+        @if ($heroPhotos->isNotEmpty())
+            <div class="col-lg-6">
+                <div class="collage" aria-hidden="true">
+                    <div class="collage-ring"></div>
                     <div class="collage-frame collage-main"><img src="{{ $heroPhotos[0] }}" alt=""></div>
                     @if (isset($heroPhotos[1]))
                         <div class="collage-frame collage-side-b"><img src="{{ $heroPhotos[1] }}" alt=""></div>
@@ -637,18 +640,14 @@
                     @if (isset($heroPhotos[2]))
                         <div class="collage-frame collage-side-a"><img src="{{ $heroPhotos[2] }}" alt=""></div>
                     @endif
-                @else
-                    <div class="collage-frame collage-main"></div>
-                    <div class="collage-frame collage-side-b"></div>
-                    <div class="collage-frame collage-side-a"></div>
-                @endif
-                <div class="collage-note"><i>&#10022;</i> Konsultasi look gratis</div>
+                    <div class="collage-note"><i>&#10022;</i> Konsultasi look gratis</div>
+                </div>
             </div>
-        </div>
+        @endif
     </div>
 </section>
 
-{{-- ================= 2. FILTER + GRID ================= --}}
+{{-- ================= FILTER + GRID ================= --}}
 <section class="container pb-5" id="paket" style="scroll-margin-top: 90px;">
     <div class="filter-wrap">
         <nav class="filter-bar" id="categoryFilterBar" aria-label="Filter kategori layanan">
@@ -681,7 +680,7 @@
 
         <div class="svc-grid" id="svcGrid">
             @foreach ($servicesData as $i => $item)
-                <article class="svc-card" data-index="{{ $i }}" data-category="{{ $item['category'] }}">
+                <article class="svc-card" data-category="{{ $item['category'] }}">
                     <button type="button" class="svc-open" data-open="{{ $i }}" aria-label="Lihat detail {{ $item['name'] }}">
                         <div class="svc-photo">
                             @if (!empty($item['photos'][0]))
@@ -718,7 +717,7 @@
         </div>
     @endif
 
-    {{-- ================= 3. CARA BOOKING ================= --}}
+    {{-- ================= CARA BOOKING ================= --}}
     <div class="steps" aria-label="Cara booking">
         <div class="step">
             <div class="step-dot font-display">1</div>
@@ -737,7 +736,7 @@
         </div>
     </div>
 
-    {{-- ================= 4. BIAYA TRANSPORT ================= --}}
+    {{-- ================= BIAYA TRANSPORT ================= --}}
     <div id="biaya-transport" class="transport-panel">
         <div class="transport-head">
             <div class="transport-icon">
@@ -778,7 +777,7 @@
         </div>
     </div>
 
-    {{-- ================= 5. CTA PENUTUP ================= --}}
+    {{-- ================= CTA PENUTUP ================= --}}
     @if ($hasBooking)
         <div class="closing">
             <div>
@@ -796,9 +795,9 @@
         <button type="button" class="dlg-close" id="dlgClose" aria-label="Tutup detail">&times;</button>
 
         <div class="dlg-gallery">
-            <div class="dlg-main" id="dlgMain">
+            <div class="dlg-main">
                 <button type="button" class="gallery-nav prev" id="dlgPrev" aria-label="Foto sebelumnya">&lsaquo;</button>
-                <div id="dlgPhotoSlot" style="width:100%;height:100%;"></div>
+                <div id="dlgPhotoSlot"></div>
                 <button type="button" class="gallery-nav next" id="dlgNext" aria-label="Foto berikutnya">&rsaquo;</button>
             </div>
             <div class="dlg-thumbs" id="dlgThumbs"></div>
@@ -841,6 +840,51 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const services = @json($servicesData);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dialog = document.getElementById('svcDialog');
+
+    function smoothScrollTo(target, duration = 950) {
+        if (!target) return;
+        const scrollMargin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const targetY = target.getBoundingClientRect().top + window.scrollY - scrollMargin;
+
+        if (prefersReducedMotion) {
+            window.scrollTo(0, targetY);
+            return;
+        }
+
+        const startY = window.scrollY;
+        const diff = targetY - startY;
+        if (Math.abs(diff) < 2) return;
+
+        let startTime = null;
+        const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        function step(currentTime) {
+            if (!startTime) startTime = currentTime;
+            const progress = Math.min((currentTime - startTime) / duration, 1);
+            window.scrollTo(0, startY + diff * easeInOutCubic(progress));
+            if (progress < 1) requestAnimationFrame(step);
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    document.querySelectorAll('a[href="#paket"], a[href="#biaya-transport"]').forEach(link => {
+        link.addEventListener('click', function (e) {
+            const targetEl = document.querySelector(this.getAttribute('href'));
+            if (!targetEl) return;
+
+            e.preventDefault();
+            if (dialog?.open) {
+                dialog.close();
+                requestAnimationFrame(() => smoothScrollTo(targetEl, 1000));
+            } else {
+                smoothScrollTo(targetEl, 950);
+            }
+        });
+    });
+
     if (!services.length) return;
 
     const serverFiltered = @json(!empty($activeCategory));
@@ -850,12 +894,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const resultCount = document.getElementById('resultCount');
     const filterEmpty = document.getElementById('filterEmpty');
 
-    const dialog   = document.getElementById('svcDialog');
-    const slot     = document.getElementById('dlgPhotoSlot');
-    const thumbs   = document.getElementById('dlgThumbs');
-    const btnPrev  = document.getElementById('dlgPrev');
-    const btnNext  = document.getElementById('dlgNext');
-    const bookBtn  = document.getElementById('dlgBooking');
+    const slot    = document.getElementById('dlgPhotoSlot');
+    const thumbs  = document.getElementById('dlgThumbs');
+    const btnPrev = document.getElementById('dlgPrev');
+    const btnNext = document.getElementById('dlgNext');
+    const bookBtn = document.getElementById('dlgBooking');
 
     let photos = [];
     let idx = 0;
@@ -864,10 +907,9 @@ document.addEventListener('DOMContentLoaded', function () {
         .replace(/&/g, '&amp;').replace(/</g, '&lt;')
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-    /* ---------- Filter kategori tanpa reload ---------- */
     catButtons.forEach(btn => {
         btn.addEventListener('click', function (e) {
-            if (serverFiltered) return; // halaman sudah difilter server: biarkan pindah halaman
+            if (serverFiltered) return;
             e.preventDefault();
 
             catButtons.forEach(b => b.classList.remove('active'));
@@ -887,24 +929,22 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    /* ---------- Galeri di dialog ---------- */
-    function showPhoto(i, animate) {
+    function showPhoto(i) {
         if (!photos.length) return;
         idx = (i + photos.length) % photos.length;
 
         const img = slot.querySelector('img');
         if (img) {
-            if (animate) {
-                img.classList.add('is-fading');
-                setTimeout(() => { img.src = photos[idx]; img.classList.remove('is-fading'); }, 160);
-            } else {
-                img.src = photos[idx];
-            }
+            img.classList.add('is-fading');
+            setTimeout(() => { img.src = photos[idx]; img.classList.remove('is-fading'); }, 160);
         }
         thumbs.querySelectorAll('.dlg-thumb').forEach((t, n) => t.classList.toggle('active', n === idx));
     }
 
-    function fillDialog(item) {
+    function openDialog(i) {
+        const item = services[i];
+        if (!item) return;
+
         photos = item.photos || [];
         idx = 0;
 
@@ -931,42 +971,28 @@ document.addEventListener('DOMContentLoaded', function () {
             <button type="button" class="dlg-thumb ${n === 0 ? 'active' : ''}" data-thumb="${n}" aria-label="Lihat foto ${n + 1}">
                 <img src="${esc(url)}" alt="">
             </button>`).join('');
-    }
 
-    function openDialog(i) {
-        const item = services[i];
-        if (!item) return;
-        fillDialog(item);
-        document.documentElement.style.overflow = 'hidden';
         dialog.showModal();
         dialog.querySelector('.dlg-info').scrollTop = 0;
     }
-
-    function closeDialog() { dialog.close(); }
 
     grid.addEventListener('click', (e) => {
         const trigger = e.target.closest('[data-open]');
         if (trigger) openDialog(Number(trigger.dataset.open));
     });
 
-    btnPrev.addEventListener('click', () => showPhoto(idx - 1, true));
-    btnNext.addEventListener('click', () => showPhoto(idx + 1, true));
+    btnPrev.addEventListener('click', () => showPhoto(idx - 1));
+    btnNext.addEventListener('click', () => showPhoto(idx + 1));
     thumbs.addEventListener('click', (e) => {
         const t = e.target.closest('.dlg-thumb');
-        if (t) showPhoto(Number(t.dataset.thumb), true);
+        if (t) showPhoto(Number(t.dataset.thumb));
     });
 
-    document.getElementById('dlgClose').addEventListener('click', closeDialog);
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) closeDialog(); }); // klik area gelap
-    dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
-
-    // Pindah ke tabel transport: tutup dialog dulu agar halaman bisa bergulir
-    document.getElementById('dlgTransport').addEventListener('click', () => closeDialog());
-
-    // Navigasi foto dengan tombol panah keyboard
+    document.getElementById('dlgClose').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft')  showPhoto(idx - 1, true);
-        if (e.key === 'ArrowRight') showPhoto(idx + 1, true);
+        if (e.key === 'ArrowLeft')  showPhoto(idx - 1);
+        if (e.key === 'ArrowRight') showPhoto(idx + 1);
     });
 });
 </script>
