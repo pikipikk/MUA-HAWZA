@@ -1,4 +1,5 @@
-﻿@extends('layouts.admin')
+﻿
+@extends('layouts.admin')
 
 @section('title', 'Kelola Ulasan')
 @section('page-title', 'Kelola Ulasan')
@@ -61,6 +62,8 @@
     .rev-star {
         color: #D6A441;
         white-space: nowrap;
+        font-size: 18px;
+        letter-spacing: 2px;
     }
 
     .btn-rev-edit {
@@ -153,7 +156,11 @@
                         <td>
                             <span class="rev-star">
                                 @for ($i = 1; $i <= 5; $i++)
-                                    {{ $i <= $review->rating ? 'â˜…' : 'â˜†' }}
+                                    @if ($i <= $review->rating)
+                                        &#9733;
+                                    @else
+                                        &#9734;
+                                    @endif
                                 @endfor
                             </span>
                             <small>({{ $review->rating }}/5)</small>
@@ -165,10 +172,10 @@
 
                         <td>
                             @if ($review->image)
-                                <a href="{{ asset($review->image) }}"
+                                <a href="{{ str_starts_with($review->image, 'images/') ? asset($review->image) : \Illuminate\Support\Facades\Storage::url($review->image) }}"
                                    target="_blank">
                                     <img
-                                        src="{{ asset($review->image) }}"
+                                        src="{{ str_starts_with($review->image, 'images/') ? asset($review->image) : \Illuminate\Support\Facades\Storage::url($review->image) }}"
                                         alt="Foto ulasan"
                                         class="rev-photo">
                                 </a>
